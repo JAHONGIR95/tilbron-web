@@ -1,0 +1,36 @@
+{
+  "common": {
+    "close": "Yopish"
+  },
+  "booking": {
+    "status": {
+      "pending": "Kutilmoqda",
+      "confirmed": "Tasdiqlangan",
+      "completed": "Oʻtkazildi",
+      "cancelled": "Bekor qilingan"
+    }
+  },
+  "pages": {
+    "home": { "title": "Bosh sahifa" },
+    "tutorsCatalog": { "title": "Ustozlar katalogi" },
+    "tutorProfile": { "title": "Ustoz profili" },
+    "booking": { "title": "Band qilish" },
+    "login": { "title": "Kirish" },
+    "register": { "title": "Roʻyxatdan oʻtish" },
+    "myBookings": { "title": "Mening band qilishlarim" },
+    "studentProfile": { "title": "Profil" },
+    "tutorRequests": { "title": "Kelgan soʻrovlar" },
+    "tutorProfileEdit": { "title": "Profilni tahrirlash" },
+    "adminTutors": { "title": "Ustozlarni tasdiqlash" },
+    "adminBookings": { "title": "Darslarni yakunlash" },
+    "adminStats": { "title": "Statistika paneli" },
+    "forbidden": { "title": "Bu sahifaga ruxsatingiz yoʻq" },
+    "notFound": { "title": "Sahifa topilmadi" }
+  },
+  "format": {
+    "currency": "soʻm",
+    "dateTime": "{{weekday}}, {{day}}-{{month}}, {{time}}",
+    "weekdays": ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"],
+    "months": ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"]
+  }
+}

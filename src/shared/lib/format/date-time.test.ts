@@ -1,0 +1,30 @@
+import { describe, expect, it } from 'vitest'
+
+import { formatDateTime } from './date-time'
+
+describe('formatDateTime', () => {
+  it('converts UTC to Tashkent time (UTC+5)', () => {
+    expect(formatDateTime('2030-01-20T05:00:00.000Z')).toBe('Yakshanba, 20-yanvar, 10:00')
+  })
+
+  it('moves to the next day when Tashkent has already passed midnight', () => {
+    // 19 January 20:30 UTC is 20 January 01:30 in Tashkent.
+    expect(formatDateTime('2030-01-19T20:30:00.000Z')).toBe('Yakshanba, 20-yanvar, 01:30')
+  })
+
+  it('handles the year rollover', () => {
+    expect(formatDateTime('2029-12-31T19:00:00.000Z')).toBe('Seshanba, 1-yanvar, 00:00')
+  })
+
+  it('formats a Monday', () => {
+    expect(formatDateTime('2029-01-15T05:00:00.000Z')).toBe('Dushanba, 15-yanvar, 10:00')
+  })
+
+  it('pads hours and minutes', () => {
+    expect(formatDateTime('2026-12-10T04:05:00.000Z')).toBe('Payshanba, 10-dekabr, 09:05')
+  })
+
+  it('throws on an invalid date', () => {
+    expect(() => formatDateTime('not a date')).toThrow(RangeError)
+  })
+})

@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/onest";
+
+:root {
+  --radius: 0.625rem;
+
+  --background: #fbfaf7;
+  --foreground: #1b2430;
+  --card: #ffffff;
+  --card-foreground: #1b2430;
+  --popover: #ffffff;
+  --popover-foreground: #1b2430;
+  --primary: #0e6b62;
+  --primary-foreground: #ffffff;
+  --primary-hover: #0b5a52;
+  --secondary: #f0ece4;
+  --secondary-foreground: #2b3440;
+  --secondary-hover: #e6e0d5;
+  --muted: #f2efe9;
+  --muted-foreground: #5d6470;
+  --accent: #fcefe2;
+  --accent-foreground: #7a3a0e;
+  --destructive: #c0392b;
+  --destructive-foreground: #ffffff;
+  --destructive-hover: #a53024;
+  --border: #e4dfd5;
+  --input: #8e887d;
+  --ring: #0e6b62;
+
+  --status-pending: #fdf1d6;
+  --status-pending-foreground: #8a4b00;
+  --status-confirmed: #e3eefc;
+  --status-confirmed-foreground: #1d4ed8;
+  --status-completed: #e2f4e6;
+  --status-completed-foreground: #17663a;
+  --status-cancelled: #eeeeec;
+  --status-cancelled-foreground: #52555b;
+
+  --brand-apricot: #e8913a;
+}
+
+@theme inline {
+  --font-sans: "Onest Variable", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-hover: var(--destructive-hover);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-status-pending: var(--status-pending);
+  --color-status-pending-foreground: var(--status-pending-foreground);
+  --color-status-confirmed: var(--status-confirmed);
+  --color-status-confirmed-foreground: var(--status-confirmed-foreground);
+  --color-status-completed: var(--status-completed);
+  --color-status-completed-foreground: var(--status-completed-foreground);
+  --color-status-cancelled: var(--status-cancelled);
+  --color-status-cancelled-foreground: var(--status-cancelled-foreground);
+  --color-brand-apricot: var(--brand-apricot);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --shadow-sm: 0 1px 2px rgb(27 36 48 / 0.06);
+  --shadow-md: 0 4px 12px rgb(27 36 48 / 0.08), 0 1px 3px rgb(27 36 48 / 0.06);
+  --shadow-lg: 0 16px 40px rgb(27 36 48 / 0.16), 0 2px 6px rgb(27 36 48 / 0.08);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background text-foreground font-sans antialiased; }
+}
