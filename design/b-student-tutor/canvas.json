@@ -1,0 +1,864 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 375,
+      "h": 1352,
+      "title": "Mobil · Maʼlumot bilan (4 xil status)",
+      "page": "p6"
+    },
+    {
+      "file": "s6-mobil-bekor-oynasi.dc.html",
+      "x": 455,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · Bekor qilish oynasi",
+      "page": "p6"
+    },
+    {
+      "file": "s6-mobil-bekor-qilindi.dc.html",
+      "x": 910,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · Bekor qilindi + toast",
+      "page": "p6"
+    },
+    {
+      "file": "s6-mobil-bosh.dc.html",
+      "x": 1365,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · Boʻsh holat",
+      "page": "p6"
+    },
+    {
+      "file": "s6-mobil-yuklanish.dc.html",
+      "x": 1820,
+      "y": 0,
+      "w": 375,
+      "h": 824,
+      "title": "Mobil · Yuklanish",
+      "page": "p6"
+    },
+    {
+      "file": "s6-mobil-xato.dc.html",
+      "x": 2275,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · Xato",
+      "page": "p6"
+    },
+    {
+      "file": "s6-desktop-malumot.dc.html",
+      "x": 0,
+      "y": 1772,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · Maʼlumot bilan (4 xil status)",
+      "page": "p6"
+    },
+    {
+      "file": "s6-desktop-bekor-oynasi.dc.html",
+      "x": 1360,
+      "y": 1772,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · Bekor qilish oynasi",
+      "page": "p6"
+    },
+    {
+      "file": "s6-desktop-bekor-qilindi.dc.html",
+      "x": 2720,
+      "y": 1772,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · Bekor qilindi + toast",
+      "page": "p6"
+    },
+    {
+      "file": "s6-desktop-bosh.dc.html",
+      "x": 4080,
+      "y": 1772,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · Boʻsh holat",
+      "page": "p6"
+    },
+    {
+      "file": "s6-desktop-yuklanish.dc.html",
+      "x": 5440,
+      "y": 1772,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · Yuklanish",
+      "page": "p6"
+    },
+    {
+      "file": "s6-desktop-xato.dc.html",
+      "x": 6800,
+      "y": 1772,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · Xato",
+      "page": "p6"
+    },
+    {
+      "file": "s7-mobil-vaqt-tanlash.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 375,
+      "h": 996,
+      "title": "Mobil · 1. Vaqt tanlash",
+      "page": "p7"
+    },
+    {
+      "file": "s7-mobil-tasdiqlash.dc.html",
+      "x": 455,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · 2. Tasdiqlash oynasi",
+      "page": "p7"
+    },
+    {
+      "file": "s7-mobil-yuborilmoqda.dc.html",
+      "x": 910,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · 2a. Yuborilmoqda",
+      "page": "p7"
+    },
+    {
+      "file": "s7-mobil-muvaffaqiyat.dc.html",
+      "x": 1365,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · 3. Muvaffaqiyat + toast",
+      "page": "p7"
+    },
+    {
+      "file": "s7-mobil-vaqt-band-409.dc.html",
+      "x": 1820,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · 4. “Bu vaqt band” (409)",
+      "page": "p7"
+    },
+    {
+      "file": "s7-mobil-yuklanish.dc.html",
+      "x": 2275,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · Yuklanish",
+      "page": "p7"
+    },
+    {
+      "file": "s7-mobil-bosh.dc.html",
+      "x": 2730,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · Boʻsh vaqt yoʻq",
+      "page": "p7"
+    },
+    {
+      "file": "s7-mobil-xato.dc.html",
+      "x": 3185,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · Xato",
+      "page": "p7"
+    },
+    {
+      "file": "s7-desktop-vaqt-tanlash.dc.html",
+      "x": 0,
+      "y": 1416,
+      "w": 1280,
+      "h": 840,
+      "title": "Desktop · 1. Vaqt tanlash",
+      "page": "p7"
+    },
+    {
+      "file": "s7-desktop-tasdiqlash.dc.html",
+      "x": 1360,
+      "y": 1416,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · 2. Tasdiqlash oynasi",
+      "page": "p7"
+    },
+    {
+      "file": "s7-desktop-yuborilmoqda.dc.html",
+      "x": 2720,
+      "y": 1416,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · 2a. Yuborilmoqda",
+      "page": "p7"
+    },
+    {
+      "file": "s7-desktop-muvaffaqiyat.dc.html",
+      "x": 4080,
+      "y": 1416,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · 3. Muvaffaqiyat + toast",
+      "page": "p7"
+    },
+    {
+      "file": "s7-desktop-vaqt-band-409.dc.html",
+      "x": 5440,
+      "y": 1416,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · 4. “Bu vaqt band” (409)",
+      "page": "p7"
+    },
+    {
+      "file": "s7-desktop-yuklanish.dc.html",
+      "x": 6800,
+      "y": 1416,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · Yuklanish",
+      "page": "p7"
+    },
+    {
+      "file": "s7-desktop-bosh.dc.html",
+      "x": 8160,
+      "y": 1416,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · Boʻsh vaqt yoʻq",
+      "page": "p7"
+    },
+    {
+      "file": "s7-desktop-xato.dc.html",
+      "x": 9520,
+      "y": 1416,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · Xato",
+      "page": "p7"
+    },
+    {
+      "file": "s8-mobil-malumot.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · Maʼlumot bilan",
+      "page": "p8"
+    },
+    {
+      "file": "s8-mobil-saqlandi.dc.html",
+      "x": 455,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · Saqlandi + toast",
+      "page": "p8"
+    },
+    {
+      "file": "s8-mobil-forma-xatosi.dc.html",
+      "x": 910,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · Boʻsh maydon (forma xatosi)",
+      "page": "p8"
+    },
+    {
+      "file": "s8-mobil-yuklanish.dc.html",
+      "x": 1365,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · Yuklanish",
+      "page": "p8"
+    },
+    {
+      "file": "s8-mobil-xato.dc.html",
+      "x": 1820,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · Xato",
+      "page": "p8"
+    },
+    {
+      "file": "s8-desktop-malumot.dc.html",
+      "x": 0,
+      "y": 1232,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · Maʼlumot bilan",
+      "page": "p8"
+    },
+    {
+      "file": "s8-desktop-saqlandi.dc.html",
+      "x": 1360,
+      "y": 1232,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · Saqlandi + toast",
+      "page": "p8"
+    },
+    {
+      "file": "s8-desktop-forma-xatosi.dc.html",
+      "x": 2720,
+      "y": 1232,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · Boʻsh maydon (forma xatosi)",
+      "page": "p8"
+    },
+    {
+      "file": "s8-desktop-yuklanish.dc.html",
+      "x": 4080,
+      "y": 1232,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · Yuklanish",
+      "page": "p8"
+    },
+    {
+      "file": "s8-desktop-xato.dc.html",
+      "x": 5440,
+      "y": 1232,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · Xato",
+      "page": "p8"
+    },
+    {
+      "file": "s9-mobil-kutilmoqda.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 375,
+      "h": 972,
+      "title": "Mobil · Tab: Kutilmoqda",
+      "page": "p9"
+    },
+    {
+      "file": "s9-mobil-tasdiqlangan.dc.html",
+      "x": 455,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · Tab: Tasdiqlangan",
+      "page": "p9"
+    },
+    {
+      "file": "s9-mobil-bekor-oynasi.dc.html",
+      "x": 910,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · Bekor qilish oynasi",
+      "page": "p9"
+    },
+    {
+      "file": "s9-mobil-tasdiqlandi.dc.html",
+      "x": 1365,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · Tasdiqlandi + toast",
+      "page": "p9"
+    },
+    {
+      "file": "s9-mobil-bosh.dc.html",
+      "x": 1820,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · Boʻsh holat",
+      "page": "p9"
+    },
+    {
+      "file": "s9-mobil-yuklanish.dc.html",
+      "x": 2275,
+      "y": 0,
+      "w": 375,
+      "h": 932,
+      "title": "Mobil · Yuklanish",
+      "page": "p9"
+    },
+    {
+      "file": "s9-mobil-xato.dc.html",
+      "x": 2730,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · Xato",
+      "page": "p9"
+    },
+    {
+      "file": "s9-desktop-kutilmoqda.dc.html",
+      "x": 0,
+      "y": 1392,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · Tab: Kutilmoqda",
+      "page": "p9"
+    },
+    {
+      "file": "s9-desktop-tasdiqlangan.dc.html",
+      "x": 1360,
+      "y": 1392,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · Tab: Tasdiqlangan",
+      "page": "p9"
+    },
+    {
+      "file": "s9-desktop-bekor-oynasi.dc.html",
+      "x": 2720,
+      "y": 1392,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · Bekor qilish oynasi",
+      "page": "p9"
+    },
+    {
+      "file": "s9-desktop-tasdiqlandi.dc.html",
+      "x": 4080,
+      "y": 1392,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · Tasdiqlandi + toast",
+      "page": "p9"
+    },
+    {
+      "file": "s9-desktop-bosh.dc.html",
+      "x": 5440,
+      "y": 1392,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · Boʻsh holat",
+      "page": "p9"
+    },
+    {
+      "file": "s9-desktop-yuklanish.dc.html",
+      "x": 6800,
+      "y": 1392,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · Yuklanish",
+      "page": "p9"
+    },
+    {
+      "file": "s9-desktop-xato.dc.html",
+      "x": 8160,
+      "y": 1392,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · Xato",
+      "page": "p9"
+    },
+    {
+      "file": "s10-mobil-tasdiqlanmagan.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 375,
+      "h": 904,
+      "title": "Mobil · Tasdiqlanmagan profil",
+      "page": "p10"
+    },
+    {
+      "file": "s10-mobil-saqlandi.dc.html",
+      "x": 455,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · Tasdiqlangan profil + toast",
+      "page": "p10"
+    },
+    {
+      "file": "s10-mobil-forma-xatosi.dc.html",
+      "x": 910,
+      "y": 0,
+      "w": 375,
+      "h": 904,
+      "title": "Mobil · Forma xatolari",
+      "page": "p10"
+    },
+    {
+      "file": "s10-mobil-yuklanish.dc.html",
+      "x": 1365,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · Yuklanish",
+      "page": "p10"
+    },
+    {
+      "file": "s10-mobil-xato.dc.html",
+      "x": 1820,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · Xato",
+      "page": "p10"
+    },
+    {
+      "file": "s10-desktop-tasdiqlanmagan.dc.html",
+      "x": 0,
+      "y": 1324,
+      "w": 1280,
+      "h": 892,
+      "title": "Desktop · Tasdiqlanmagan profil",
+      "page": "p10"
+    },
+    {
+      "file": "s10-desktop-saqlandi.dc.html",
+      "x": 1360,
+      "y": 1324,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · Tasdiqlangan profil + toast",
+      "page": "p10"
+    },
+    {
+      "file": "s10-desktop-forma-xatosi.dc.html",
+      "x": 2720,
+      "y": 1324,
+      "w": 1280,
+      "h": 892,
+      "title": "Desktop · Forma xatolari",
+      "page": "p10"
+    },
+    {
+      "file": "s10-desktop-yuklanish.dc.html",
+      "x": 4080,
+      "y": 1324,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · Yuklanish",
+      "page": "p10"
+    },
+    {
+      "file": "s10-desktop-xato.dc.html",
+      "x": 5440,
+      "y": 1324,
+      "w": 1280,
+      "h": 800,
+      "title": "Desktop · Xato",
+      "page": "p10"
+    },
+    {
+      "file": "nav-oquvchi-mobil-yopiq.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · Oʻquvchi, menyu yopiq",
+      "page": "pnav"
+    },
+    {
+      "file": "nav-oquvchi-mobil.dc.html",
+      "x": 455,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · Oʻquvchi, menyu ochiq",
+      "page": "pnav"
+    },
+    {
+      "file": "nav-ustoz-mobil.dc.html",
+      "x": 910,
+      "y": 0,
+      "w": 375,
+      "h": 812,
+      "title": "Mobil · Ustoz, menyu ochiq",
+      "page": "pnav"
+    },
+    {
+      "file": "nav-oquvchi-desktop.dc.html",
+      "x": 0,
+      "y": 1232,
+      "w": 1280,
+      "h": 268,
+      "title": "Desktop · Oʻquvchi menyusi",
+      "page": "pnav"
+    },
+    {
+      "file": "nav-ustoz-desktop.dc.html",
+      "x": 1360,
+      "y": 1232,
+      "w": 1280,
+      "h": 268,
+      "title": "Desktop · Ustoz menyusi",
+      "page": "pnav"
+    },
+    {
+      "file": "toastlar-mobil.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 375,
+      "h": 1796,
+      "title": "Mobil · Barcha toastlar",
+      "page": "ptoast"
+    },
+    {
+      "file": "toastlar-desktop.dc.html",
+      "x": 0,
+      "y": 2216,
+      "w": 1280,
+      "h": 1164,
+      "title": "Desktop · Barcha toastlar",
+      "page": "ptoast"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "p6-tm",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 2650,
+      "text": "Mobil · 375 px",
+      "kind": "title1",
+      "page": "p6"
+    },
+    {
+      "id": "p6-td",
+      "x": 0,
+      "y": 1472,
+      "w": 240,
+      "maxW": 8000,
+      "text": "Desktop · 1280 px",
+      "kind": "title1",
+      "page": "p6"
+    },
+    {
+      "id": "p6-n",
+      "x": -580,
+      "y": 0,
+      "w": 480,
+      "text": "shadcn/ui: Card, Badge, Button, Table (desktop), AlertDialog, Sonner, Skeleton. Boʻsh/xato bloki — DSʼdagi EmptyState.\n\nStatus — Badge: nuqta + matn + rang.\n“Bekor qilish” faqat Kutilmoqda va Tasdiqlangan holatida.\n\nAPI: GET /bookings/me, POST /bookings/:id/cancel",
+      "fill": "teal",
+      "page": "p6"
+    },
+    {
+      "id": "p7-tm",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 3560,
+      "text": "Mobil · 375 px",
+      "kind": "title1",
+      "page": "p7"
+    },
+    {
+      "id": "p7-td",
+      "x": 0,
+      "y": 1116,
+      "w": 240,
+      "maxW": 8000,
+      "text": "Desktop · 1280 px",
+      "kind": "title1",
+      "page": "p7"
+    },
+    {
+      "id": "p7-n",
+      "x": -580,
+      "y": 0,
+      "w": 480,
+      "text": "shadcn/ui: Card, Badge, Button, AlertDialog, Sonner, Skeleton.\nVaqt tugmalari — outline, tanlangani primary (aria-pressed).\n\nOqim: 1 → 2 → 2a → 3. 409 da oyna yopilmaydi: xabar role=alert, “Band qilish” oʻchadi, “Boshqa vaqt tanlash” oynani yopib vaqtlarni yangilaydi.\nMobilda pastki panel ekranga yopishgan.\n\nAPI: GET /tutors/:id, GET /tutors/:id/slots, POST /bookings",
+      "fill": "teal",
+      "page": "p7"
+    },
+    {
+      "id": "p8-tm",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 2195,
+      "text": "Mobil · 375 px",
+      "kind": "title1",
+      "page": "p8"
+    },
+    {
+      "id": "p8-td",
+      "x": 0,
+      "y": 932,
+      "w": 240,
+      "maxW": 6720,
+      "text": "Desktop · 1280 px",
+      "kind": "title1",
+      "page": "p8"
+    },
+    {
+      "id": "p8-n",
+      "x": -580,
+      "y": 0,
+      "w": 480,
+      "text": "shadcn/ui: Card, Avatar, Label, Input, Button, Sonner, Skeleton.\n\nTelefon — disabled Input, sababi ostida yozilgan.\nForma xatosi maydon ostida koʻrsatiladi, toastʼda emas.\n\nAPI: GET /students/me, PATCH /students/me",
+      "fill": "teal",
+      "page": "p8"
+    },
+    {
+      "id": "p9-tm",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 3105,
+      "text": "Mobil · 375 px",
+      "kind": "title1",
+      "page": "p9"
+    },
+    {
+      "id": "p9-td",
+      "x": 0,
+      "y": 1092,
+      "w": 240,
+      "maxW": 8000,
+      "text": "Desktop · 1280 px",
+      "kind": "title1",
+      "page": "p9"
+    },
+    {
+      "id": "p9-n",
+      "x": -580,
+      "y": 0,
+      "w": 480,
+      "text": "shadcn/ui: Tabs, Card, Table (desktop), Badge, Button, AlertDialog, Sonner, Skeleton.\n\nQatordagi “Tasdiqlash” — outline: DS boʻyicha bir ekranda bitta primary tugma.\n“Bekor qilish” — tasdiqlash oynasi bilan.\nYangi soʻrovlar soni tab va menyuda.\n\nAPI: GET /bookings/me, POST /bookings/:id/confirm, POST /bookings/:id/cancel",
+      "fill": "teal",
+      "page": "p9"
+    },
+    {
+      "id": "p10-tm",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 2195,
+      "text": "Mobil · 375 px",
+      "kind": "title1",
+      "page": "p10"
+    },
+    {
+      "id": "p10-td",
+      "x": 0,
+      "y": 1024,
+      "w": 240,
+      "maxW": 6720,
+      "text": "Desktop · 1280 px",
+      "kind": "title1",
+      "page": "p10"
+    },
+    {
+      "id": "p10-n",
+      "x": -580,
+      "y": 0,
+      "w": 480,
+      "text": "shadcn/ui: Card, Avatar, Badge, Label, Input, Textarea, Button, Sonner, Skeleton.\n\nOgohlantirish — DS Card qoidasi: destructive chegara, role=alert.\nNarx soʻmda kiritiladi, APIʼga tiyinda (×100) yuboriladi.\nDesktopda oʻngda katalog kartochkasi (TutorCard) koʻrinishi.\n\nAPI: GET /tutors/me, PATCH /tutors/me",
+      "fill": "teal",
+      "page": "p10"
+    },
+    {
+      "id": "pnav-tm",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 1285,
+      "text": "Mobil · 375 px",
+      "kind": "title1",
+      "page": "pnav"
+    },
+    {
+      "id": "pnav-td",
+      "x": 0,
+      "y": 932,
+      "w": 240,
+      "maxW": 2640,
+      "text": "Desktop · 1280 px",
+      "kind": "title1",
+      "page": "pnav"
+    },
+    {
+      "id": "pnav-n",
+      "x": -580,
+      "y": 0,
+      "w": 480,
+      "text": "shadcn/ui: Button (ghost), Avatar, Sheet (mobil menyu).\n\nOʻquvchi: Ustozlar, Band qilishlarim, Profil, Chiqish.\nUstoz: Kelgan soʻrovlar (yangi soʻrovlar soni bilan), Profil, Chiqish.\nFaol sahifa — muted fon va aria-current=\"page\".",
+      "fill": "teal",
+      "page": "pnav"
+    },
+    {
+      "id": "ptoast-tm",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 1200,
+      "text": "Mobil · 375 px",
+      "kind": "title1",
+      "page": "ptoast"
+    },
+    {
+      "id": "ptoast-td",
+      "x": 0,
+      "y": 1916,
+      "w": 240,
+      "maxW": 1280,
+      "text": "Desktop · 1280 px",
+      "kind": "title1",
+      "page": "ptoast"
+    },
+    {
+      "id": "ptoast-n",
+      "x": -580,
+      "y": 0,
+      "w": 480,
+      "text": "shadcn/ui: Sonner.\n\nMuvaffaqiyat — role=status, 4 soniya.\nXato — role=alert, yopish tugmasi bilan; qayta urinish mumkin boʻlsa “Qayta urinish”.",
+      "fill": "teal",
+      "page": "ptoast"
+    }
+  ],
+  "launch": {
+    "view": "canvas",
+    "page": "p6"
+  },
+  "pages": [
+    {
+      "id": "p6",
+      "name": "6 · Mening band qilishlarim"
+    },
+    {
+      "id": "p7",
+      "name": "7 · Band qilish"
+    },
+    {
+      "id": "p8",
+      "name": "8 · Profil (oʻquvchi)"
+    },
+    {
+      "id": "p9",
+      "name": "9 · Kelgan soʻrovlar (ustoz)"
+    },
+    {
+      "id": "p10",
+      "name": "10 · Profilni tahrirlash (ustoz)"
+    },
+    {
+      "id": "pnav",
+      "name": "Yuqori menyu"
+    },
+    {
+      "id": "ptoast",
+      "name": "Toastlar"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#fbfaf7;--foreground:#1b2430;--card:#ffffff;--card-foreground:#1b2430;--popover:#ffffff;--popover-foreground:#1b2430;--primary:#0e6b62;--primary-foreground:#ffffff;--primary-hover:#0b5a52;--secondary:#f0ece4;--secondary-foreground:#2b3440;--secondary-hover:#e6e0d5;--muted:#f2efe9;--muted-foreground:#5d6470;--accent:#fcefe2;--accent-foreground:#7a3a0e;--destructive:#c0392b;--destructive-foreground:#ffffff;--destructive-hover:#a53024;--border:#e4dfd5;--input:#8e887d;--ring:#0e6b62;--status-pending:#fdf1d6;--status-pending-foreground:#8a4b00;--status-confirmed:#e3eefc;--status-confirmed-foreground:#1d4ed8;--status-completed:#e2f4e6;--status-completed-foreground:#17663a;--status-cancelled:#eeeeec;--status-cancelled-foreground:#52555b;--brand-apricot:#e8913a;--shadow-sm:0 1px 2px rgba(27, 36, 48, 0.06);--shadow-md:0 4px 12px rgba(27, 36, 48, 0.08), 0 1px 3px rgba(27, 36, 48, 0.06);--shadow-lg:0 16px 40px rgba(27, 36, 48, 0.16), 0 2px 6px rgba(27, 36, 48, 0.08);--space-0\.5:2px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;--radius-sm:6px;--radius-md:8px;--radius:10px;--radius-xl:14px;--radius-full:9999px;--font-sans:"Onest", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;--text-display:700 36px/44px var(--font-sans);--text-h1:700 30px/36px var(--font-sans);--text-h2:600 24px/32px var(--font-sans);--text-h3:600 20px/28px var(--font-sans);--text-h4:600 18px/26px var(--font-sans);--text-body-lg:400 18px/28px var(--font-sans);--text-body:400 16px/24px var(--font-sans);--text-body-sm:400 14px/20px var(--font-sans);--text-label:500 14px/20px var(--font-sans);--text-caption:500 12px/16px var(--font-sans);--text-price:700 20px/28px var(--font-sans);}}</style>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>TilBron — bosh sahifa</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="tb.css">
+<link rel="stylesheet" href="ds/tilbron/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Onest";font-weight:400;font-display:swap;src:url("./assets/5264520e1bdf3ae79bb9a1277d5c3008.woff2") format("woff2")}
+@font-face{font-family:"Onest";font-weight:500;font-display:swap;src:url("./assets/7af441bfa12c1e43bdfd5c5ffc2923fd.woff2") format("woff2")}
+@font-face{font-family:"Onest";font-weight:600;font-display:swap;src:url("./assets/03c7b4e8af8de7ef22792bc433a28ba1.woff2") format("woff2")}
+@font-face{font-family:"Onest";font-weight:700;font-display:swap;src:url("./assets/4bfc22b0c803509434ea451974fb66aa.woff2") format("woff2")}
+body{margin:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: var(--background); color: var(--foreground); font-family: var(--font-sans);">
+  <dc-import name="Header" device="{{device}}" hint-size="100%,{{headerH}}px"></dc-import>
+  <main>
+    <section aria-labelledby="hero-title" style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: {{heroPadY}}px {{padX}}px; display: flex; flex-direction: {{heroDir}}; align-items: center; justify-content: space-between; gap: 48px;">
+      <div style="display: flex; flex-direction: column; gap: 20px; max-width: 580px;">
+        <span class="tb-badge tb-badge-secondary tb-badge-plain" style="align-self: flex-start;">Barcha fanlar boʻyicha ustozlar</span>
+        <h1 id="hero-title" style="margin: 0; font-size: {{h1Size}}px; line-height: {{h1Line}}px; font-weight: 700; letter-spacing: -0.02em;">Oʻzingizga mos ustozni toping</h1>
+        <p style="margin: 0; font-size: 18px; line-height: 28px; color: var(--muted-foreground);">Ingliz tili, matematika, fizika va boshqa fanlar boʻyicha tajribali ustozlar. Fan va narx boʻyicha tanlang, ustozning boʻsh vaqtini band qiling.</p>
+        <div style="display: flex; flex-direction: {{ctaDir}}; gap: 12px; margin-top: 8px;">
+          <a class="tb-btn tb-btn-primary tb-btn-lg" href="Catalog.dc.html">Ustozlarni koʻrish</a>
+          <a class="tb-btn tb-btn-outline tb-btn-lg" href="Register-tutor.dc.html">Ustoz boʻlish</a>
+        </div>
+      </div>
+      <sc-if value="{{desktop}}" hint-placeholder-val="{{ true }}">
+        <div aria-hidden="true" style="position: relative; width: 460px; height: 400px; flex: none;">
+          <div style="position: absolute; right: 0; top: 0; width: 320px; height: 320px; border-radius: 9999px; background: var(--accent);"></div>
+          <div style="position: absolute; right: 24px; bottom: 16px; width: 72px; height: 72px; border-radius: 9999px; background: var(--brand-apricot);"></div>
+          <div class="tb-card" style="position: absolute; left: 0; top: 48px; width: 380px; box-shadow: var(--shadow-lg);">
+            <div style="padding: 20px; display: flex; flex-direction: column; gap: 16px;">
+              <div class="tb-tutor-head">
+                <div class="tb-avatar">AK</div>
+                <div style="flex-grow: 1;">
+                  <div class="tb-tutor-name">Aziz Karimov</div>
+                  <span class="tb-badge tb-badge-secondary tb-badge-plain tb-tutor-subject">Ingliz tili</span>
+                </div>
+              </div>
+              <div class="tb-price"><strong>150 000 soʻm</strong><span>/ soat</span></div>
+              <div style="height: 1px; background: var(--border);"></div>
+              <div style="font-size: 16px; line-height: 24px; font-weight: 600;">Dushanba, 18-yanvar</div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <span class="tb-slot" style="background: var(--primary); border-color: var(--primary); color: var(--primary-foreground);">10:00</span>
+                <span class="tb-slot">11:00</span>
+                <span class="tb-slot">14:00</span>
+                <span class="tb-slot">16:00</span>
+              </div>
+              <span class="tb-btn tb-btn-primary tb-btn-block">Band qilish</span>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+    </section>
+
+    <section aria-labelledby="subjects-title" style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 0 {{padX}}px {{sectionGap}}px; display: flex; flex-direction: column; gap: 16px;">
+      <h2 id="subjects-title" style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em;">Fanlar</h2>
+      <p style="margin: 0; font-size: 16px; line-height: 24px; color: var(--muted-foreground);">Fanni tanlang — shu fan boʻyicha ustozlar roʻyxati ochiladi.</p>
+      <ul style="list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px;">
+        <sc-for list="{{subjects}}" as="s" hint-placeholder-count="9">
+          <li><a class="tb-btn tb-btn-outline" href="Catalog.dc.html">{{s}}</a></li>
+        </sc-for>
+      </ul>
+    </section>
+
+    <section aria-labelledby="tutors-title" style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 0 {{padX}}px {{sectionGap}}px; display: flex; flex-direction: column; gap: 24px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+        <h2 id="tutors-title" style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em;">Tanlangan ustozlar</h2>
+        <sc-if value="{{desktop}}" hint-placeholder-val="{{ true }}">
+          <a class="tb-btn tb-btn-ghost" href="Catalog.dc.html">Barcha ustozlar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
+        </sc-if>
+      </div>
+      <div style="display: grid; grid-template-columns: {{gridCols}}; gap: {{gridGap}}px;">
+        <sc-for list="{{tutors}}" as="t" hint-placeholder-count="6">
+          <article class="tb-card tb-tutor" style="max-width: none;">
+            <div class="tb-card-header">
+              <div class="tb-tutor-head">
+                <div class="tb-avatar" aria-hidden="true">{{t.initials}}</div>
+                <div>
+                  <h3 class="tb-tutor-name">{{t.name}}</h3>
+                  <span class="tb-badge tb-badge-secondary tb-badge-plain tb-tutor-subject">{{t.subject}}</span>
+                </div>
+              </div>
+            </div>
+            <div class="tb-card-content"><p class="tb-tutor-bio">{{t.bio}}</p></div>
+            <div class="tb-tutor-footer" style="margin-top: auto;">
+              <div class="tb-price"><strong>{{t.price}}</strong><span>/ soat</span></div>
+              <a class="tb-btn tb-btn-outline tb-btn-block" href="Profile.dc.html">Profilni koʻrish</a>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+      <sc-if value="{{mobile}}" hint-placeholder-val="{{ false }}">
+        <a class="tb-btn tb-btn-outline tb-btn-lg tb-btn-block" href="Catalog.dc.html">Barcha ustozlar</a>
+      </sc-if>
+    </section>
+
+    <section aria-labelledby="how-title" style="background: var(--card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+      <div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: {{sectionGap}}px {{padX}}px; display: flex; flex-direction: column; gap: 24px;">
+        <h2 id="how-title" style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em;">Qanday ishlaydi</h2>
+        <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: {{stepCols}}; gap: {{gridGap}}px;">
+          <sc-for list="{{steps}}" as="st" hint-placeholder-count="3">
+            <li style="display: flex; flex-direction: column; gap: 12px; padding: 24px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--background);">
+              <span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 9999px; background: var(--accent); color: var(--accent-foreground); display: grid; place-items: center; font-size: 16px; font-weight: 700;">{{st.n}}</span>
+              <h3 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600;">{{st.title}}</h3>
+              <p style="margin: 0; font-size: 16px; line-height: 24px; color: var(--muted-foreground);">{{st.text}}</p>
+            </li>
+          </sc-for>
+        </ol>
+      </div>
+    </section>
+
+    <section aria-labelledby="cta-title" style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: {{sectionGap}}px {{padX}}px;">
+      <div style="background: var(--secondary); border-radius: var(--radius-xl); padding: {{ctaPad}}px; display: flex; flex-direction: {{heroDir}}; align-items: {{ctaAlign}}; justify-content: space-between; gap: 24px;">
+        <div style="display: flex; flex-direction: column; gap: 8px; max-width: 620px;">
+          <h2 id="cta-title" style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em; color: var(--secondary-foreground);">Bugundan boshlang</h2>
+          <p style="margin: 0; font-size: 16px; line-height: 24px; color: var(--secondary-foreground);">Oʻquvchi sifatida dars band qiling yoki ustoz sifatida roʻyxatdan oʻting — admin tasdiqlagach, profilingiz katalogda koʻrinadi.</p>
+        </div>
+        <div style="display: flex; flex-direction: {{ctaDir}}; gap: 12px; flex: none;">
+          <a class="tb-btn tb-btn-primary tb-btn-lg" href="Register.dc.html">Roʻyxatdan oʻtish</a>
+          <a class="tb-btn tb-btn-outline tb-btn-lg" href="Login.dc.html">Kirish</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer style="border-top: 1px solid var(--border);">
+    <div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 32px {{padX}}px; display: flex; flex-direction: {{heroDir}}; justify-content: space-between; gap: 12px;">
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <span style="font-size: 18px; line-height: 26px; font-weight: 700; letter-spacing: -0.02em;">TilBron</span>
+        <span style="font-size: 14px; line-height: 20px; color: var(--muted-foreground);">Oʻzbekistondagi oʻquvchilar uchun ustoz topish va dars band qilish platformasi.</span>
+      </div>
+      <span style="font-size: 14px; line-height: 20px; color: var(--muted-foreground);">© 2026 TilBron</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"device":{"editor":"enum","options":["desktop","mobile"],"default":"desktop"},"$preview":{"width":1280,"height":2240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const device = this.props.device ?? 'desktop';
+    const m = device === 'mobile';
+    return {
+      device, mobile: m, desktop: !m,
+      headerH: m ? 57 : 65,
+      padX: m ? 16 : 64,
+      heroPadY: m ? 40 : 64,
+      heroDir: m ? 'column' : 'row',
+      ctaDir: m ? 'column' : 'row',
+      ctaAlign: m ? 'stretch' : 'center',
+      ctaPad: m ? 24 : 48,
+      h1Size: m ? 30 : 36,
+      h1Line: m ? 36 : 44,
+      sectionGap: m ? 48 : 64,
+      gridCols: m ? 'minmax(0, 1fr)' : 'repeat(3, minmax(0, 1fr))',
+      stepCols: m ? 'minmax(0, 1fr)' : 'repeat(3, minmax(0, 1fr))',
+      gridGap: m ? 16 : 24,
+      subjects: ['Ingliz tili', 'Matematika', 'Fizika', 'Kimyo', 'Biologiya', 'Ona tili va adabiyot', 'Rus tili', 'Informatika', 'Tarix'],
+      tutors: [
+        { initials: 'AK', name: 'Aziz Karimov', subject: 'Ingliz tili', price: '150 000 soʻm', bio: 'IELTS 8.0, 5 yillik tajriba. Grammatika, speaking va imtihonga tayyorlov boʻyicha individual darslar.' },
+        { initials: 'DR', name: 'Dilnoza Rahimova', subject: 'Matematika', price: '120 000 soʻm', bio: 'Toshkent davlat universiteti bitiruvchisi. DTM va olimpiadaga tayyorlayman, 7 yillik tajriba.' },
+        { initials: 'ST', name: 'Sardor Toshmatov', subject: 'Fizika', price: '130 000 soʻm', bio: 'Mexanika va elektrni oddiy misollar bilan tushuntiraman. Respublika olimpiadasi sovrindori.' },
+        { initials: 'MY', name: 'Madina Yusupova', subject: 'Ingliz tili', price: '100 000 soʻm', bio: 'Boshlangʻich va oʻrta daraja. Maktab oʻquvchilari bilan 4 yillik tajriba, darslar oʻyin elementlari bilan.' },
+        { initials: 'JE', name: 'Jasur Ergashev', subject: 'Kimyo', price: '110 000 soʻm', bio: 'Tibbiyot oliygohlariga kirish imtihoniga tayyorlov. Organik kimyo va masalalar yechish.' },
+        { initials: 'NS', name: 'Nilufar Saidova', subject: 'Informatika', price: '140 000 soʻm', bio: 'Python va algoritmlar asoslari. IT-maktablarga va dasturlash olimpiadalariga tayyorlov.' }
+      ],
+      steps: [
+        { n: '1', title: 'Ustozni tanlang', text: 'Fan va narx boʻyicha filtrlab, profil va tajribasini koʻrib chiqing.' },
+        { n: '2', title: 'Vaqtni band qiling', text: 'Ustoz profilidagi boʻsh vaqtlardan birini tanlang va soʻrov yuboring.' },
+        { n: '3', title: 'Darsga keling', text: 'Ustoz soʻrovni tasdiqlagach, dars belgilanadi. Toʻlov ustoz bilan bevosita kelishiladi.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

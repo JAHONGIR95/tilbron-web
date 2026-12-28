@@ -1,0 +1,213 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 880,
+      "title": "11 · Ustozlarni tasdiqlash",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Tutors-Confirm.dc.html",
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 880,
+      "title": "11 · Tasdiqlash oynasi",
+      "expand": "fill"
+    },
+    {
+      "file": "Tutors-Loading.dc.html",
+      "x": 2720,
+      "y": 0,
+      "w": 1280,
+      "h": 880,
+      "title": "11 · Yuklanish",
+      "expand": "fill"
+    },
+    {
+      "file": "Tutors-Empty.dc.html",
+      "x": 4080,
+      "y": 0,
+      "w": 1280,
+      "h": 880,
+      "title": "11 · Boʻsh holat",
+      "expand": "fill"
+    },
+    {
+      "file": "Tutors-Error.dc.html",
+      "x": 5440,
+      "y": 0,
+      "w": 1280,
+      "h": 880,
+      "title": "11 · Xato",
+      "expand": "fill"
+    },
+    {
+      "file": "Lessons.dc.html",
+      "x": 0,
+      "y": 1300,
+      "w": 1280,
+      "h": 880,
+      "title": "12 · Darslarni yakunlash",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Lessons-Confirm.dc.html",
+      "x": 1360,
+      "y": 1300,
+      "w": 1280,
+      "h": 880,
+      "title": "12 · Yakunlash oynasi",
+      "expand": "fill"
+    },
+    {
+      "file": "Lessons-Conflict.dc.html",
+      "x": 2720,
+      "y": 1300,
+      "w": 1280,
+      "h": 880,
+      "title": "12 · 409 — holat oʻzgargan",
+      "expand": "fill"
+    },
+    {
+      "file": "Lessons-Loading.dc.html",
+      "x": 4080,
+      "y": 1300,
+      "w": 1280,
+      "h": 880,
+      "title": "12 · Yuklanish",
+      "expand": "fill"
+    },
+    {
+      "file": "Lessons-Empty.dc.html",
+      "x": 5440,
+      "y": 1300,
+      "w": 1280,
+      "h": 880,
+      "title": "12 · Boʻsh holat",
+      "expand": "fill"
+    },
+    {
+      "file": "Lessons-Error.dc.html",
+      "x": 6800,
+      "y": 1300,
+      "w": 1280,
+      "h": 880,
+      "title": "12 · Xato",
+      "expand": "fill"
+    },
+    {
+      "file": "AdminNav.dc.html",
+      "x": 0,
+      "y": 2600,
+      "w": 1280,
+      "h": 64,
+      "title": "Admin menyusi (komponent)"
+    },
+    {
+      "file": "Forbidden.dc.html",
+      "x": 1360,
+      "y": 2600,
+      "w": 1280,
+      "h": 720,
+      "title": "403 · Ruxsat yoʻq",
+      "expand": "fill"
+    },
+    {
+      "file": "Tutors-Mobile.dc.html",
+      "x": 0,
+      "y": 3740,
+      "w": 390,
+      "h": 2280,
+      "title": "11 · Mobil — kartochkalar",
+      "is_interactive": true
+    },
+    {
+      "file": "Tutors-Mobile-Confirm.dc.html",
+      "x": 470,
+      "y": 3740,
+      "w": 390,
+      "h": 844,
+      "title": "11 · Mobil — tasdiqlash oynasi"
+    },
+    {
+      "file": "Tutors-Mobile-Loading.dc.html",
+      "x": 940,
+      "y": 3740,
+      "w": 390,
+      "h": 844,
+      "title": "11 · Mobil — yuklanish"
+    },
+    {
+      "file": "Lessons-Mobile.dc.html",
+      "x": 1410,
+      "y": 3740,
+      "w": 390,
+      "h": 1700,
+      "title": "12 · Mobil — kartochkalar",
+      "is_interactive": true
+    },
+    {
+      "file": "Lessons-Mobile-Empty.dc.html",
+      "x": 1880,
+      "y": 3740,
+      "w": 390,
+      "h": 844,
+      "title": "12 · Mobil — boʻsh holat"
+    },
+    {
+      "file": "Forbidden-Mobile.dc.html",
+      "x": 2350,
+      "y": 3740,
+      "w": 390,
+      "h": 844,
+      "title": "403 · Mobil"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "t1",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 6720,
+      "text": "11 · Ustozlarni tasdiqlash — desktop 1280",
+      "kind": "title1"
+    },
+    {
+      "id": "t2",
+      "x": 0,
+      "y": 1000,
+      "w": 240,
+      "maxW": 8000,
+      "text": "12 · Darslarni yakunlash — desktop 1280",
+      "kind": "title1"
+    },
+    {
+      "id": "t3",
+      "x": 0,
+      "y": 2300,
+      "w": 240,
+      "maxW": 2640,
+      "text": "Umumiy: admin menyusi va 403",
+      "kind": "title1"
+    },
+    {
+      "id": "t4",
+      "x": 0,
+      "y": 3440,
+      "w": 240,
+      "maxW": 2740,
+      "text": "Mobil 390 — jadval kartochkalarga aylanadi",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

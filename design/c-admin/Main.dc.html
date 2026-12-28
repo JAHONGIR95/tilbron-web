@@ -1,0 +1,266 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#fbfaf7;--foreground:#1b2430;--card:#ffffff;--card-foreground:#1b2430;--popover:#ffffff;--popover-foreground:#1b2430;--primary:#0e6b62;--primary-foreground:#ffffff;--primary-hover:#0b5a52;--secondary:#f0ece4;--secondary-foreground:#2b3440;--secondary-hover:#e6e0d5;--muted:#f2efe9;--muted-foreground:#5d6470;--accent:#fcefe2;--accent-foreground:#7a3a0e;--destructive:#c0392b;--destructive-foreground:#ffffff;--destructive-hover:#a53024;--border:#e4dfd5;--input:#8e887d;--ring:#0e6b62;--status-pending:#fdf1d6;--status-pending-foreground:#8a4b00;--status-confirmed:#e3eefc;--status-confirmed-foreground:#1d4ed8;--status-completed:#e2f4e6;--status-completed-foreground:#17663a;--status-cancelled:#eeeeec;--status-cancelled-foreground:#52555b;--brand-apricot:#e8913a;--shadow-sm:0 1px 2px rgba(27, 36, 48, 0.06);--shadow-md:0 4px 12px rgba(27, 36, 48, 0.08), 0 1px 3px rgba(27, 36, 48, 0.06);--shadow-lg:0 16px 40px rgba(27, 36, 48, 0.16), 0 2px 6px rgba(27, 36, 48, 0.08);--space-0\.5:2px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;--radius-sm:6px;--radius-md:8px;--radius:10px;--radius-xl:14px;--radius-full:9999px;--font-sans:"Onest", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;--text-display:700 36px/44px var(--font-sans);--text-h1:700 30px/36px var(--font-sans);--text-h2:600 24px/32px var(--font-sans);--text-h3:600 20px/28px var(--font-sans);--text-h4:600 18px/26px var(--font-sans);--text-body-lg:400 18px/28px var(--font-sans);--text-body:400 16px/24px var(--font-sans);--text-body-sm:400 14px/20px var(--font-sans);--text-label:500 14px/20px var(--font-sans);--text-caption:500 12px/16px var(--font-sans);--text-price:700 20px/28px var(--font-sans);}}</style>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Ustozlarni tasdiqlash</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes tb-spin{to{transform:rotate(360deg)}}
+@keyframes tb-pulse{50%{opacity:.5}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div ref="{{ setRoot }}" style="position: relative; min-height: 100vh; background: #fbfaf7; color: #1b2430; font-family: Onest, ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 16px; line-height: 24px">
+<dc-import name="AdminNav" active="tutors" layout="{{ navLayout }}" tutor-count="{{ navCount }}" hint-size="100%,64px"></dc-import>
+<main style="{{ mainStyle }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.02em">Ustozlarni tasdiqlash</h1>
+<p style="margin: 0; max-width: 65ch; font-size: 16px; line-height: 24px; color: #5d6470">Roʻyxatdan oʻtib, tasdiq kutayotgan ustozlar. Tasdiqlangan ustoz katalogda koʻrinadi va dars soʻrovlarini qabul qila boshlaydi.</p>
+</div>
+
+<sc-if value="{{ showTable }}" hint-placeholder-val="{{ true }}">
+<div style="background: #ffffff; border: 1px solid #e4dfd5; border-radius: 10px; box-shadow: 0 1px 2px rgb(27 36 48 / 0.06); overflow-x: auto">
+<table style="width: 100%; min-width: 760px; border-collapse: separate; border-spacing: 0; overflow: clip; font-size: 14px; line-height: 20px">
+<caption style="caption-side: bottom; text-align: left; padding: 12px 16px; color: #5d6470; border-top: 1px solid #e4dfd5">Jami {{ count }} ta ariza</caption>
+<thead>
+<tr>
+<th scope="col" style="width: 38%; height: 40px; padding: 0 16px; text-align: left; font-weight: 500; color: #5d6470; background: #f2efe9; white-space: nowrap">Ustoz</th>
+<th scope="col" style="width: 16%; height: 40px; padding: 0 16px; text-align: left; font-weight: 500; color: #5d6470; background: #f2efe9; white-space: nowrap">Fan</th>
+<th scope="col" style="width: 15%; height: 40px; padding: 0 16px; text-align: right; font-weight: 500; color: #5d6470; background: #f2efe9; white-space: nowrap">Narx / soat</th>
+<th scope="col" style="width: 17%; height: 40px; padding: 0 16px; text-align: left; font-weight: 500; color: #5d6470; background: #f2efe9; white-space: nowrap">Roʻyxatdan oʻtgan</th>
+<th scope="col" style="width: 14%; height: 40px; padding: 0 16px; text-align: right; font-weight: 500; color: #5d6470; background: #f2efe9"><span style="position: absolute; left: -9999px">Amal</span></th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{ rows }}" as="row" hint-placeholder-count="5">
+<tr>
+<th scope="row" style="padding: 12px 16px; border-top: 1px solid #e4dfd5; text-align: left; font-weight: 400; vertical-align: middle"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500; color: #1b2430">{{ row.name }}</span><span style="color: #5d6470">{{ row.bio }}</span></div></th>
+<td style="padding: 12px 16px; border-top: 1px solid #e4dfd5; vertical-align: middle">{{ row.subject }}</td>
+<td style="padding: 12px 16px; border-top: 1px solid #e4dfd5; vertical-align: middle; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap">{{ row.price }}</td>
+<td style="padding: 12px 16px; border-top: 1px solid #e4dfd5; vertical-align: middle; color: #5d6470; font-variant-numeric: tabular-nums; white-space: nowrap">{{ row.date }}</td>
+<td style="padding: 12px 16px; border-top: 1px solid #e4dfd5; vertical-align: middle; text-align: right"><button type="button" onClick="{{ row.open }}" aria-label="{{ row.label }}" style="display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 12px; border: 1px solid transparent; border-radius: 8px; background: #0e6b62; color: #ffffff; font: inherit; font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; cursor: pointer">Tasdiqlash</button></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</sc-if>
+
+<sc-if value="{{ showCards }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #5d6470">Jami {{ count }} ta ariza</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{ rows }}" as="row" hint-placeholder-count="3">
+<li style="background: #ffffff; border: 1px solid #e4dfd5; border-radius: 10px; box-shadow: 0 1px 2px rgb(27 36 48 / 0.06); padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600">{{ row.name }}</h2>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #5d6470">{{ row.bio }}</p>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 14px; line-height: 20px">
+<dt style="color: #5d6470">Fan</dt><dd style="margin: 0; text-align: right; font-weight: 500">{{ row.subject }}</dd>
+<dt style="color: #5d6470">Narx</dt><dd style="margin: 0; text-align: right; font-weight: 500; font-variant-numeric: tabular-nums">{{ row.priceFull }}</dd>
+<dt style="color: #5d6470">Roʻyxatdan oʻtgan</dt><dd style="margin: 0; text-align: right; font-variant-numeric: tabular-nums">{{ row.date }}</dd>
+</dl>
+<button type="button" onClick="{{ row.open }}" aria-label="{{ row.label }}" style="display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 44px; padding: 0 24px; border: 1px solid transparent; border-radius: 8px; background: #0e6b62; color: #ffffff; font: inherit; font-size: 16px; line-height: 24px; font-weight: 500; cursor: pointer">Tasdiqlash</button>
+</li>
+</sc-for>
+</ul>
+</div>
+</sc-if>
+
+<sc-if value="{{ loadingDesktop }}" hint-placeholder-val="{{ false }}">
+<div aria-busy="true" aria-label="Arizalar yuklanmoqda" style="background: #ffffff; border: 1px solid #e4dfd5; border-radius: 10px; box-shadow: 0 1px 2px rgb(27 36 48 / 0.06); overflow: hidden">
+<div aria-hidden="true" style="height: 40px; background: #f2efe9; display: grid; grid-template-columns: 38fr 16fr 15fr 17fr 14fr; align-items: center; padding: 0 16px; gap: 32px; font-size: 14px; line-height: 20px; font-weight: 500; color: #5d6470"><span>Ustoz</span><span>Fan</span><span style="text-align: right">Narx / soat</span><span>Roʻyxatdan oʻtgan</span><span></span></div>
+<sc-for list="{{ skel }}" as="s" hint-placeholder-count="5">
+<div aria-hidden="true" style="display: grid; grid-template-columns: 38fr 16fr 15fr 17fr 14fr; align-items: center; gap: 32px; padding: 14px 16px; border-top: 1px solid #e4dfd5">
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 14px; width: {{ s.a }}; border-radius: 6px; background: #f2efe9; animation: tb-pulse 1.6s ease-in-out infinite"></div><div style="height: 12px; width: {{ s.b }}; border-radius: 6px; background: #f2efe9; animation: tb-pulse 1.6s ease-in-out infinite"></div></div>
+<div style="height: 14px; width: 70%; border-radius: 6px; background: #f2efe9; animation: tb-pulse 1.6s ease-in-out infinite"></div>
+<div style="height: 14px; width: 80%; justify-self: end; border-radius: 6px; background: #f2efe9; animation: tb-pulse 1.6s ease-in-out infinite"></div>
+<div style="height: 14px; width: 75%; border-radius: 6px; background: #f2efe9; animation: tb-pulse 1.6s ease-in-out infinite"></div>
+<div style="height: 36px; width: 100px; justify-self: end; border-radius: 8px; background: #f2efe9; animation: tb-pulse 1.6s ease-in-out infinite"></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ loadingMobile }}" hint-placeholder-val="{{ false }}">
+<div aria-busy="true" aria-label="Arizalar yuklanmoqda" style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{ skelCards }}" as="s" hint-placeholder-count="3">
+<div aria-hidden="true" style="background: #ffffff; border: 1px solid #e4dfd5; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="height: 18px; width: 55%; border-radius: 6px; background: #f2efe9; animation: tb-pulse 1.6s ease-in-out infinite"></div>
+<div style="height: 12px; width: 80%; border-radius: 6px; background: #f2efe9; animation: tb-pulse 1.6s ease-in-out infinite"></div>
+<div style="height: 12px; width: 100%; border-radius: 6px; background: #f2efe9; margin-top: 8px; animation: tb-pulse 1.6s ease-in-out infinite"></div>
+<div style="height: 12px; width: 100%; border-radius: 6px; background: #f2efe9; animation: tb-pulse 1.6s ease-in-out infinite"></div>
+<div style="height: 44px; width: 100%; border-radius: 8px; background: #f2efe9; margin-top: 4px; animation: tb-pulse 1.6s ease-in-out infinite"></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ showEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 48px 24px; border: 1px dashed #e4dfd5; border-radius: 10px; background: #ffffff">
+<div style="width: 48px; height: 48px; border-radius: 9999px; background: #fcefe2; color: #7a3a0e; display: grid; place-items: center; margin-bottom: 8px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="m16 11 2 2 4-4"></path></svg></div>
+<h2 style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600">Tasdiq kutayotgan ustozlar yoʻq</h2>
+<p style="margin: 0 0 8px; max-width: 42ch; font-size: 14px; line-height: 20px; color: #5d6470">Barcha arizalar koʻrib chiqilgan. Yangi ustoz roʻyxatdan oʻtsa, arizasi shu yerda paydo boʻladi.</p>
+<button type="button" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border: 1px solid #8e887d; border-radius: 8px; background: #ffffff; color: #1b2430; font: inherit; font-size: 14px; line-height: 20px; font-weight: 500; cursor: pointer">Roʻyxatni yangilash</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ showError }}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 48px 24px; border: 1px dashed #e4dfd5; border-radius: 10px; background: #ffffff">
+<div style="width: 48px; height: 48px; border-radius: 9999px; background: #fcefe2; color: #c0392b; display: grid; place-items: center; margin-bottom: 8px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4M12 17h.01"></path></svg></div>
+<h2 style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600">Maʼlumotni yuklab boʻlmadi</h2>
+<p style="margin: 0 0 8px; max-width: 42ch; font-size: 14px; line-height: 20px; color: #5d6470">Internet aloqasini tekshirib, qayta urinib koʻring.</p>
+<button type="button" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border: 1px solid #8e887d; border-radius: 8px; background: #ffffff; color: #1b2430; font: inherit; font-size: 14px; line-height: 20px; font-weight: 500; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>Qayta urinish</button>
+</div>
+</sc-if>
+</main>
+
+<sc-if value="{{ dialog }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 10; background: rgb(27 36 48 / 0.5); display: flex; justify-content: center; align-items: flex-start; padding: 160px 16px 16px">
+<div role="alertdialog" aria-modal="true" aria-labelledby="tb-dlg-title" aria-describedby="tb-dlg-desc" style="position: relative; width: 100%; max-width: 440px; box-sizing: border-box; background: #ffffff; border-radius: 14px; box-shadow: 0 16px 40px rgb(27 36 48 / 0.16), 0 2px 6px rgb(27 36 48 / 0.08); padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<button type="button" aria-label="Yopish" onClick="{{ close }}" style="position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border: 0; border-radius: 6px; background: transparent; color: #5d6470; display: grid; place-items: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+<div style="display: flex; flex-direction: column; gap: 4px; padding-right: 32px">
+<h2 id="tb-dlg-title" style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600">Ustozni tasdiqlaysizmi?</h2>
+<p id="tb-dlg-desc" style="margin: 0; font-size: 14px; line-height: 20px; color: #5d6470">Tasdiqlangach, ustoz katalogda koʻrinadi va oʻquvchilar undan dars band qila oladi.</p>
+</div>
+<dl style="margin: 0; background: #f2efe9; border-radius: 8px; padding: 12px 16px; display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: 14px; line-height: 20px">
+<dt style="color: #5d6470">Ustoz</dt><dd style="margin: 0; font-weight: 500">{{ dName }}</dd>
+<dt style="color: #5d6470">Fan</dt><dd style="margin: 0">{{ dSubject }}</dd>
+<dt style="color: #5d6470">Narx</dt><dd style="margin: 0; font-variant-numeric: tabular-nums">{{ dPrice }}</dd>
+<dt style="color: #5d6470">Bio</dt><dd style="margin: 0">{{ dBio }}</dd>
+</dl>
+<div style="{{ footerStyle }}">
+<button type="button" onClick="{{ close }}" style="{{ backBtn }}">Ortga</button>
+<button type="button" onClick="{{ confirm }}" disabled="{{ busy }}" aria-busy="{{ busy }}" style="{{ okBtn }}"><sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="animation: tb-spin .8s linear infinite"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg>Kuting…</sc-if><sc-if value="{{ notBusy }}" hint-placeholder-val="{{ true }}">Tasdiqlash</sc-if></button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="{{ toastStyle }}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17663a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600">{{ toastTitle }}</p>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #5d6470">{{ toastDesc }}</p>
+</div>
+<button type="button" aria-label="Yopish" onClick="{{ closeToast }}" style="flex: none; width: 32px; height: 32px; margin: -6px -6px 0 0; border: 0; border-radius: 6px; background: transparent; color: #5d6470; display: grid; place-items: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"view":{"editor":"enum","options":["data","confirm","loading","empty","error"],"default":"data"},"layout":{"editor":"enum","options":["auto","desktop","mobile"],"default":"auto"},"$preview":{"width":1280,"height":880}}'>
+class Component extends DCLogic {
+  seed = [
+    { id: 1, name: 'Aziz Karimov', subject: 'Ingliz tili', price: 15000000, bio: 'IELTS 8.0, 5 yillik tajriba', date: '10-dekabr, 10:00' },
+    { id: 2, name: 'Dilnoza Rahimova', subject: 'Matematika', price: 12000000, bio: 'DTM testlariga tayyorlov, maktabda 7 yil dars bergan', date: '12-dekabr, 14:30' },
+    { id: 3, name: 'Gʻayrat Toʻxtayev', subject: 'Fizika', price: 9000000, bio: 'Olimpiadaga tayyorlov, TATU magistri', date: '14-dekabr, 09:15' },
+    { id: 4, name: 'Shahnoza Yoʻldosheva', subject: 'Rus tili', price: 10000000, bio: 'Soʻzlashuv va grammatika, boshlangʻich darajadan', date: '18-dekabr, 18:40' },
+    { id: 5, name: 'Bekzod Normatov', subject: 'Kimyo', price: 11000000, bio: 'Tibbiyot oliygohlariga tayyorlov', date: '21-dekabr, 11:05' },
+    { id: 6, name: 'Oʻlmasbek Qodirov', subject: 'Informatika', price: 13000000, bio: 'Python va algoritmlar, 4 yillik tajriba', date: '23-dekabr, 20:10' },
+    { id: 7, name: 'Nilufar Ergasheva', subject: 'Ona tili va adabiyot', price: 8000000, bio: 'Milliy sertifikatga tayyorlov', date: '24-dekabr, 16:25' }
+  ];
+  state = { items: this.seed.slice(), openId: null, busy: false, toast: null, narrow: false };
+  setRoot = (el) => { this.root = el; };
+
+  componentDidMount() {
+    try {
+      if (this.root && typeof ResizeObserver !== 'undefined') {
+        this.ro = new ResizeObserver((e) => {
+          const n = e[0].contentRect.width < 640;
+          if (n !== this.state.narrow) this.setState({ narrow: n });
+        });
+        this.ro.observe(this.root);
+      }
+    } catch (err) {}
+  }
+  componentWillUnmount() {
+    if (this.ro) this.ro.disconnect();
+    clearTimeout(this.t1); clearTimeout(this.t2);
+  }
+
+  fmt(tiyin) {
+    return String(Math.round(tiyin / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0soʻm';
+  }
+
+  approve(id) {
+    const t = this.state.items.find((x) => x.id === id);
+    if (!t) return;
+    this.setState({ busy: true });
+    this.t1 = setTimeout(() => {
+      this.setState({
+        items: this.state.items.filter((x) => x.id !== id),
+        openId: null, busy: false,
+        toast: { title: 'Ustoz tasdiqlandi', desc: t.name + ' endi katalogda koʻrinadi.' }
+      });
+      clearTimeout(this.t2);
+      this.t2 = setTimeout(() => this.setState({ toast: null }), 4000);
+    }, 900);
+  }
+
+  renderVals() {
+    const view = this.props.view ?? 'data';
+    const lay = this.props.layout ?? 'auto';
+    const mobile = lay === 'mobile' || (lay === 'auto' && this.state.narrow);
+    const items = this.state.items;
+    const list = view === 'data' || view === 'confirm';
+    const has = list && items.length > 0;
+    const openId = view === 'confirm' ? 2 : this.state.openId;
+    const open = list ? items.find((t) => t.id === openId) : null;
+    const busy = view === 'confirm' ? false : this.state.busy;
+    const btn = 'display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; font: inherit; font-weight: 500; cursor: pointer; ' +
+      (mobile ? 'width: 100%; height: 44px; padding: 0 24px; font-size: 16px; line-height: 24px; ' : 'height: 40px; padding: 0 16px; font-size: 14px; line-height: 20px; ');
+    return {
+      setRoot: this.setRoot,
+      navLayout: mobile ? 'mobile' : 'desktop',
+      navCount: view === 'loading' || view === 'error' ? null : (list ? items.length : 0),
+      mainStyle: 'max-width: 1184px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; ' +
+        (mobile ? 'padding: 24px 16px 32px; gap: 24px' : 'padding: 40px 32px 48px; gap: 32px'),
+      count: items.length,
+      showTable: has && !mobile,
+      showCards: has && mobile,
+      loadingDesktop: view === 'loading' && !mobile,
+      loadingMobile: view === 'loading' && mobile,
+      showEmpty: view === 'empty' || (list && items.length === 0),
+      showError: view === 'error',
+      skel: [{ a: '45%', b: '70%' }, { a: '55%', b: '60%' }, { a: '40%', b: '75%' }, { a: '50%', b: '55%' }, { a: '45%', b: '65%' }],
+      skelCards: [1, 2, 3],
+      rows: items.map((t) => ({
+        name: t.name, subject: t.subject, bio: t.bio, date: t.date,
+        price: this.fmt(t.price), priceFull: this.fmt(t.price) + ' / soat',
+        label: t.name + ' — tasdiqlash',
+        open: () => this.setState({ openId: t.id })
+      })),
+      dialog: !!open,
+      dName: open ? open.name : '', dSubject: open ? open.subject : '',
+      dPrice: open ? this.fmt(open.price) + ' / soat' : '', dBio: open ? open.bio : '',
+      busy, notBusy: !busy,
+      close: () => { if (!this.state.busy) this.setState({ openId: null }); },
+      confirm: () => { if (open && !this.state.busy) this.approve(open.id); },
+      footerStyle: mobile ? 'display: flex; flex-direction: column-reverse; gap: 8px; margin-top: 8px' : 'display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px',
+      backBtn: btn + 'background: #ffffff; color: #1b2430; border: 1px solid #8e887d',
+      okBtn: btn + 'background: #0e6b62; color: #ffffff; border: 1px solid transparent' + (busy ? '; opacity: 0.5; cursor: not-allowed' : ''),
+      toast: !!this.state.toast,
+      toastTitle: this.state.toast ? this.state.toast.title : '',
+      toastDesc: this.state.toast ? this.state.toast.desc : '',
+      closeToast: () => this.setState({ toast: null }),
+      toastStyle: 'position: absolute; z-index: 20; box-sizing: border-box; display: flex; gap: 12px; align-items: flex-start; background: #ffffff; border: 1px solid #e4dfd5; border-radius: 10px; box-shadow: 0 16px 40px rgb(27 36 48 / 0.16), 0 2px 6px rgb(27 36 48 / 0.08); padding: 16px; ' +
+        (mobile ? 'left: 16px; right: 16px; bottom: 16px' : 'right: 24px; bottom: 24px; width: 380px')
+    };
+  }
+}
+</script>
+</body>
+</html>

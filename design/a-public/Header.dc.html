@@ -1,0 +1,81 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#fbfaf7;--foreground:#1b2430;--card:#ffffff;--card-foreground:#1b2430;--popover:#ffffff;--popover-foreground:#1b2430;--primary:#0e6b62;--primary-foreground:#ffffff;--primary-hover:#0b5a52;--secondary:#f0ece4;--secondary-foreground:#2b3440;--secondary-hover:#e6e0d5;--muted:#f2efe9;--muted-foreground:#5d6470;--accent:#fcefe2;--accent-foreground:#7a3a0e;--destructive:#c0392b;--destructive-foreground:#ffffff;--destructive-hover:#a53024;--border:#e4dfd5;--input:#8e887d;--ring:#0e6b62;--status-pending:#fdf1d6;--status-pending-foreground:#8a4b00;--status-confirmed:#e3eefc;--status-confirmed-foreground:#1d4ed8;--status-completed:#e2f4e6;--status-completed-foreground:#17663a;--status-cancelled:#eeeeec;--status-cancelled-foreground:#52555b;--brand-apricot:#e8913a;--shadow-sm:0 1px 2px rgba(27, 36, 48, 0.06);--shadow-md:0 4px 12px rgba(27, 36, 48, 0.08), 0 1px 3px rgba(27, 36, 48, 0.06);--shadow-lg:0 16px 40px rgba(27, 36, 48, 0.16), 0 2px 6px rgba(27, 36, 48, 0.08);--space-0\.5:2px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;--radius-sm:6px;--radius-md:8px;--radius:10px;--radius-xl:14px;--radius-full:9999px;--font-sans:"Onest", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;--text-display:700 36px/44px var(--font-sans);--text-h1:700 30px/36px var(--font-sans);--text-h2:600 24px/32px var(--font-sans);--text-h3:600 20px/28px var(--font-sans);--text-h4:600 18px/26px var(--font-sans);--text-body-lg:400 18px/28px var(--font-sans);--text-body:400 16px/24px var(--font-sans);--text-body-sm:400 14px/20px var(--font-sans);--text-label:500 14px/20px var(--font-sans);--text-caption:500 12px/16px var(--font-sans);--text-price:700 20px/28px var(--font-sans);}}</style>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Yuqori menyu — mehmon</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="tb.css">
+<link rel="stylesheet" href="ds/tilbron/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Onest";font-weight:400;font-display:swap;src:url("./assets/5264520e1bdf3ae79bb9a1277d5c3008.woff2") format("woff2")}
+@font-face{font-family:"Onest";font-weight:500;font-display:swap;src:url("./assets/7af441bfa12c1e43bdfd5c5ffc2923fd.woff2") format("woff2")}
+@font-face{font-family:"Onest";font-weight:600;font-display:swap;src:url("./assets/03c7b4e8af8de7ef22792bc433a28ba1.woff2") format("woff2")}
+@font-face{font-family:"Onest";font-weight:700;font-display:swap;src:url("./assets/4bfc22b0c803509434ea451974fb66aa.woff2") format("woff2")}
+body{margin:0}
+</style>
+</helmet>
+<header style="background: var(--background); color: var(--foreground); font-family: var(--font-sans); border-bottom: 1px solid var(--border);">
+  <div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; height: {{barH}}px; padding: 0 {{padX}}px; display: flex; align-items: center; gap: 24px;">
+    <a href="Main.dc.html" style="font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -0.02em; color: var(--foreground); text-decoration: none;">TilBron</a>
+    <sc-if value="{{desktop}}" hint-placeholder-val="{{ true }}">
+      <nav aria-label="Asosiy menyu" style="display: flex; gap: 4px;">
+        <a class="tb-navlink" href="Catalog.dc.html" aria-current="{{catalogCurrent}}">Ustozlar</a>
+      </nav>
+      <div style="flex-grow: 1;"></div>
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <a class="tb-btn tb-btn-ghost" href="Login.dc.html">Kirish</a>
+        <a class="tb-btn tb-btn-secondary" href="Register.dc.html">Roʻyxatdan oʻtish</a>
+      </div>
+    </sc-if>
+    <sc-if value="{{mobile}}" hint-placeholder-val="{{ false }}">
+      <div style="flex-grow: 1;"></div>
+      <button type="button" class="tb-btn tb-btn-ghost" style="width: 44px; height: 44px; padding: 0; margin-right: -8px;" aria-label="{{toggleLabel}}" aria-expanded="{{open}}" aria-controls="tb-mobile-menu" onClick="{{toggle}}">
+        <sc-if value="{{closed}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 20px; height: 20px;"><path d="M4 6h16M4 12h16M4 18h16"/></svg></sc-if>
+        <sc-if value="{{open}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 20px; height: 20px;"><path d="M18 6 6 18M6 6l12 12"/></svg></sc-if>
+      </button>
+    </sc-if>
+  </div>
+  <sc-if value="{{showMenu}}" hint-placeholder-val="{{ false }}">
+    <nav id="tb-mobile-menu" aria-label="Asosiy menyu" style="background: var(--card); border-top: 1px solid var(--border); padding: 8px 16px 16px; display: flex; flex-direction: column; gap: 4px; box-shadow: var(--shadow-md);">
+      <a class="tb-navlink" href="Main.dc.html" style="height: 48px; font-size: 16px;">Bosh sahifa</a>
+      <a class="tb-navlink" href="Catalog.dc.html" style="height: 48px; font-size: 16px;" aria-current="{{catalogCurrent}}">Ustozlar</a>
+      <div style="height: 1px; background: var(--border); margin: 8px 0;"></div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <a class="tb-btn tb-btn-outline tb-btn-lg tb-btn-block" href="Login.dc.html">Kirish</a>
+        <a class="tb-btn tb-btn-primary tb-btn-lg tb-btn-block" href="Register.dc.html">Roʻyxatdan oʻtish</a>
+      </div>
+    </nav>
+  </sc-if>
+  <sc-if value="{{showBackdrop}}" hint-placeholder-val="{{ false }}">
+    <div aria-hidden="true" style="height: 300px; background: rgba(27, 36, 48, 0.48);"></div>
+  </sc-if>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"device":{"editor":"enum","options":["desktop","mobile"],"default":"desktop"},"active":{"editor":"enum","options":["none","catalog"],"default":"none"},"menuOpen":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":65}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: !!props.menuOpen }; }
+  renderVals() {
+    const mobile = (this.props.device ?? 'desktop') === 'mobile';
+    const open = mobile && this.state.open;
+    return {
+      mobile, desktop: !mobile, open, closed: !open,
+      showMenu: open,
+      showBackdrop: open && !!this.props.menuOpen,
+      barH: mobile ? 56 : 64,
+      padX: mobile ? 16 : 64,
+      catalogCurrent: this.props.active === 'catalog' ? 'page' : undefined,
+      toggleLabel: open ? 'Menyuni yopish' : 'Menyuni ochish',
+      toggle: () => this.setState({ open: !this.state.open })
+    };
+  }
+}
+</script>
+</body>
+</html>

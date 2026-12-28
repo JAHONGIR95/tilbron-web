@@ -1,0 +1,536 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 2240,
+      "title": "Bosh sahifa — desktop",
+      "page": "bosh",
+      "is_interactive": true
+    },
+    {
+      "file": "Main-mobile.dc.html",
+      "x": 1360,
+      "y": 0,
+      "w": 375,
+      "h": 3980,
+      "title": "Bosh sahifa — mobil",
+      "page": "bosh",
+      "is_interactive": true
+    },
+    {
+      "file": "Catalog.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 1000,
+      "title": "Katalog — desktop",
+      "page": "katalog",
+      "is_interactive": true
+    },
+    {
+      "file": "Catalog-loading.dc.html",
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 1000,
+      "title": "Katalog — desktop, yuklanish",
+      "page": "katalog",
+      "is_interactive": true
+    },
+    {
+      "file": "Catalog-empty.dc.html",
+      "x": 2720,
+      "y": 0,
+      "w": 1280,
+      "h": 760,
+      "title": "Katalog — desktop, boʻsh",
+      "page": "katalog",
+      "is_interactive": true
+    },
+    {
+      "file": "Catalog-error.dc.html",
+      "x": 4080,
+      "y": 0,
+      "w": 1280,
+      "h": 760,
+      "title": "Katalog — desktop, xato",
+      "page": "katalog",
+      "is_interactive": true
+    },
+    {
+      "file": "Catalog-mobile.dc.html",
+      "x": 0,
+      "y": 1400,
+      "w": 375,
+      "h": 2000,
+      "title": "Katalog — mobil",
+      "page": "katalog",
+      "is_interactive": true
+    },
+    {
+      "file": "Catalog-mobile-loading.dc.html",
+      "x": 455,
+      "y": 1400,
+      "w": 375,
+      "h": 2000,
+      "title": "Katalog — mobil, yuklanish",
+      "page": "katalog",
+      "is_interactive": true
+    },
+    {
+      "file": "Catalog-mobile-empty.dc.html",
+      "x": 910,
+      "y": 1400,
+      "w": 375,
+      "h": 860,
+      "title": "Katalog — mobil, boʻsh",
+      "page": "katalog",
+      "is_interactive": true
+    },
+    {
+      "file": "Catalog-mobile-error.dc.html",
+      "x": 1365,
+      "y": 1400,
+      "w": 375,
+      "h": 860,
+      "title": "Katalog — mobil, xato",
+      "page": "katalog",
+      "is_interactive": true
+    },
+    {
+      "file": "Profile.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 940,
+      "title": "Ustoz profili — desktop",
+      "page": "profil",
+      "is_interactive": true
+    },
+    {
+      "file": "Profile-loading.dc.html",
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 940,
+      "title": "Ustoz profili — desktop, yuklanish",
+      "page": "profil",
+      "is_interactive": true
+    },
+    {
+      "file": "Profile-empty.dc.html",
+      "x": 2720,
+      "y": 0,
+      "w": 1280,
+      "h": 860,
+      "title": "Ustoz profili — desktop, boʻsh vaqt yoʻq",
+      "page": "profil",
+      "is_interactive": true
+    },
+    {
+      "file": "Profile-error.dc.html",
+      "x": 4080,
+      "y": 0,
+      "w": 1280,
+      "h": 760,
+      "title": "Ustoz profili — desktop, xato",
+      "page": "profil",
+      "is_interactive": true
+    },
+    {
+      "file": "Profile-mobile.dc.html",
+      "x": 0,
+      "y": 1340,
+      "w": 375,
+      "h": 1400,
+      "title": "Ustoz profili — mobil",
+      "page": "profil",
+      "is_interactive": true
+    },
+    {
+      "file": "Profile-mobile-loading.dc.html",
+      "x": 455,
+      "y": 1340,
+      "w": 375,
+      "h": 900,
+      "title": "Ustoz profili — mobil, yuklanish",
+      "page": "profil",
+      "is_interactive": true
+    },
+    {
+      "file": "Profile-mobile-empty.dc.html",
+      "x": 910,
+      "y": 1340,
+      "w": 375,
+      "h": 1040,
+      "title": "Ustoz profili — mobil, boʻsh vaqt yoʻq",
+      "page": "profil",
+      "is_interactive": true
+    },
+    {
+      "file": "Profile-mobile-error.dc.html",
+      "x": 1365,
+      "y": 1340,
+      "w": 375,
+      "h": 812,
+      "title": "Ustoz profili — mobil, xato",
+      "page": "profil",
+      "is_interactive": true
+    },
+    {
+      "file": "Login.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 680,
+      "title": "Kirish — desktop",
+      "page": "kirish",
+      "is_interactive": true
+    },
+    {
+      "file": "Login-invalid.dc.html",
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 720,
+      "title": "Kirish — desktop, maydon xatolari",
+      "page": "kirish",
+      "is_interactive": true
+    },
+    {
+      "file": "Login-wrong.dc.html",
+      "x": 2720,
+      "y": 0,
+      "w": 1280,
+      "h": 720,
+      "title": "Kirish — desktop, notoʻgʻri parol",
+      "page": "kirish",
+      "is_interactive": true
+    },
+    {
+      "file": "Login-mobile.dc.html",
+      "x": 0,
+      "y": 1200,
+      "w": 375,
+      "h": 760,
+      "title": "Kirish — mobil",
+      "page": "kirish",
+      "is_interactive": true
+    },
+    {
+      "file": "Login-mobile-invalid.dc.html",
+      "x": 455,
+      "y": 1200,
+      "w": 375,
+      "h": 800,
+      "title": "Kirish — mobil, maydon xatolari",
+      "page": "kirish",
+      "is_interactive": true
+    },
+    {
+      "file": "Login-mobile-wrong.dc.html",
+      "x": 910,
+      "y": 1200,
+      "w": 375,
+      "h": 800,
+      "title": "Kirish — mobil, notoʻgʻri parol",
+      "page": "kirish",
+      "is_interactive": true
+    },
+    {
+      "file": "Register.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 820,
+      "title": "Roʻyxatdan oʻtish — desktop, oʻquvchi",
+      "page": "royxat",
+      "is_interactive": true
+    },
+    {
+      "file": "Register-tutor.dc.html",
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 1420,
+      "title": "Roʻyxatdan oʻtish — desktop, ustoz",
+      "page": "royxat",
+      "is_interactive": true
+    },
+    {
+      "file": "Register-invalid.dc.html",
+      "x": 2720,
+      "y": 0,
+      "w": 1280,
+      "h": 880,
+      "title": "Roʻyxatdan oʻtish — desktop, oʻquvchi, xatolar",
+      "page": "royxat",
+      "is_interactive": true
+    },
+    {
+      "file": "Register-tutor-invalid.dc.html",
+      "x": 4080,
+      "y": 0,
+      "w": 1280,
+      "h": 1440,
+      "title": "Roʻyxatdan oʻtish — desktop, ustoz, xatolar",
+      "page": "royxat",
+      "is_interactive": true
+    },
+    {
+      "file": "Register-success.dc.html",
+      "x": 5440,
+      "y": 0,
+      "w": 1280,
+      "h": 620,
+      "title": "Roʻyxatdan oʻtish — desktop, ustoz arizasi qabul qilindi",
+      "page": "royxat",
+      "is_interactive": true
+    },
+    {
+      "file": "Register-mobile.dc.html",
+      "x": 0,
+      "y": 1840,
+      "w": 375,
+      "h": 812,
+      "title": "Roʻyxatdan oʻtish — mobil, oʻquvchi",
+      "page": "royxat",
+      "is_interactive": true
+    },
+    {
+      "file": "Register-mobile-tutor.dc.html",
+      "x": 455,
+      "y": 1840,
+      "w": 375,
+      "h": 1460,
+      "title": "Roʻyxatdan oʻtish — mobil, ustoz",
+      "page": "royxat",
+      "is_interactive": true
+    },
+    {
+      "file": "Register-mobile-invalid.dc.html",
+      "x": 910,
+      "y": 1840,
+      "w": 375,
+      "h": 880,
+      "title": "Roʻyxatdan oʻtish — mobil, oʻquvchi, xatolar",
+      "page": "royxat",
+      "is_interactive": true
+    },
+    {
+      "file": "Register-mobile-tutor-invalid.dc.html",
+      "x": 1365,
+      "y": 1840,
+      "w": 375,
+      "h": 1440,
+      "title": "Roʻyxatdan oʻtish — mobil, ustoz, xatolar",
+      "page": "royxat",
+      "is_interactive": true
+    },
+    {
+      "file": "Register-mobile-success.dc.html",
+      "x": 1820,
+      "y": 1840,
+      "w": 375,
+      "h": 812,
+      "title": "Roʻyxatdan oʻtish — mobil, ariza qabul qilindi",
+      "page": "royxat",
+      "is_interactive": true
+    },
+    {
+      "file": "Header.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 65,
+      "title": "Yuqori menyu — desktop, mehmon",
+      "page": "umumiy",
+      "is_interactive": true
+    },
+    {
+      "file": "Header-mobile.dc.html",
+      "x": 1360,
+      "y": 0,
+      "w": 375,
+      "h": 57,
+      "title": "Yuqori menyu — mobil, mehmon",
+      "page": "umumiy",
+      "is_interactive": true
+    },
+    {
+      "file": "Header-mobile-open.dc.html",
+      "x": 1815,
+      "y": 0,
+      "w": 375,
+      "h": 560,
+      "title": "Yuqori menyu — mobil, ochiq",
+      "page": "umumiy",
+      "is_interactive": true
+    },
+    {
+      "file": "NotFound.dc.html",
+      "x": 0,
+      "y": 960,
+      "w": 1280,
+      "h": 720,
+      "title": "404 — desktop",
+      "page": "umumiy",
+      "is_interactive": true
+    },
+    {
+      "file": "NotFound-mobile.dc.html",
+      "x": 1360,
+      "y": 960,
+      "w": 375,
+      "h": 812,
+      "title": "404 — mobil",
+      "page": "umumiy",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "t-bosh",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 1735,
+      "text": "Bosh sahifa — desktop 1280 px va mobil 375 px",
+      "kind": "title1",
+      "page": "bosh"
+    },
+    {
+      "id": "t-kat-d",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 5360,
+      "text": "Ustozlar katalogi — desktop, 1280 px",
+      "kind": "title1",
+      "page": "katalog"
+    },
+    {
+      "id": "t-kat-m",
+      "x": 0,
+      "y": 1100,
+      "w": 240,
+      "maxW": 1740,
+      "text": "Ustozlar katalogi — mobil, 375 px",
+      "kind": "title1",
+      "page": "katalog"
+    },
+    {
+      "id": "t-pro-d",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 5360,
+      "text": "Ustoz profili — desktop, 1280 px",
+      "kind": "title1",
+      "page": "profil"
+    },
+    {
+      "id": "t-pro-m",
+      "x": 0,
+      "y": 1040,
+      "w": 240,
+      "maxW": 1740,
+      "text": "Ustoz profili — mobil, 375 px",
+      "kind": "title1",
+      "page": "profil"
+    },
+    {
+      "id": "t-kir-d",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 4000,
+      "text": "Kirish — desktop, 1280 px",
+      "kind": "title1",
+      "page": "kirish"
+    },
+    {
+      "id": "t-kir-m",
+      "x": 0,
+      "y": 900,
+      "w": 240,
+      "maxW": 1285,
+      "text": "Kirish — mobil, 375 px",
+      "kind": "title1",
+      "page": "kirish"
+    },
+    {
+      "id": "t-reg-d",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 6720,
+      "text": "Roʻyxatdan oʻtish — desktop, 1280 px",
+      "kind": "title1",
+      "page": "royxat"
+    },
+    {
+      "id": "t-reg-m",
+      "x": 0,
+      "y": 1540,
+      "w": 240,
+      "maxW": 2195,
+      "text": "Roʻyxatdan oʻtish — mobil, 375 px",
+      "kind": "title1",
+      "page": "royxat"
+    },
+    {
+      "id": "t-menu",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 2190,
+      "text": "Yuqori menyu — mehmon",
+      "kind": "title1",
+      "page": "umumiy"
+    },
+    {
+      "id": "t-404",
+      "x": 0,
+      "y": 660,
+      "w": 240,
+      "maxW": 1735,
+      "text": "404 sahifasi",
+      "kind": "title1",
+      "page": "umumiy"
+    }
+  ],
+  "launch": {
+    "view": "canvas",
+    "page": "bosh"
+  },
+  "pages": [
+    {
+      "id": "bosh",
+      "name": "1. Bosh sahifa"
+    },
+    {
+      "id": "katalog",
+      "name": "2. Ustozlar katalogi"
+    },
+    {
+      "id": "profil",
+      "name": "3. Ustoz profili"
+    },
+    {
+      "id": "kirish",
+      "name": "4. Kirish"
+    },
+    {
+      "id": "royxat",
+      "name": "5. Roʻyxatdan oʻtish"
+    },
+    {
+      "id": "umumiy",
+      "name": "Menyu va 404"
+    }
+  ]
+}

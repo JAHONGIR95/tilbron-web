@@ -1,0 +1,171 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#fbfaf7;--foreground:#1b2430;--card:#ffffff;--card-foreground:#1b2430;--popover:#ffffff;--popover-foreground:#1b2430;--primary:#0e6b62;--primary-foreground:#ffffff;--primary-hover:#0b5a52;--secondary:#f0ece4;--secondary-foreground:#2b3440;--secondary-hover:#e6e0d5;--muted:#f2efe9;--muted-foreground:#5d6470;--accent:#fcefe2;--accent-foreground:#7a3a0e;--destructive:#c0392b;--destructive-foreground:#ffffff;--destructive-hover:#a53024;--border:#e4dfd5;--input:#8e887d;--ring:#0e6b62;--status-pending:#fdf1d6;--status-pending-foreground:#8a4b00;--status-confirmed:#e3eefc;--status-confirmed-foreground:#1d4ed8;--status-completed:#e2f4e6;--status-completed-foreground:#17663a;--status-cancelled:#eeeeec;--status-cancelled-foreground:#52555b;--brand-apricot:#e8913a;--shadow-sm:0 1px 2px rgba(27, 36, 48, 0.06);--shadow-md:0 4px 12px rgba(27, 36, 48, 0.08), 0 1px 3px rgba(27, 36, 48, 0.06);--shadow-lg:0 16px 40px rgba(27, 36, 48, 0.16), 0 2px 6px rgba(27, 36, 48, 0.08);--space-0\.5:2px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;--radius-sm:6px;--radius-md:8px;--radius:10px;--radius-xl:14px;--radius-full:9999px;--font-sans:"Onest", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;--text-display:700 36px/44px var(--font-sans);--text-h1:700 30px/36px var(--font-sans);--text-h2:600 24px/32px var(--font-sans);--text-h3:600 20px/28px var(--font-sans);--text-h4:600 18px/26px var(--font-sans);--text-body-lg:400 18px/28px var(--font-sans);--text-body:400 16px/24px var(--font-sans);--text-body-sm:400 14px/20px var(--font-sans);--text-label:500 14px/20px var(--font-sans);--text-caption:500 12px/16px var(--font-sans);--text-price:700 20px/28px var(--font-sans);}}</style>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>TilBron — ustozlar katalogi</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="tb.css">
+<link rel="stylesheet" href="ds/tilbron/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Onest";font-weight:400;font-display:swap;src:url("./assets/5264520e1bdf3ae79bb9a1277d5c3008.woff2") format("woff2")}
+@font-face{font-family:"Onest";font-weight:500;font-display:swap;src:url("./assets/7af441bfa12c1e43bdfd5c5ffc2923fd.woff2") format("woff2")}
+@font-face{font-family:"Onest";font-weight:600;font-display:swap;src:url("./assets/03c7b4e8af8de7ef22792bc433a28ba1.woff2") format("woff2")}
+@font-face{font-family:"Onest";font-weight:700;font-display:swap;src:url("./assets/4bfc22b0c803509434ea451974fb66aa.woff2") format("woff2")}
+body{margin:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: var(--background); color: var(--foreground); font-family: var(--font-sans);">
+  <dc-import name="Header" device="{{device}}" active="catalog" hint-size="100%,{{headerH}}px"></dc-import>
+  <main style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: {{padTop}}px {{padX}}px 64px; display: flex; flex-direction: column; gap: {{blockGap}}px;">
+    <div style="display: flex; flex-direction: column; gap: 4px;">
+      <h1 style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.02em;">Ustozlar</h1>
+      <sc-if value="{{showCount}}" hint-placeholder-val="{{ true }}">
+        <p style="margin: 0; font-size: 16px; line-height: 24px; color: var(--muted-foreground);" aria-live="polite">{{countText}}</p>
+      </sc-if>
+      <sc-if value="{{loading}}" hint-placeholder-val="{{ false }}">
+        <div class="tb-skel tb-skel-line" style="width: 160px; height: 16px; margin-top: 4px;" aria-hidden="true"></div>
+      </sc-if>
+    </div>
+
+    <form role="search" aria-label="Ustozlarni filtrlash" style="display: flex; flex-direction: {{filterDir}}; align-items: {{filterAlign}}; gap: {{filterGap}}px;">
+      <div class="tb-field" style="max-width: {{fieldW}};">
+        <label class="tb-label" for="f-subject">Fan</label>
+        <button type="button" class="tb-select" id="f-subject" aria-haspopup="listbox" aria-expanded="false">{{subjectValue}}</button>
+      </div>
+      <div class="tb-field" style="max-width: {{fieldW}};">
+        <label class="tb-label" for="f-price">Maksimal narx</label>
+        <button type="button" class="tb-select" id="f-price" aria-haspopup="listbox" aria-expanded="false">{{priceValue}}</button>
+      </div>
+      <sc-if value="{{filtersActive}}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="tb-btn tb-btn-ghost" style="align-self: {{clearAlign}};">Filtrlarni tozalash</button>
+      </sc-if>
+    </form>
+
+    <sc-if value="{{data}}" hint-placeholder-val="{{ true }}">
+      <div style="display: grid; grid-template-columns: {{gridCols}}; gap: {{gridGap}}px;">
+        <sc-for list="{{tutors}}" as="t" hint-placeholder-count="6">
+          <article class="tb-card tb-tutor" style="max-width: none;">
+            <div class="tb-card-header">
+              <div class="tb-tutor-head">
+                <div class="tb-avatar" aria-hidden="true">{{t.initials}}</div>
+                <div>
+                  <h2 class="tb-tutor-name">{{t.name}}</h2>
+                  <span class="tb-badge tb-badge-secondary tb-badge-plain tb-tutor-subject">{{t.subject}}</span>
+                </div>
+              </div>
+            </div>
+            <div class="tb-card-content"><p class="tb-tutor-bio">{{t.bio}}</p></div>
+            <div class="tb-tutor-footer" style="margin-top: auto;">
+              <div class="tb-price"><strong>{{t.price}}</strong><span>/ soat</span></div>
+              <a class="tb-btn tb-btn-outline tb-btn-block" href="Profile.dc.html">Profilni koʻrish</a>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+      <nav aria-label="Sahifalar" style="display: flex; justify-content: center; align-items: center; gap: 4px;">
+        <button type="button" class="tb-btn tb-btn-ghost" disabled aria-label="Oldingi sahifa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><sc-if value="{{desktop}}" hint-placeholder-val="{{ true }}">Oldingi</sc-if></button>
+        <sc-if value="{{desktop}}" hint-placeholder-val="{{ true }}">
+          <button type="button" class="tb-btn tb-btn-outline tb-page" aria-current="page">1</button>
+          <button type="button" class="tb-btn tb-btn-ghost tb-page">2</button>
+          <button type="button" class="tb-btn tb-btn-ghost tb-page">3</button>
+          <span aria-hidden="true" style="width: 40px; text-align: center; color: var(--muted-foreground);">…</span>
+          <button type="button" class="tb-btn tb-btn-ghost tb-page">7</button>
+        </sc-if>
+        <sc-if value="{{mobile}}" hint-placeholder-val="{{ false }}">
+          <span style="padding: 0 12px; font-size: 14px; line-height: 20px; color: var(--muted-foreground); font-variant-numeric: tabular-nums;">1 / 7 sahifa</span>
+        </sc-if>
+        <button type="button" class="tb-btn tb-btn-ghost" aria-label="Keyingi sahifa"><sc-if value="{{desktop}}" hint-placeholder-val="{{ true }}">Keyingi</sc-if><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      </nav>
+    </sc-if>
+
+    <sc-if value="{{loading}}" hint-placeholder-val="{{ false }}">
+      <div aria-busy="true" aria-label="Ustozlar yuklanmoqda" style="display: grid; grid-template-columns: {{gridCols}}; gap: {{gridGap}}px;">
+        <sc-for list="{{skeletons}}" as="k" hint-placeholder-count="6">
+          <div class="tb-card" aria-hidden="true" style="padding: 20px; gap: 16px;">
+            <div style="display: flex; gap: 12px; align-items: center;">
+              <div class="tb-skel tb-skel-circle" style="width: 48px; height: 48px; flex: none;"></div>
+              <div style="display: flex; flex-direction: column; gap: 8px; flex-grow: 1;">
+                <div class="tb-skel tb-skel-line" style="width: 60%; height: 18px;"></div>
+                <div class="tb-skel tb-skel-line" style="width: 80px; height: 20px;"></div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <div class="tb-skel tb-skel-line"></div>
+              <div class="tb-skel tb-skel-line" style="width: 70%;"></div>
+            </div>
+            <div class="tb-skel tb-skel-line" style="width: 140px; height: 24px;"></div>
+            <div class="tb-skel" style="height: 40px;"></div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+      <div class="tb-empty" style="padding: {{emptyPad}};">
+        <div class="tb-empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+        <h2 class="tb-empty-title">Ustoz topilmadi</h2>
+        <p class="tb-empty-desc">Bu filtrlar boʻyicha ustoz yoʻq. Boshqa fanni tanlang yoki narx chegarasini oshiring.</p>
+        <button type="button" class="tb-btn tb-btn-outline">Filtrlarni tozalash</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{error}}" hint-placeholder-val="{{ false }}">
+      <div class="tb-empty tb-empty-error" role="alert" style="padding: {{emptyPad}};">
+        <div class="tb-empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></svg></div>
+        <h2 class="tb-empty-title">Ustozlarni yuklab boʻlmadi</h2>
+        <p class="tb-empty-desc">Internet aloqasini tekshirib, qayta urinib koʻring.</p>
+        <button type="button" class="tb-btn tb-btn-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Qayta urinish</button>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"device":{"editor":"enum","options":["desktop","mobile"],"default":"desktop"},"state":{"editor":"enum","options":["data","loading","empty","error"],"default":"data"},"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const device = this.props.device ?? 'desktop';
+    const state = this.props.state ?? 'data';
+    const m = device === 'mobile';
+    const filtersActive = state === 'empty';
+    return {
+      device, mobile: m, desktop: !m,
+      data: state === 'data', loading: state === 'loading', empty: state === 'empty', error: state === 'error',
+      showCount: state === 'data' || state === 'empty',
+      countText: state === 'empty' ? '0 ta ustoz topildi' : '42 ta ustoz topildi',
+      filtersActive,
+      subjectValue: filtersActive ? 'Fizika' : 'Barcha fanlar',
+      priceValue: filtersActive ? '80 000 soʻmgacha' : 'Har qanday narx',
+      headerH: m ? 57 : 65,
+      padX: m ? 16 : 64,
+      padTop: m ? 24 : 40,
+      blockGap: m ? 20 : 24,
+      filterDir: m ? 'column' : 'row',
+      filterAlign: m ? 'stretch' : 'flex-end',
+      filterGap: m ? 16 : 16,
+      fieldW: m ? 'none' : '260px',
+      clearAlign: m ? 'flex-start' : 'flex-end',
+      gridCols: m ? 'minmax(0, 1fr)' : 'repeat(3, minmax(0, 1fr))',
+      gridGap: m ? 16 : 24,
+      emptyPad: m ? '40px 20px' : '64px 24px',
+      skeletons: [1, 2, 3, 4, 5, 6],
+      tutors: [
+        { initials: 'AK', name: 'Aziz Karimov', subject: 'Ingliz tili', price: '150 000 soʻm', bio: 'IELTS 8.0, 5 yillik tajriba. Grammatika, speaking va imtihonga tayyorlov boʻyicha individual darslar.' },
+        { initials: 'DR', name: 'Dilnoza Rahimova', subject: 'Matematika', price: '120 000 soʻm', bio: 'Toshkent davlat universiteti bitiruvchisi. DTM va olimpiadaga tayyorlayman, 7 yillik tajriba.' },
+        { initials: 'ST', name: 'Sardor Toshmatov', subject: 'Fizika', price: '130 000 soʻm', bio: 'Mexanika va elektrni oddiy misollar bilan tushuntiraman. Respublika olimpiadasi sovrindori.' },
+        { initials: 'MY', name: 'Madina Yusupova', subject: 'Ingliz tili', price: '100 000 soʻm', bio: 'Boshlangʻich va oʻrta daraja. Maktab oʻquvchilari bilan 4 yillik tajriba, darslar oʻyin elementlari bilan.' },
+        { initials: 'JE', name: 'Jasur Ergashev', subject: 'Kimyo', price: '110 000 soʻm', bio: 'Tibbiyot oliygohlariga kirish imtihoniga tayyorlov. Organik kimyo va masalalar yechish.' },
+        { initials: 'NS', name: 'Nilufar Saidova', subject: 'Informatika', price: '140 000 soʻm', bio: 'Python va algoritmlar asoslari. IT-maktablarga va dasturlash olimpiadalariga tayyorlov.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
