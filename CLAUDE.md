@@ -5,6 +5,7 @@ Backend: `tilbron-api` (NestJS 12, PostgreSQL). This is a learning and portfolio
 project: the developer writes the backend connection by hand; you build the UI.
 
 Read before UI work:
+
 - `docs/TILBRON_BRIEF.md` — product, roles, screens, API data shapes, formatting rules
 - `docs/TILBRON_DESIGN_SYSTEM.md` — tokens, font, states
 - `design/` — exported Claude Design screens (a-public, b-student-tutor, c-admin).
@@ -21,6 +22,7 @@ Do not add any other dependency without asking first.
 ## Architecture: Feature-Sliced Design
 
 Layers: `app` → `pages` → `features` → `entities` → `shared`.
+
 - Imports go only downward. No imports between slices of the same layer.
 - Every slice exposes a public API through its `index.ts`; import only from it.
 - Path alias: `@/` = `src/`.
@@ -40,6 +42,7 @@ If a task needs a change there, stop and tell the developer exactly what is need
 and why. Do not work around it (no copies, no wrappers, no other file doing the same job).
 
 What you may do:
+
 - Build all UI: pages, `features/*/ui`, `entities/*/ui`, `shared/ui`.
 - Write entity endpoints in `src/entities/*/api` with `baseApi.injectEndpoints`,
   importing `baseApi` from `@/shared/api`.
@@ -81,3 +84,10 @@ What you may do:
 - Do not commit or push. When a task is done, suggest a Conventional Commits
   message; the developer reviews and commits.
 - Never write secrets. Only `.env.example` may hold variable names with fake values.
+
+## Language
+
+- Talk to the developer in Uzbek (Latin script, ʻ in oʻ and gʻ): plans,
+  questions, progress notes, final summaries and review reports.
+- Code, identifiers and commit messages stay in English.
+- Code comments: English.
