@@ -9,6 +9,18 @@ function groupThousands(digits: string): string {
 }
 
 /**
+ * soʻm → tiyin, integer only. The only soʻm → tiyin conversion in the app:
+ * use it when sending an amount the user typed in soʻm to the API, or to pass
+ * a soʻm amount to formatMoney.
+ */
+export function somToTiyin(som: number): number {
+  if (!Number.isSafeInteger(som)) {
+    throw new TypeError(`somToTiyin expects a whole number of soʻm, got ${som}`)
+  }
+  return som * TIYIN_PER_SOM
+}
+
+/**
  * Formats an amount in tiyin (integer, as the API sends it) for display.
  * 15000000 → "150 000 soʻm", with U+00A0 between thousands and before the
  * currency. Integer math only, no floating point.

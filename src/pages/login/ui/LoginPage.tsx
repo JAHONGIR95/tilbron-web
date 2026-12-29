@@ -1,8 +1,16 @@
-import { useTranslation } from 'react-i18next'
+import { LoginForm, type LoginRequest } from '@/features/auth'
 
-// Placeholder: the screen is built in F3.
 export function LoginPage() {
-  const { t } = useTranslation()
+  // TODO(F4): connect to the session: call the login mutation from features/auth/api
+  // with `values`, then pass its isLoading as isSubmitting and the error message
+  // ("Telefon yoki parol notoʻgʻri" on 401) as serverError. On success, navigate on.
+  const handleSubmit = (values: LoginRequest) => {
+    void values
+  }
 
-  return <h1 className="text-3xl font-bold tracking-tight">{t('pages.login.title')}</h1>
+  return (
+    <div className="flex justify-center pt-2 md:pt-14">
+      <LoginForm onSubmit={handleSubmit} isSubmitting={false} />
+    </div>
+  )
 }

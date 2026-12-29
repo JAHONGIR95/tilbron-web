@@ -21,5 +21,13 @@ if (!Element.prototype.hasPointerCapture) {
 if (!Element.prototype.scrollIntoView) {
   Element.prototype.scrollIntoView = () => {}
 }
+// jsdom lacks ResizeObserver; Radix RadioGroup measures its items with it.
+if (typeof globalThis.ResizeObserver === 'undefined') {
+  globalThis.ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
+}
 // ScrollRestoration calls window.scrollTo, which jsdom does not implement.
 window.scrollTo = () => {}

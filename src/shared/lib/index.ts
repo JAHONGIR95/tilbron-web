@@ -7,5 +7,6 @@ export {
   formatPhone,
   formatTime,
   getTashkentDateKey,
+  somToTiyin,
 } from './format'
 export { getErrorStatus, isNotFoundError } from './api-error'

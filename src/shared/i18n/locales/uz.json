@@ -4,7 +4,82 @@
     "brand": "TilBron",
     "perHour": "/ soat",
     "retry": "Qayta urinish",
-    "skipToContent": "Asosiy kontentga oʻtish"
+    "skipToContent": "Asosiy kontentga oʻtish",
+    "wait": "Kuting…"
+  },
+  "auth": {
+    "login": {
+      "title": "Kirish",
+      "description": "Telefon raqamingiz va parolingiz bilan kiring.",
+      "submit": "Kirish",
+      "noAccount": "Hisobingiz yoʻqmi?",
+      "registerLink": "Roʻyxatdan oʻting"
+    },
+    "register": {
+      "title": "Roʻyxatdan oʻtish",
+      "description": "Bir necha daqiqada hisob yarating.",
+      "roleLabel": "Kim sifatida roʻyxatdan oʻtasiz?",
+      "roles": {
+        "student": "Oʻquvchi",
+        "tutor": "Ustoz"
+      },
+      "roleHint": {
+        "student": "Ustozlarni topib, ularning boʻsh vaqtini band qilasiz.",
+        "tutor": "Profilingiz admin tasdiqlagach, ustozlar katalogida koʻrinadi."
+      },
+      "tutorSection": "Ustoz maʼlumotlari",
+      "tutorNote": "Roʻyxatdan oʻtgach, arizangiz admin tomonidan koʻrib chiqiladi. Tasdiqlangunga qadar profilingiz katalogda koʻrinmaydi.",
+      "submit": "Roʻyxatdan oʻtish",
+      "haveAccount": "Hisobingiz bormi?",
+      "loginLink": "Kirish"
+    },
+    "success": {
+      "title": "Arizangiz qabul qilindi",
+      "description": "Arizangiz admin tomonidan koʻrib chiqiladi. Tasdiqlangach, profilingiz ustozlar katalogida koʻrinadi.",
+      "name": "Ism",
+      "subject": "Fan",
+      "price": "Narx",
+      "home": "Bosh sahifaga qaytish"
+    },
+    "serverErrorHint": "Maʼlumotlarni tekshirib, qayta urinib koʻring.",
+    "fields": {
+      "phone": "Telefon raqami",
+      "phonePrefix": "+998",
+      "phonePlaceholder": "90 123 45 67",
+      "password": "Parol",
+      "passwordHelp": "Kamida {{min}} ta belgi",
+      "showPassword": "Parolni koʻrsatish",
+      "fullName": "Ism va familiya",
+      "fullNamePlaceholder": "Masalan, Aziz Karimov",
+      "subject": "Fan",
+      "subjectPlaceholder": "Fanni tanlang",
+      "subjectsLoading": "Fanlar yuklanmoqda",
+      "subjectsError": "Fanlarni yuklab boʻlmadi",
+      "subjectsEmpty": "Hozircha fanlar qoʻshilmagan.",
+      "price": "Soatlik narx",
+      "priceUnit": "soʻm / soat",
+      "pricePlaceholder": "150 000",
+      "priceHelp": "Oʻquvchilar katalogda shu narxni koʻradi.",
+      "bio": "Oʻzingiz haqingizda",
+      "bioPlaceholder": "Tajribangiz, sertifikatlaringiz va darslaringiz qanday oʻtishi haqida yozing.",
+      "bioHelp": "Kamida {{min}} ta belgi",
+      "bioCounter": "{{length}} / {{max}}"
+    },
+    "errors": {
+      "phoneIncomplete": "Raqamni toʻliq kiriting, masalan: 90 123 45 67",
+      "passwordRequired": "Parolni kiriting",
+      "passwordTooShort": "Parol kamida {{min}} ta belgidan iborat boʻlsin",
+      "passwordTooLong": "Parol {{max}} ta belgidan oshmasin",
+      "fullNameRequired": "Ism va familiyangizni kiriting",
+      "fullNameTooShort": "Ism kamida {{min}} ta belgidan iborat boʻlsin",
+      "fullNameTooLong": "Ism {{max}} ta belgidan oshmasin",
+      "subjectRequired": "Fanni tanlang",
+      "priceRequired": "Narxni butun son bilan kiriting",
+      "priceTooLow": "Narx {{min}}dan kam boʻlmasin",
+      "priceTooHigh": "Narx {{max}}dan oshmasin",
+      "bioTooShort": "Kamida {{min}} ta belgi yozing",
+      "bioTooLong": "{{max}} ta belgidan oshmasin"
+    }
   },
   "header": {
     "navLabel": "Asosiy menyu",
@@ -148,12 +223,6 @@
   "pages": {
     "booking": {
       "title": "Band qilish"
-    },
-    "login": {
-      "title": "Kirish"
-    },
-    "register": {
-      "title": "Roʻyxatdan oʻtish"
     },
     "myBookings": {
       "title": "Mening band qilishlarim"

@@ -2,13 +2,13 @@ import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import type { Subject } from '@/entities/subject'
-import { cn, formatMoney } from '@/shared/lib'
+import { cn, formatMoney, somToTiyin } from '@/shared/lib'
 import { Button } from '@/shared/ui/button'
 import { Label } from '@/shared/ui/label'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select'
 
-import { hasActiveFilters, PRICE_PRESETS_SOM, somToTiyin, type TutorFilters as Filters } from '../model/filters'
+import { hasActiveFilters, PRICE_PRESETS_SOM, type TutorFilters as Filters } from '../model/filters'
 
 const ALL = 'all'
 

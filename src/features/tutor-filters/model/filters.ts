@@ -1,4 +1,5 @@
 import type { GetTutorsParams } from '@/entities/tutor'
+import { somToTiyin } from '@/shared/lib'
 
 /** Filters as the user sees them. Price is in soʻm (whole), never tiyin. */
 export type TutorFilters = {
@@ -15,16 +16,6 @@ export const FILTER_PARAMS = {
 
 /** Options of the "Maksimal narx" select, in soʻm. */
 export const PRICE_PRESETS_SOM = [50_000, 80_000, 100_000, 150_000, 200_000] as const
-
-const TIYIN_PER_SOM = 100
-
-/**
- * soʻm → tiyin, integer only. Used for the API query (toTutorsQuery) and for
- * option labels, because formatMoney — the only allowed money formatter — takes tiyin.
- */
-export function somToTiyin(som: number): number {
-  return som * TIYIN_PER_SOM
-}
 
 function parsePositiveInt(value: string | null): number | undefined {
   if (value === null || !/^\d+$/.test(value)) return undefined

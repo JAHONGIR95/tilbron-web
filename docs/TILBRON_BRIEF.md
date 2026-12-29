@@ -109,6 +109,23 @@ Status faqat rang bilan emas, **matn bilan ham** ko'rsatiladi (rang ko'rmaydigan
 // Joriy foydalanuvchi (GET /auth/me)
 { "sub": 4, "role": "student" }
 
+// Roʻyxatdan oʻtish (POST /auth/register)
+// "tutor" faqat role = "tutor" boʻlganda yuboriladi.
+// Telefon: +998 va 9 ta raqam. Narx tiyinda (150 000 soʻm → 15000000).
+{
+  "role": "tutor",
+  "fullName": "Aziz Karimov",
+  "phone": "+998901234567",
+  "password": "…",
+  "tutor": { "subjectId": 1, "pricePerHourTiyin": 15000000, "bio": "…" }
+}
+
+// Kirish (POST /auth/login) → { "accessToken": "…" }
+// Notoʻgʻri telefon yoki parol: 401. Ekranda: "Telefon yoki parol notoʻgʻri"
+// (tilbron-api hozir matnni ASCII apostrof bilan yuboradi, shuning uchun
+// frontend 401 uchun oʻz matnini koʻrsatadi)
+{ "phone": "+998901234567", "password": "…" }
+
 // Xato
 { "message": "Bu vaqt band", "error": "Conflict", "statusCode": 409 }
 ```

@@ -1,6 +1,24 @@
 import { describe, expect, it } from 'vitest'
 
-import { formatMoney } from './money'
+import { formatMoney, somToTiyin } from './money'
+
+describe('somToTiyin', () => {
+  it('converts 150 000 soʻm to 15 000 000 tiyin', () => {
+    expect(somToTiyin(150_000)).toBe(15_000_000)
+  })
+
+  it('converts 0', () => {
+    expect(somToTiyin(0)).toBe(0)
+  })
+
+  it('round-trips with formatMoney', () => {
+    expect(formatMoney(somToTiyin(10_000))).toBe('10\u00A0000\u00A0soʻm')
+  })
+
+  it.each([1.5, Number.NaN, Number.POSITIVE_INFINITY])('throws on non-integer %s', (value) => {
+    expect(() => somToTiyin(value)).toThrow(TypeError)
+  })
+})
 
 // Expected strings are written with ordinary spaces for readability;
 // formatMoney must output U+00A0 (non-breaking space) in their place.
