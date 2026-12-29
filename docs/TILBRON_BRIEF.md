@@ -133,7 +133,7 @@ Xato kodlari: `400` noto'g'ri ma'lumot, `401` kirish kerak, `403` ruxsat yo'q, `
 ## 7. Formatlash qoidalari
 
 - **Til:** faqat o'zbek tili, lotin yozuvi. `oʻ` va `gʻ` harflarida **ʻ (U+02BB)** belgisi ishlatiladi, oddiy apostrof (`'`) emas. Tanlangan shrift bu belgini qo'llab-quvvatlashi shart.
-- **Narx:** `150 000 soʻm / soat` (minglar bo'shliq bilan ajratiladi).
+- **Narx:** `150 000 soʻm / soat` (minglar boʻlinmaydigan boʻshliq, U+00A0 bilan ajratiladi; “soʻm” oldidan ham U+00A0).
 - **Sana va vaqt:** `Dushanba, 15-yanvar, 10:00`. API vaqtni UTC'da beradi, frontend uni Toshkent vaqtiga (UTC+5) aylantiradi.
 - **Telefon:** `+998 90 123 45 67`.
 - Keyinchalik rus tili qo'shilishi mumkin: matnlar komponentlarning ichiga qotirib yozilmasin.

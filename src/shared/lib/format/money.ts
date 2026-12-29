@@ -1,15 +1,17 @@
 import { i18n } from '@/shared/i18n'
 
 const TIYIN_PER_SOM = 100
+// Non-breaking space (U+00A0): "150 000 soʻm" never wraps across lines.
+const NBSP = '\u00A0'
 
 function groupThousands(digits: string): string {
-  // The brief asks for a plain space between thousands: 150 000.
-  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, NBSP)
 }
 
 /**
  * Formats an amount in tiyin (integer, as the API sends it) for display.
- * 15000000 → "150 000 soʻm". Integer math only, no floating point.
+ * 15000000 → "150 000 soʻm", with U+00A0 between thousands and before the
+ * currency. Integer math only, no floating point.
  */
 export function formatMoney(tiyin: number): string {
   if (!Number.isSafeInteger(tiyin)) {
@@ -23,5 +25,5 @@ export function formatMoney(tiyin: number): string {
 
   const amount = groupThousands(String(som)) + (rest > 0 ? `,${String(rest).padStart(2, '0')}` : '')
 
-  return `${sign}${amount} ${i18n.t('format.currency')}`
+  return `${sign}${amount}${NBSP}${i18n.t('format.currency')}`
 }

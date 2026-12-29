@@ -2,30 +2,41 @@ import { describe, expect, it } from 'vitest'
 
 import { formatMoney } from './money'
 
+// Expected strings are written with ordinary spaces for readability;
+// formatMoney must output U+00A0 (non-breaking space) in their place.
+const nbsp = (text: string) => text.replaceAll(' ', '\u00A0')
+
 describe('formatMoney', () => {
   it('formats 0', () => {
-    expect(formatMoney(0)).toBe('0 soʻm')
+    expect(formatMoney(0)).toBe(nbsp('0 soʻm'))
   })
 
   it('formats 15 000 000 tiyin as 150 000 soʻm', () => {
-    expect(formatMoney(15_000_000)).toBe('150 000 soʻm')
+    expect(formatMoney(15_000_000)).toBe(nbsp('150 000 soʻm'))
   })
 
-  it('groups large amounts with spaces', () => {
-    expect(formatMoney(100_000_000_000)).toBe('1 000 000 000 soʻm')
+  it('groups large amounts', () => {
+    expect(formatMoney(100_000_000_000)).toBe(nbsp('1 000 000 000 soʻm'))
   })
 
   it('does not group amounts under 1 000', () => {
-    expect(formatMoney(99_900)).toBe('999 soʻm')
+    expect(formatMoney(99_900)).toBe(nbsp('999 soʻm'))
   })
 
   it('shows a tiyin remainder', () => {
-    expect(formatMoney(15_000_050)).toBe('150 000,50 soʻm')
-    expect(formatMoney(15_000_005)).toBe('150 000,05 soʻm')
+    expect(formatMoney(15_000_050)).toBe(nbsp('150 000,50 soʻm'))
+    expect(formatMoney(15_000_005)).toBe(nbsp('150 000,05 soʻm'))
   })
 
   it('formats negative amounts', () => {
-    expect(formatMoney(-15_000_000)).toBe('-150 000 soʻm')
+    expect(formatMoney(-15_000_000)).toBe(nbsp('-150 000 soʻm'))
+  })
+
+  it('uses only non-breaking spaces (U+00A0), so the amount never wraps', () => {
+    const result = formatMoney(100_000_000_000)
+    expect(result).not.toContain(' ')
+    expect(result.match(/\u00A0/g)).toHaveLength(4)
+    expect(result.endsWith('\u00A0soʻm')).toBe(true)
   })
 
   it('uses ʻ (U+02BB) in soʻm, never an ASCII apostrophe', () => {

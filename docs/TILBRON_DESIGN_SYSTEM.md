@@ -161,7 +161,7 @@ Logotip hali yoʻq — hozircha “TilBron” soʻzi Onest 700 da, `--foreground
 npm i @fontsource-variable/onest
 ```
 
-`src/index.css`:
+`src/app/styles/index.css`:
 
 ```css
 @import "tailwindcss";
@@ -257,7 +257,7 @@ npm i @fontsource-variable/onest
 }
 ```
 
-`components.json` da `"cssVariables": true`, `"baseColor": "neutral"`. Komponentlarni `npx shadcn@latest add button input select textarea card badge table dialog alert-dialog tabs sonner skeleton form label avatar` bilan qoʻshib, har birining READMEʼsidagi klasslarni qoʻllang.
+`components.json` da `"cssVariables": true`, `"baseColor": "neutral"`. Komponentlarni `npx shadcn@latest add button input select textarea card badge table dialog alert-dialog tabs sonner skeleton field label avatar` bilan qoʻshib, har birining READMEʼsidagi klasslarni qoʻllang.
 
 Qorongʻi tema keyin qoʻshiladi: `.dark { … }` blokida shu nomlarning oʻzi qayta belgilanadi, komponentlar oʻzgarmaydi.
 
@@ -305,7 +305,7 @@ Qorongʻi tema keyin qoʻshiladi: `.dark { … }` blokida shu nomlarning oʻzi q
 
 | Nima | Koʻrinish | Izoh |
 | --- | --- | --- |
-| Narx | `150 000 soʻm / soat` | API tiyinda beradi → 100 ga boʻling, minglar oddiy boʻshliq bilan; `tabular-nums` |
+| Narx | `150 000 soʻm / soat` | API tiyinda beradi → 100 ga boʻling, minglar boʻlinmaydigan boʻshliq, U+00A0 bilan (“soʻm” oldidan ham); `tabular-nums` |
 | Sana va vaqt | `Dushanba, 15-yanvar, 10:00` | UTC → Toshkent (UTC+5) |
 | Telefon | `+998 90 123 45 67` | Kiritishda `+998` prefiks maydon ichida |
 | Vaqt tugmalari | `10:00` | Kun sarlavhasi (`h4`) ostida guruhlangan, `rounded-md`, outline; tanlangani `primary` |
