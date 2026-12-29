@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { formatDateTime } from './date-time'
+import { formatDate, formatDateTime, formatTime, getTashkentDateKey } from './date-time'
 
 describe('formatDateTime', () => {
   it('converts UTC to Tashkent time (UTC+5)', () => {
@@ -26,5 +26,26 @@ describe('formatDateTime', () => {
 
   it('throws on an invalid date', () => {
     expect(() => formatDateTime('not a date')).toThrow(RangeError)
+  })
+})
+
+describe('formatDate / formatTime / getTashkentDateKey', () => {
+  it('formats the Tashkent day without time', () => {
+    expect(formatDate('2030-01-20T05:00:00.000Z')).toBe('Yakshanba, 20-yanvar')
+  })
+
+  it('formats the Tashkent time', () => {
+    expect(formatTime('2030-01-20T05:00:00.000Z')).toBe('10:00')
+  })
+
+  it('keys a late UTC evening to the next Tashkent day', () => {
+    expect(getTashkentDateKey('2030-01-19T19:30:00.000Z')).toBe('2030-01-20')
+    expect(getTashkentDateKey('2030-01-19T18:59:00.000Z')).toBe('2030-01-19')
+  })
+
+  it('throws on an invalid date', () => {
+    expect(() => formatDate('nope')).toThrow(RangeError)
+    expect(() => formatTime('nope')).toThrow(RangeError)
+    expect(() => getTashkentDateKey('nope')).toThrow(RangeError)
   })
 })

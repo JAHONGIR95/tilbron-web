@@ -24,7 +24,21 @@ function getTashkentParts(date: Date) {
   // Weekday of the local (Tashkent) calendar date.
   const weekday = new Date(Date.UTC(year, month, day)).getUTCDay()
 
-  return { month, day, weekday, hour: parts.hour, minute: parts.minute }
+  return { year, month, day, weekday, hour: parts.hour, minute: parts.minute }
+}
+
+function parseIso(isoUtc: string, fnName: string): Date {
+  const date = new Date(isoUtc)
+  if (Number.isNaN(date.getTime())) {
+    throw new RangeError(`${fnName} expects an ISO date string, got "${isoUtc}"`)
+  }
+  return date
+}
+
+function formatDayLabel(weekday: number, day: number, month: number): string {
+  const weekdays = i18n.t('format.weekdays', { returnObjects: true })
+  const months = i18n.t('format.months', { returnObjects: true })
+  return i18n.t('format.date', { weekday: weekdays[weekday], day, month: months[month] })
 }
 
 /**
@@ -32,19 +46,28 @@ function getTashkentParts(date: Date) {
  * "2030-01-20T05:00:00.000Z" → "Yakshanba, 20-yanvar, 10:00".
  */
 export function formatDateTime(isoUtc: string): string {
-  const date = new Date(isoUtc)
-  if (Number.isNaN(date.getTime())) {
-    throw new RangeError(`formatDateTime expects an ISO date string, got "${isoUtc}"`)
-  }
-
-  const { month, day, weekday, hour, minute } = getTashkentParts(date)
-  const weekdays = i18n.t('format.weekdays', { returnObjects: true })
-  const months = i18n.t('format.months', { returnObjects: true })
+  const { month, day, weekday, hour, minute } = getTashkentParts(parseIso(isoUtc, 'formatDateTime'))
 
   return i18n.t('format.dateTime', {
-    weekday: weekdays[weekday],
-    day,
-    month: months[month],
+    date: formatDayLabel(weekday, day, month),
     time: `${hour}:${minute}`,
   })
+}
+
+/** Day only, in Tashkent: "2030-01-20T05:00:00.000Z" → "Yakshanba, 20-yanvar". */
+export function formatDate(isoUtc: string): string {
+  const { month, day, weekday } = getTashkentParts(parseIso(isoUtc, 'formatDate'))
+  return formatDayLabel(weekday, day, month)
+}
+
+/** Time only, in Tashkent: "2030-01-20T05:00:00.000Z" → "10:00". */
+export function formatTime(isoUtc: string): string {
+  const { hour, minute } = getTashkentParts(parseIso(isoUtc, 'formatTime'))
+  return `${hour}:${minute}`
+}
+
+/** Calendar date in Tashkent as "YYYY-MM-DD", for grouping by day. */
+export function getTashkentDateKey(isoUtc: string): string {
+  const { year, month, day } = getTashkentParts(parseIso(isoUtc, 'getTashkentDateKey'))
+  return `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
 }

@@ -100,6 +100,9 @@ Status faqat rang bilan emas, **matn bilan ham** ko'rsatiladi (rang ko'rmaydigan
   "createdAt": "2026-12-23T07:17:52.379Z"
 }
 
+// Boʻsh vaqt — GET /tutors/:id/slots: keyingi 7 kun, bir soatlik boʻsh vaqtlar (UTC)
+[{ "startsAt": "2030-01-20T05:00:00.000Z" }]
+
 // Sahifalangan ro'yxat
 { "items": [], "total": 42, "page": 1, "limit": 20 }
 

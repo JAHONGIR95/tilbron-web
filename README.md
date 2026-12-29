@@ -1,5 +1,43 @@
 # React + TypeScript + Vite
 
+## Mock API (MSW)
+
+In `npm run dev` every API call is answered by MSW (`src/shared/mocks`) with
+realistic fixtures and a 300–600 ms delay. To see the other UI states, switch
+one endpoint into another mode. The choice is saved in `localStorage` and
+survives reloads.
+
+| Key | Endpoint | Modes |
+| --- | --- | --- |
+| `subjects` | `GET /subjects` | `empty`, `error`, `slow` |
+| `tutors` | `GET /tutors` | `empty`, `error`, `slow` |
+| `tutor` | `GET /tutors/:id` | `notFound`, `error`, `slow` |
+| `slots` | `GET /tutors/:id/slots` | `empty`, `notFound`, `error`, `slow` |
+
+`error` answers 500, `notFound` 404 (error body as in the brief), `slow` adds 3 s,
+`default` turns the switch off.
+
+From the address bar (applied on page load):
+
+```
+http://localhost:5173/tutors?mock=tutors:error
+http://localhost:5173/tutors/1?mock=tutor:slow,slots:empty
+http://localhost:5173/?mock=reset
+```
+
+From the DevTools console, then reload or press "Qayta urinish":
+
+```js
+tilbronMocks.set('tutors', 'empty')
+tilbronMocks.list()   // { tutors: 'empty' }
+tilbronMocks.reset()
+```
+
+Built-in cases without a switch: tutor 15 has no free slots, `/tutors/999`
+is a 404, and subjects Biologiya, Ona tili va adabiyot and Tarix have no tutors.
+Tests ignore the switch and override handlers with `server.use(...)`.
+
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

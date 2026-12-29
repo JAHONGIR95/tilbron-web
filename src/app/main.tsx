@@ -8,7 +8,8 @@ async function enableMocking() {
   // Dynamic import keeps MSW out of the production bundle.
   if (!import.meta.env.DEV) return
 
-  const { worker } = await import('@/shared/mocks/browser')
+  const { worker, installMockControls } = await import('@/shared/mocks/browser')
+  installMockControls()
   await worker.start({ onUnhandledFrame: 'bypass' })
 }
 

@@ -1,8 +1,10 @@
-import { useTranslation } from 'react-i18next'
+import { PageContainer } from '@/shared/ui/page-container'
+import { NotFoundView } from '@/shared/ui/state-views'
 
-// Placeholder: the screen is built in F3.
 export function NotFoundPage() {
-  const { t } = useTranslation()
-
-  return <h1 className="text-3xl font-bold tracking-tight">{t('pages.notFound.title')}</h1>
+  return (
+    <PageContainer className="flex flex-1 items-center justify-center">
+      <NotFoundView />
+    </PageContainer>
+  )
 }

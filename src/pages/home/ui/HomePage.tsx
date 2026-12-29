@@ -1,8 +1,17 @@
-import { useTranslation } from 'react-i18next'
+import { CtaSection } from './CtaSection'
+import { FeaturedTutorsSection } from './FeaturedTutorsSection'
+import { HeroSection } from './HeroSection'
+import { HowItWorksSection } from './HowItWorksSection'
+import { SubjectsSection } from './SubjectsSection'
 
-// Placeholder: the screen is built in F3.
 export function HomePage() {
-  const { t } = useTranslation()
-
-  return <h1 className="text-3xl font-bold tracking-tight">{t('pages.home.title')}</h1>
+  return (
+    <>
+      <HeroSection />
+      <SubjectsSection />
+      <FeaturedTutorsSection />
+      <HowItWorksSection />
+      <CtaSection />
+    </>
+  )
 }

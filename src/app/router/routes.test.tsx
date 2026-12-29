@@ -1,13 +1,15 @@
-import { render, screen } from '@testing-library/react'
-import { createMemoryRouter, RouterProvider } from 'react-router'
+import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+
+import { renderWithProviders } from '@/shared/lib/test/render'
 
 import { routes } from './routes'
 
 const cases: Array<[string, string]> = [
-  ['/', 'Bosh sahifa'],
-  ['/tutors', 'Ustozlar katalogi'],
-  ['/tutors/1', 'Ustoz profili'],
+  ['/', 'Oʻzingizga mos ustozni toping'],
+  ['/tutors', 'Ustozlar'],
+  ['/tutors/1', 'Aziz Karimov'],
+  ['/tutors/999', 'Ustoz topilmadi'],
   ['/tutors/1/book', 'Band qilish'],
   ['/login', 'Kirish'],
   ['/register', 'Roʻyxatdan oʻtish'],
@@ -24,9 +26,18 @@ const cases: Array<[string, string]> = [
 
 describe('routes', () => {
   it.each(cases)('%s renders "%s"', async (path, title) => {
-    const router = createMemoryRouter(routes, { initialEntries: [path] })
-    render(<RouterProvider router={router} />)
+    renderWithProviders(routes, { route: path })
 
     expect(await screen.findByRole('heading', { level: 1, name: title })).toBeInTheDocument()
+  })
+
+  it('renders the guest header on every page', async () => {
+    renderWithProviders(routes, { route: '/tutors' })
+
+    const nav = screen.getAllByRole('navigation', { name: 'Asosiy menyu' })[0]
+    expect(nav).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Ustozlar' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'Kirish' })).toHaveAttribute('href', '/login')
+    expect(screen.getByRole('link', { name: 'Roʻyxatdan oʻtish' })).toHaveAttribute('href', '/register')
   })
 })

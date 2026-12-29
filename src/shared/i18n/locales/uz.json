@@ -1,6 +1,141 @@
 {
   "common": {
-    "close": "Yopish"
+    "close": "Yopish",
+    "brand": "TilBron",
+    "perHour": "/ soat",
+    "retry": "Qayta urinish",
+    "skipToContent": "Asosiy kontentga oʻtish"
+  },
+  "header": {
+    "navLabel": "Asosiy menyu",
+    "home": "Bosh sahifa",
+    "tutors": "Ustozlar",
+    "login": "Kirish",
+    "register": "Roʻyxatdan oʻtish",
+    "openMenu": "Menyuni ochish",
+    "closeMenu": "Menyuni yopish"
+  },
+  "footer": {
+    "about": "Oʻzbekistondagi oʻquvchilar uchun ustoz topish va dars band qilish platformasi.",
+    "copyright": "© {{year}} TilBron"
+  },
+  "states": {
+    "errorDescription": "Internet aloqasini tekshirib, qayta urinib koʻring.",
+    "notFound": {
+      "code": "404",
+      "title": "Sahifa topilmadi",
+      "description": "Siz qidirgan sahifa mavjud emas yoki boshqa manzilga koʻchirilgan. Manzilni tekshiring yoki bosh sahifaga qayting.",
+      "home": "Bosh sahifaga qaytish",
+      "tutors": "Ustozlarni koʻrish"
+    }
+  },
+  "tutor": {
+    "viewProfile": "Profilni koʻrish",
+    "viewProfileOf": "Profilni koʻrish: {{name}}",
+    "unknownSubject": "Fan koʻrsatilmagan"
+  },
+  "home": {
+    "hero": {
+      "badge": "Barcha fanlar boʻyicha ustozlar",
+      "title": "Oʻzingizga mos ustozni toping",
+      "lead": "Ingliz tili, matematika, fizika va boshqa fanlar boʻyicha tajribali ustozlar. Fan va narx boʻyicha tanlang, ustozning boʻsh vaqtini band qiling.",
+      "browse": "Ustozlarni koʻrish",
+      "becomeTutor": "Ustoz boʻlish",
+      "preview": {
+        "name": "Aziz Karimov",
+        "subject": "Ingliz tili",
+        "book": "Band qilish"
+      }
+    },
+    "subjects": {
+      "title": "Fanlar",
+      "lead": "Fanni tanlang — shu fan boʻyicha ustozlar roʻyxati ochiladi.",
+      "loading": "Fanlar yuklanmoqda",
+      "empty": "Hozircha fanlar qoʻshilmagan.",
+      "error": "Fanlarni yuklab boʻlmadi"
+    },
+    "tutors": {
+      "title": "Tanlangan ustozlar",
+      "all": "Barcha ustozlar",
+      "loading": "Ustozlar yuklanmoqda",
+      "emptyTitle": "Hozircha ustozlar yoʻq",
+      "emptyDescription": "Ustozlar tasdiqlangach, shu yerda koʻrinadi.",
+      "error": "Ustozlarni yuklab boʻlmadi"
+    },
+    "how": {
+      "title": "Qanday ishlaydi",
+      "steps": [
+        {
+          "title": "Ustozni tanlang",
+          "text": "Fan va narx boʻyicha filtrlab, profil va tajribasini koʻrib chiqing."
+        },
+        {
+          "title": "Vaqtni band qiling",
+          "text": "Ustoz profilidagi boʻsh vaqtlardan birini tanlang va soʻrov yuboring."
+        },
+        {
+          "title": "Darsga keling",
+          "text": "Ustoz soʻrovni tasdiqlagach, dars belgilanadi. Toʻlov ustoz bilan bevosita kelishiladi."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Bugundan boshlang",
+      "text": "Oʻquvchi sifatida dars band qiling yoki ustoz sifatida roʻyxatdan oʻting — admin tasdiqlagach, profilingiz katalogda koʻrinadi.",
+      "register": "Roʻyxatdan oʻtish",
+      "login": "Kirish"
+    }
+  },
+  "catalog": {
+    "title": "Ustozlar",
+    "count": "{{total}} ta ustoz topildi",
+    "loading": "Ustozlar yuklanmoqda",
+    "emptyTitle": "Ustoz topilmadi",
+    "emptyFiltered": "Bu filtrlar boʻyicha ustoz yoʻq. Boshqa fanni tanlang yoki narx chegarasini oshiring.",
+    "emptyAll": "Hozircha katalogda ustozlar yoʻq. Keyinroq qayta kiring.",
+    "emptyPageTitle": "Bu sahifada ustoz yoʻq",
+    "emptyPage": "Sahifa raqami ustozlar sonidan oshib ketdi.",
+    "firstPage": "Birinchi sahifaga oʻtish",
+    "error": "Ustozlarni yuklab boʻlmadi"
+  },
+  "filters": {
+    "label": "Ustozlarni filtrlash",
+    "subject": "Fan",
+    "allSubjects": "Barcha fanlar",
+    "maxPrice": "Maksimal narx",
+    "anyPrice": "Har qanday narx",
+    "upTo": "{{price}}gacha",
+    "clear": "Filtrlarni tozalash"
+  },
+  "pagination": {
+    "label": "Sahifalar",
+    "previous": "Oldingi",
+    "next": "Keyingi",
+    "page": "{{page}}-sahifa",
+    "pageOf": "{{page}} / {{total}} sahifa"
+  },
+  "profile": {
+    "back": "Ustozlar",
+    "about": "Ustoz haqida",
+    "loading": "Ustoz maʼlumotlari yuklanmoqda",
+    "error": "Ustoz maʼlumotlarini yuklab boʻlmadi",
+    "backToList": "Ustozlar roʻyxatiga qaytish",
+    "notFoundTitle": "Ustoz topilmadi",
+    "notFoundDescription": "Bu ustoz katalogda yoʻq yoki profili olib tashlangan. Boshqa ustozni tanlang."
+  },
+  "slots": {
+    "title": "Boʻsh vaqtlar",
+    "hint": "Vaqtlar Toshkent vaqti boʻyicha. Bitta vaqtni tanlang.",
+    "loading": "Boʻsh vaqtlar yuklanmoqda",
+    "emptyTitle": "Boʻsh vaqtlar yoʻq",
+    "emptyDescription": "{{name}} hozircha boʻsh vaqt qoʻshmagan. Keyinroq qayta kiring yoki boshqa ustozni tanlang.",
+    "otherTutors": "Boshqa ustozlarni koʻrish",
+    "error": "Boʻsh vaqtlarni yuklab boʻlmadi",
+    "selected": "Tanlangan vaqt",
+    "notSelected": "Vaqt tanlanmagan",
+    "book": "Band qilish",
+    "selectFirst": "Band qilish uchun avval vaqtni tanlang.",
+    "loginNote": "Band qilish uchun tizimga kirishingiz soʻraladi."
   },
   "booking": {
     "status": {
@@ -11,25 +146,44 @@
     }
   },
   "pages": {
-    "home": { "title": "Bosh sahifa" },
-    "tutorsCatalog": { "title": "Ustozlar katalogi" },
-    "tutorProfile": { "title": "Ustoz profili" },
-    "booking": { "title": "Band qilish" },
-    "login": { "title": "Kirish" },
-    "register": { "title": "Roʻyxatdan oʻtish" },
-    "myBookings": { "title": "Mening band qilishlarim" },
-    "studentProfile": { "title": "Profil" },
-    "tutorRequests": { "title": "Kelgan soʻrovlar" },
-    "tutorProfileEdit": { "title": "Profilni tahrirlash" },
-    "adminTutors": { "title": "Ustozlarni tasdiqlash" },
-    "adminBookings": { "title": "Darslarni yakunlash" },
-    "adminStats": { "title": "Statistika paneli" },
-    "forbidden": { "title": "Bu sahifaga ruxsatingiz yoʻq" },
-    "notFound": { "title": "Sahifa topilmadi" }
+    "booking": {
+      "title": "Band qilish"
+    },
+    "login": {
+      "title": "Kirish"
+    },
+    "register": {
+      "title": "Roʻyxatdan oʻtish"
+    },
+    "myBookings": {
+      "title": "Mening band qilishlarim"
+    },
+    "studentProfile": {
+      "title": "Profil"
+    },
+    "tutorRequests": {
+      "title": "Kelgan soʻrovlar"
+    },
+    "tutorProfileEdit": {
+      "title": "Profilni tahrirlash"
+    },
+    "adminTutors": {
+      "title": "Ustozlarni tasdiqlash"
+    },
+    "adminBookings": {
+      "title": "Darslarni yakunlash"
+    },
+    "adminStats": {
+      "title": "Statistika paneli"
+    },
+    "forbidden": {
+      "title": "Bu sahifaga ruxsatingiz yoʻq"
+    }
   },
   "format": {
     "currency": "soʻm",
-    "dateTime": "{{weekday}}, {{day}}-{{month}}, {{time}}",
+    "date": "{{weekday}}, {{day}}-{{month}}",
+    "dateTime": "{{date}}, {{time}}",
     "weekdays": ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"],
     "months": ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"]
   }

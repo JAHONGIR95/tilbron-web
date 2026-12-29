@@ -1,2 +1,2 @@
-export { router } from './router'
+export { createAppRouter } from './router'
 export { routes } from './routes'
