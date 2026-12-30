@@ -13,8 +13,13 @@ survives reloads.
 | `tutors` | `GET /tutors` | `empty`, `error`, `slow` |
 | `tutor` | `GET /tutors/:id` | `notFound`, `error`, `slow` |
 | `slots` | `GET /tutors/:id/slots` | `empty`, `notFound`, `error`, `slow` |
+| `bookings` | `GET /bookings/me` | `empty`, `error`, `slow` |
+| `createBooking` | `POST /bookings` | `conflict`, `error`, `slow` |
+| `cancelBooking` | `POST /bookings/:id/cancel` | `conflict`, `notFound`, `error`, `slow` |
+| `student` | `GET /students/me` | `error`, `slow` |
+| `updateStudent` | `PATCH /students/me` | `error`, `slow` |
 
-`error` answers 500, `notFound` 404 (error body as in the brief), `slow` adds 3 s,
+`error` answers 500, `notFound` 404, `conflict` 409 (error body as in the brief), `slow` adds 3 s,
 `default` turns the switch off.
 
 From the address bar (applied on page load):
@@ -22,6 +27,7 @@ From the address bar (applied on page load):
 ```
 http://localhost:5173/tutors?mock=tutors:error
 http://localhost:5173/tutors/1?mock=tutor:slow,slots:empty
+http://localhost:5173/bookings?mock=role:student,cancelBooking:conflict
 http://localhost:5173/?mock=reset
 ```
 
@@ -32,6 +38,13 @@ tilbronMocks.set('tutors', 'empty')
 tilbronMocks.list()   // { tutors: 'empty' }
 tilbronMocks.reset()
 ```
+
+The header is the guest one by default. Until the real session exists, switch it
+to the student variant with `?mock=role:student` or `tilbronMocks.role('student')`
+and a reload; `role:guest` or `reset` switches it back.
+
+Bookings and the student's name live in memory: a new booking takes the slot, a
+cancel frees it, and a page reload brings the fixtures back.
 
 Built-in cases without a switch: tutor 15 has no free slots, `/tutors/999`
 is a 404, and subjects Biologiya, Ona tili va adabiyot and Tarix have no tutors.

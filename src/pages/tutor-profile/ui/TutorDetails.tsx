@@ -1,9 +1,10 @@
 import { useTranslation } from 'react-i18next'
 
-import { TutorAvatar, TutorPrice, type Tutor } from '@/entities/tutor'
+import { TutorPrice, type Tutor } from '@/entities/tutor'
 import { Badge } from '@/shared/ui/badge'
 import { Card } from '@/shared/ui/card'
 import { Skeleton } from '@/shared/ui/skeleton'
+import { UserAvatar } from '@/shared/ui/user-avatar'
 
 type TutorDetailsProps = {
   tutor: Tutor
@@ -17,7 +18,7 @@ export function TutorDetails({ tutor, subjectName }: TutorDetailsProps) {
   return (
     <Card className="gap-6 p-6 sm:gap-6 sm:p-6">
       <div className="flex items-center gap-5">
-        <TutorAvatar
+        <UserAvatar
           fullName={tutor.fullName}
           className="size-16 lg:size-22"
           fallbackClassName="text-xl lg:text-[28px]"

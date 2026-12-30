@@ -126,6 +126,41 @@ Status faqat rang bilan emas, **matn bilan ham** ko'rsatiladi (rang ko'rmaydigan
 // frontend 401 uchun oʻz matnini koʻrsatadi)
 { "phone": "+998901234567", "password": "…" }
 
+// Mening band qilishlarim (GET /bookings/me?page&limit) → sahifalangan roʻyxat.
+// Har bir element — Band qilish + "tutor" va "student". Tartib: eng yangi startsAt birinchi.
+{
+  "items": [
+    {
+      "id": 28,
+      "studentId": 3,
+      "tutorId": 13,
+      "startsAt": "2030-01-20T05:00:00.000Z",
+      "status": "pending",
+      "createdAt": "2026-12-23T07:17:52.379Z",
+      "tutor": { "id": 13, "fullName": "Rustam Hamidov", "subjectId": 2, "pricePerHourTiyin": 18000000 },
+      "student": { "id": 3, "fullName": "Dilnoza Rahimova" }
+    }
+  ],
+  "total": 1,
+  "page": 1,
+  "limit": 20
+}
+
+// Band qilish yaratish (POST /bookings) → 201, Band qilish.
+// studentId yuborilmaydi: backend uni tokenʼdan oladi. startsAt kelajakda boʻlishi kerak (400).
+// Vaqt band boʻlsa: 409.
+{ "tutorId": 13, "startsAt": "2030-01-20T05:00:00.000Z" }
+
+// Bekor qilish (POST /bookings/:id/cancel), body yoʻq → 200, Band qilish ("status": "cancelled").
+// Faqat pending va confirmed holatidan. Holat bunga endi yoʻl qoʻymasa: 409.
+
+// Oʻquvchi profili (GET /students/me)
+{ "id": 3, "fullName": "Dilnoza Rahimova", "phone": "+998901234567" }
+
+// Profilni saqlash (PATCH /students/me) → 200, GET /students/me bilan bir xil shakl.
+// fullName: 2–100 belgi. Telefon oʻzgartirilmaydi.
+{ "fullName": "Dilnoza Rahimova" }
+
 // Xato
 { "message": "Bu vaqt band", "error": "Conflict", "statusCode": 409 }
 ```

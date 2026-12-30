@@ -14,7 +14,7 @@ export function AppProviders() {
   return (
     <ReduxProvider store={store}>
       <RouterProvider router={router} />
-      <Toaster position="top-center" />
+      <Toaster />
     </ReduxProvider>
   )
 }

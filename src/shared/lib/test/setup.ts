@@ -4,12 +4,15 @@ import '@/shared/i18n'
 import { cleanup } from '@testing-library/react'
 import { afterAll, afterEach, beforeAll } from 'vitest'
 
+import { resetDb } from '@/shared/mocks/db'
 import { server } from '@/shared/mocks/server'
 
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
 afterEach(() => {
   cleanup()
   server.resetHandlers()
+  resetDb()
+  localStorage.clear()
 })
 afterAll(() => server.close())
 
@@ -29,5 +32,8 @@ if (typeof globalThis.ResizeObserver === 'undefined') {
     disconnect() {}
   }
 }
+// Tests see the mobile layout; a test that needs desktop stubs matchMedia itself.
+window.matchMedia = (query) =>
+  Object.assign(new EventTarget(), { matches: false, media: query }) as MediaQueryList
 // ScrollRestoration calls window.scrollTo, which jsdom does not implement.
 window.scrollTo = () => {}

@@ -2,9 +2,18 @@ import { delay, http, HttpResponse, type RequestHandler } from 'msw'
 
 import { API_URL } from '@/shared/api'
 
+import {
+  findBooking,
+  getStudent,
+  insertBooking,
+  listFreeSlots,
+  listMyBookings,
+  renameStudent,
+  setBookingStatus,
+  takeSlotByOther,
+} from './db'
 import { subjects } from './fixtures/subjects'
-import { generateSlots } from './fixtures/slots'
-import { TUTOR_IDS_WITHOUT_SLOTS, tutors } from './fixtures/tutors'
+import { tutors } from './fixtures/tutors'
 import { getScenario, type ScenarioKey } from './scenarios'
 
 // API mocks. They follow docs/TILBRON_BRIEF.md §5–6 exactly: field names,
@@ -29,6 +38,12 @@ function errorBody(statusCode: number, error: string, message: string) {
 export const serverError = () => errorBody(500, 'Internal Server Error', 'Serverda kutilmagan xatolik')
 const notFound = (message: string) => errorBody(404, 'Not Found', message)
 const badRequest = (message: string) => errorBody(400, 'Bad Request', message)
+const conflict = (message: string) => errorBody(409, 'Conflict', message)
+
+async function readBody(request: Request): Promise<Record<string, unknown>> {
+  const body: unknown = await request.json().catch(() => null)
+  return body && typeof body === 'object' ? (body as Record<string, unknown>) : {}
+}
 
 /** Undefined when absent, NaN when present but not a positive integer. */
 function readInt(params: URLSearchParams, name: string): number | undefined {
@@ -97,7 +112,70 @@ export const handlers: RequestHandler[] = [
     const id = readId(params.id)
     const tutor = approvedTutors().find((t) => t.id === id)
     if (!tutor || mode === 'notFound') return notFound('Ustoz topilmadi')
-    if (mode === 'empty' || TUTOR_IDS_WITHOUT_SLOTS.has(tutor.id)) return HttpResponse.json([])
-    return HttpResponse.json(generateSlots(tutor.id))
+    return HttpResponse.json(mode === 'empty' ? [] : listFreeSlots(tutor.id))
+  }),
+
+  http.get(api('/bookings/me'), async ({ request }) => {
+    await networkDelay('bookings')
+    const mode = getScenario('bookings')
+    if (mode === 'error') return serverError()
+
+    const params = new URL(request.url).searchParams
+    const page = readInt(params, 'page') ?? 1
+    const limit = readInt(params, 'limit') ?? 20
+    for (const [name, value] of Object.entries({ page, limit })) {
+      if (Number.isNaN(value)) return badRequest(`${name} musbat butun son boʻlishi kerak`)
+    }
+    if (limit > 100) return badRequest('limit 100 dan oshmasligi kerak')
+
+    const all = mode === 'empty' ? [] : listMyBookings()
+    return HttpResponse.json({ items: all.slice((page - 1) * limit, page * limit), total: all.length, page, limit })
+  }),
+
+  http.post(api('/bookings'), async ({ request }) => {
+    await networkDelay('createBooking')
+    const mode = getScenario('createBooking')
+    if (mode === 'error') return serverError()
+
+    const { tutorId, startsAt } = await readBody(request)
+    const tutor = approvedTutors().find((t) => t.id === tutorId)
+    if (!tutor) return badRequest('Ustoz topilmadi')
+    const time = typeof startsAt === 'string' ? Date.parse(startsAt) : Number.NaN
+    if (Number.isNaN(time)) return badRequest('startsAt ISO sana boʻlishi kerak')
+    if (time <= Date.now()) return badRequest('Vaqt kelajakda boʻlishi kerak')
+
+    const iso = new Date(time).toISOString()
+    if (mode === 'conflict') takeSlotByOther(tutor.id, iso)
+    const free = listFreeSlots(tutor.id).some((slot) => slot.startsAt === iso)
+    if (!free) return conflict('Bu vaqt band')
+    return HttpResponse.json(insertBooking(tutor.id, iso), { status: 201 })
+  }),
+
+  http.post(api('/bookings/:id/cancel'), async ({ params }) => {
+    await networkDelay('cancelBooking')
+    const mode = getScenario('cancelBooking')
+    if (mode === 'error') return serverError()
+
+    const booking = findBooking(readId(params.id))
+    if (!booking || mode === 'notFound') return notFound('Band qilish topilmadi')
+    const active = booking.status === 'pending' || booking.status === 'confirmed'
+    if (mode === 'conflict' || !active) return conflict('Band qilish holati oʻzgargan')
+    return HttpResponse.json(setBookingStatus(booking.id, 'cancelled'))
+  }),
+
+  http.get(api('/students/me'), async () => {
+    await networkDelay('student')
+    if (getScenario('student') === 'error') return serverError()
+    return HttpResponse.json(getStudent())
+  }),
+
+  http.patch(api('/students/me'), async ({ request }) => {
+    await networkDelay('updateStudent')
+    if (getScenario('updateStudent') === 'error') return serverError()
+
+    const { fullName } = await readBody(request)
+    const name = typeof fullName === 'string' ? fullName.trim() : ''
+    if (name.length < 2 || name.length > 100) return badRequest('Ism 2–100 ta belgidan iborat boʻlishi kerak')
+    return HttpResponse.json(renameStudent(name))
   }),
 ]

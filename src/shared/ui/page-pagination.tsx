@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
-import { FILTER_PARAMS } from '@/features/tutor-filters'
+import { getPageItems } from '@/shared/lib/page-items'
 import { Button } from '@/shared/ui/button'
 import {
   Pagination,
@@ -14,22 +14,22 @@ import {
   PaginationPrevious,
 } from '@/shared/ui/pagination'
 
-import { getPageItems } from '../lib/page-items'
+const PAGE_PARAM = 'page'
 
-type CatalogPaginationProps = {
+type PagePaginationProps = {
   page: number
   totalPages: number
 }
 
-/** Page links keep the current filters; page 1 has no ?page= at all. */
-export function CatalogPagination({ page, totalPages }: CatalogPaginationProps) {
+/** Page links for ?page=. They keep the other query params; page 1 has no ?page= at all. */
+export function PagePagination({ page, totalPages }: PagePaginationProps) {
   const { t } = useTranslation()
   const [searchParams] = useSearchParams()
 
   const searchFor = (target: number) => {
     const next = new URLSearchParams(searchParams)
-    if (target === 1) next.delete(FILTER_PARAMS.page)
-    else next.set(FILTER_PARAMS.page, String(target))
+    if (target === 1) next.delete(PAGE_PARAM)
+    else next.set(PAGE_PARAM, String(target))
     const query = next.toString()
     return query ? `?${query}` : ''
   }

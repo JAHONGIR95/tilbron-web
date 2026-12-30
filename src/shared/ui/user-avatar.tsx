@@ -1,16 +1,15 @@
-import { cn } from '@/shared/lib'
+import { getInitials } from '@/shared/lib/initials'
+import { cn } from '@/shared/lib/utils'
 import { Avatar, AvatarFallback } from '@/shared/ui/avatar'
 
-import { getInitials } from '../lib/initials'
-
-type TutorAvatarProps = {
+type UserAvatarProps = {
   fullName: string
   className?: string
   fallbackClassName?: string
 }
 
 /** Initials in a warm circle (no photos yet). Decorative: the name is always shown next to it. */
-export function TutorAvatar({ fullName, className, fallbackClassName }: TutorAvatarProps) {
+export function UserAvatar({ fullName, className, fallbackClassName }: UserAvatarProps) {
   return (
     <Avatar aria-hidden className={cn('size-12', className)}>
       <AvatarFallback

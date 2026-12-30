@@ -1,6 +1,8 @@
 {
   "common": {
     "close": "Yopish",
+    "back": "Ortga",
+    "notifications": "Xabarnomalar",
     "brand": "TilBron",
     "perHour": "/ soat",
     "retry": "Qayta urinish",
@@ -85,8 +87,12 @@
     "navLabel": "Asosiy menyu",
     "home": "Bosh sahifa",
     "tutors": "Ustozlar",
+    "myBookings": "Band qilishlarim",
+    "profile": "Profil",
     "login": "Kirish",
     "register": "Roʻyxatdan oʻtish",
+    "logout": "Chiqish",
+    "menu": "Menyu",
     "openMenu": "Menyuni ochish",
     "closeMenu": "Menyuni yopish"
   },
@@ -218,17 +224,80 @@
       "confirmed": "Tasdiqlangan",
       "completed": "Oʻtkazildi",
       "cancelled": "Bekor qilingan"
+    },
+    "fields": {
+      "tutor": "Ustoz",
+      "subject": "Fan",
+      "time": "Vaqt",
+      "dateTime": "Sana va vaqt",
+      "price": "Narx",
+      "status": "Holat",
+      "action": "Amal"
+    },
+    "create": {
+      "submit": "Band qilish",
+      "title": "Darsni band qilasizmi?",
+      "note": "Ustoz tasdiqlaguncha band qilish “Kutilmoqda” holatida boʻladi.",
+      "conflict": "Bu vaqt band. Boshqa vaqtni tanlang",
+      "unavailable": "Bu vaqtni band qilib boʻlmaydi. Boshqa vaqtni tanlang",
+      "otherTime": "Boshqa vaqt tanlash",
+      "error": "Soʻrovni yuborib boʻlmadi"
+    },
+    "cancel": {
+      "submit": "Bekor qilish",
+      "submitFor": "Bekor qilish: {{name}}, {{time}}",
+      "title": "Band qilishni bekor qilasizmi?",
+      "description": "Bu amalni ortga qaytarib boʻlmaydi.",
+      "success": "Band qilish bekor qilindi",
+      "successDescription": "{{name}} · {{time}}",
+      "error": "Bekor qilib boʻlmadi",
+      "conflict": "Band qilish holati oʻzgargan. Roʻyxat yangilandi."
     }
+  },
+  "student": {
+    "role": "Oʻquvchi",
+    "fields": {
+      "fullName": "Ism va familiya",
+      "fullNamePlaceholder": "Masalan, Dilnoza Rahimova",
+      "phone": "Telefon raqami",
+      "phoneHelp": "Telefon raqamini oʻzgartirib boʻlmaydi."
+    },
+    "errors": {
+      "fullNameRequired": "Ism va familiyani kiriting",
+      "fullNameTooShort": "Ism kamida {{min}} ta belgidan iborat boʻlsin",
+      "fullNameTooLong": "Ism {{max}} ta belgidan oshmasin"
+    },
+    "save": "Saqlash",
+    "saved": "Profil saqlandi",
+    "savedDescription": "Oʻzgarishlar saqlandi.",
+    "saveError": "Saqlab boʻlmadi"
   },
   "pages": {
     "booking": {
-      "title": "Band qilish"
+      "title": "Band qilish",
+      "backToTutor": "Ustoz profili",
+      "details": "Dars tafsilotlari",
+      "noPayment": "Platformada onlayn toʻlov yoʻq.",
+      "successTitle": "Soʻrov yuborildi",
+      "successDescription": "Ustoz tasdiqlagach, sizga xabar beramiz.",
+      "myBookings": "Band qilishlarim"
     },
     "myBookings": {
-      "title": "Mening band qilishlarim"
+      "title": "Mening band qilishlarim",
+      "lead": "Barcha darslaringiz va ularning holati.",
+      "findTutor": "Ustoz topish",
+      "upcoming": "Kelgusi darslar",
+      "past": "Oʻtgan va bekor qilinganlar",
+      "loading": "Band qilishlar yuklanmoqda",
+      "emptyTitle": "Hali band qilishlar yoʻq",
+      "emptyDescription": "Ustozni tanlang va uning boʻsh vaqtini band qiling.",
+      "error": "Band qilishlarni yuklab boʻlmadi"
     },
     "studentProfile": {
-      "title": "Profil"
+      "title": "Profil",
+      "lead": "Shaxsiy maʼlumotlaringiz.",
+      "loading": "Profil yuklanmoqda",
+      "error": "Profilni yuklab boʻlmadi"
     },
     "tutorRequests": {
       "title": "Kelgan soʻrovlar"

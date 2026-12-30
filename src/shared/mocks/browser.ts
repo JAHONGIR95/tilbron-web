@@ -1,5 +1,6 @@
 import { setupWorker } from 'msw/browser'
 
+import { getDevRole, setDevRole } from './dev-role'
 import { handlers } from './handlers'
 import {
   applyScenariosFromUrl,
@@ -16,7 +17,9 @@ declare global {
   interface Window {
     tilbronMocks?: {
       set: typeof setScenario
-      reset: typeof resetScenarios
+      reset: () => void
+      /** Header variant until the session exists: 'guest' | 'student'. Reload to apply. */
+      role: typeof setDevRole
       list: typeof listScenarios
       keys: typeof SCENARIO_KEYS
       modes: typeof SCENARIO_MODES
@@ -27,7 +30,7 @@ declare global {
 /** Dev only (this file is imported only when import.meta.env.DEV). */
 export function installMockControls() {
   if (applyScenariosFromUrl(window.location.search)) {
-    console.info('[mocks] scenarios:', listScenarios())
+    console.info('[mocks] scenarios:', listScenarios(), 'role:', getDevRole())
     // Saved now; drop ?mock= so it is not copied into filter/page links.
     const url = new URL(window.location.href)
     url.searchParams.delete('mock')
@@ -35,7 +38,11 @@ export function installMockControls() {
   }
   window.tilbronMocks = {
     set: setScenario,
-    reset: resetScenarios,
+    reset: () => {
+      resetScenarios()
+      setDevRole('guest')
+    },
+    role: setDevRole,
     list: listScenarios,
     keys: SCENARIO_KEYS,
     modes: SCENARIO_MODES,

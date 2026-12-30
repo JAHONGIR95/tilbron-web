@@ -1,0 +1,73 @@
+import { act, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { http, HttpResponse } from 'msw'
+import { describe, expect, it } from 'vitest'
+
+import { API_URL } from '@/shared/api'
+import { renderWithProviders } from '@/shared/lib/test/render'
+import { server } from '@/shared/mocks/server'
+
+import { Header } from './Header'
+
+it.each(['guest', 'student'] as const)('%s: Back does not reopen the mobile menu', async (variant) => {
+  const user = userEvent.setup()
+  const { router } = renderWithProviders(<Header variant={variant} />, { route: '/' })
+
+  await user.click(screen.getByRole('button', { name: 'Menyuni ochish' }))
+  await user.click(screen.getAllByRole('link', { name: 'Ustozlar' }).at(-1)!)
+  expect(router.state.location.pathname).toBe('/tutors')
+  await act(() => router.navigate(-1))
+
+  expect(router.state.location.pathname).toBe('/')
+  expect(screen.getByRole('button', { name: 'Menyuni ochish' })).toBeInTheDocument()
+})
+
+describe('Header, student', () => {
+  it('shows the student sections, the current page and the name', async () => {
+    renderWithProviders(<Header variant="student" />, { route: '/bookings' })
+
+    const nav = screen.getByRole('navigation', { name: 'Asosiy menyu' })
+    expect(within(nav).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
+      ['Ustozlar', '/tutors'],
+      ['Band qilishlarim', '/bookings'],
+      ['Profil', '/profile'],
+    ])
+    expect(within(nav).getByRole('link', { name: 'Band qilishlarim' })).toHaveAttribute('aria-current', 'page')
+    expect(await screen.findByText('Dilnoza Rahimova')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Chiqish' })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Kirish' })).not.toBeInTheDocument()
+  })
+
+  it('opens the mobile menu; a link navigates and closes it', async () => {
+    const user = userEvent.setup()
+    const { router } = renderWithProviders(<Header variant="student" />, { route: '/bookings' })
+
+    await user.click(screen.getByRole('button', { name: 'Menyuni ochish' }))
+    const menu = screen.getByRole('dialog', { name: 'Menyu' })
+    expect(within(menu).getByRole('button', { name: 'Chiqish' })).toBeInTheDocument()
+    await user.click(within(menu).getByRole('link', { name: 'Profil' }))
+
+    expect(router.state.location.pathname).toBe('/profile')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('Escape closes the menu and returns the focus', async () => {
+    const user = userEvent.setup()
+    renderWithProviders(<Header variant="student" />, { route: '/bookings' })
+    const toggle = screen.getByRole('button', { name: 'Menyuni ochish' })
+
+    await user.click(toggle)
+    await user.keyboard('{Escape}')
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(toggle).toHaveFocus()
+  })
+
+  it('still works when the profile fails to load', async () => {
+    server.use(http.get(`${API_URL}/students/me`, () => HttpResponse.error()))
+    renderWithProviders(<Header variant="student" />, { route: '/bookings' })
+
+    expect(await screen.findByRole('link', { name: 'Profil' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Chiqish' })).toBeInTheDocument()
+  })
+})

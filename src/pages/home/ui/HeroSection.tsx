@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
-import { TutorAvatar, TutorPrice } from '@/entities/tutor'
+import { TutorPrice } from '@/entities/tutor'
 import { ROUTES } from '@/shared/config'
 import { cn, formatDate, formatTime } from '@/shared/lib'
 import { Badge } from '@/shared/ui/badge'
@@ -9,6 +9,7 @@ import { Button, buttonVariants } from '@/shared/ui/button'
 import { Card } from '@/shared/ui/card'
 import { PageContainer } from '@/shared/ui/page-container'
 import { Separator } from '@/shared/ui/separator'
+import { UserAvatar } from '@/shared/ui/user-avatar'
 
 // Decorative preview of a tutor profile (desktop only, hidden from assistive tech).
 const PREVIEW_PRICE_TIYIN = 15_000_000
@@ -29,7 +30,7 @@ function HeroPreview() {
       <div className="absolute right-6 bottom-4 size-18 rounded-full bg-brand-apricot" />
       <Card className="absolute top-12 left-0 w-[380px] gap-4 p-5 shadow-lg sm:gap-4 sm:py-5">
         <div className="flex items-center gap-3">
-          <TutorAvatar fullName={name} />
+          <UserAvatar fullName={name} />
           <div>
             <div className="text-lg font-semibold">{name}</div>
             <Badge variant="secondary" className="mt-0.5">

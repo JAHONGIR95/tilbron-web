@@ -5,7 +5,7 @@ import { ChevronLeft } from 'lucide-react'
 import { useGetSubjectsQuery } from '@/entities/subject'
 import { useGetTutorQuery, useGetTutorSlotsQuery } from '@/entities/tutor'
 import { ROUTES } from '@/shared/config'
-import { isNotFoundError } from '@/shared/lib'
+import { isNotFoundError, parsePositiveInt } from '@/shared/lib'
 import { Button } from '@/shared/ui/button'
 import { Card } from '@/shared/ui/card'
 import { Skeleton } from '@/shared/ui/skeleton'
@@ -13,10 +13,6 @@ import { ErrorState, NotFoundView } from '@/shared/ui/state-views'
 
 import { SlotsPanel } from './SlotsPanel'
 import { TutorDetails, TutorDetailsSkeleton } from './TutorDetails'
-
-function parseTutorId(raw: string | undefined): number | undefined {
-  return raw && /^\d+$/.test(raw) && Number(raw) > 0 ? Number(raw) : undefined
-}
 
 function TutorNotFound() {
   const { t } = useTranslation()
@@ -103,7 +99,7 @@ function TutorProfile({ tutorId }: { tutorId: number }) {
 
 export function TutorProfilePage() {
   const { tutorId } = useParams()
-  const id = parseTutorId(tutorId)
+  const id = parsePositiveInt(tutorId)
 
   if (id === undefined) return <TutorNotFound />
   // key: a new tutor starts with a fresh slot selection.

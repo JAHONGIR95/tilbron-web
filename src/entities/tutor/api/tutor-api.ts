@@ -1,6 +1,7 @@
 import { baseApi } from '@/shared/api'
+import type { Paginated } from '@/shared/lib'
 
-import type { GetTutorsParams, Paginated, Tutor, TutorSlot } from '../model/types'
+import type { GetTutorsParams, Tutor, TutorSlot } from '../model/types'
 
 /** Drops undefined values so they never reach the query string. */
 function toQueryParams(params: GetTutorsParams): Record<string, number> {

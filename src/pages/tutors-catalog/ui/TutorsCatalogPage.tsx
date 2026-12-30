@@ -13,10 +13,9 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '@/shared/ui/empty'
+import { PagePagination } from '@/shared/ui/page-pagination'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { ErrorState } from '@/shared/ui/state-views'
-
-import { CatalogPagination } from './CatalogPagination'
 
 const PAGE_SIZE = 12
 const SKELETON_COUNT = 6
@@ -91,7 +90,7 @@ export function TutorsCatalogPage() {
             </li>
           ))}
         </ul>
-        {totalPages > 1 && <CatalogPagination page={page} totalPages={totalPages} />}
+        {totalPages > 1 && <PagePagination page={page} totalPages={totalPages} />}
       </>
     )
   }

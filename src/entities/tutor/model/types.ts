@@ -17,13 +17,6 @@ export type TutorSlot = {
   startsAt: string
 }
 
-export type Paginated<T> = {
-  items: T[]
-  total: number
-  page: number
-  limit: number
-}
-
 export type GetTutorsParams = {
   page?: number
   limit?: number

@@ -12,3 +12,8 @@ export function getErrorStatus(error: QueryError): number | undefined {
 export function isNotFoundError(error: QueryError): boolean {
   return getErrorStatus(error) === 404
 }
+
+/** 409: the slot is taken or the status has changed meanwhile. */
+export function isConflictError(error: QueryError): boolean {
+  return getErrorStatus(error) === 409
+}

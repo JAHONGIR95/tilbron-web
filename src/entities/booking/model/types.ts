@@ -1,3 +1,35 @@
 export const BOOKING_STATUSES = ['pending', 'confirmed', 'completed', 'cancelled'] as const
 
 export type BookingStatus = (typeof BOOKING_STATUSES)[number]
+
+/** A booking, exactly as the API returns it (docs/TILBRON_BRIEF.md §5). */
+export type Booking = {
+  id: number
+  studentId: number
+  tutorId: number
+  /** ISO string, UTC. */
+  startsAt: string
+  status: BookingStatus
+  /** ISO string, UTC. */
+  createdAt: string
+}
+
+/** An item of GET /bookings/me: the booking with both sides joined. */
+export type BookingListItem = Booking & {
+  tutor: {
+    id: number
+    fullName: string
+    subjectId: number
+    /** Integer, in tiyin. Display only through formatMoney. */
+    pricePerHourTiyin: number
+  }
+  student: { id: number; fullName: string }
+}
+
+export type GetMyBookingsParams = { page: number; limit: number }
+
+/** No studentId: the backend takes it from the token. */
+export type CreateBookingRequest = { tutorId: number; startsAt: string }
+
+/** tutorId is not sent; it says whose slots to refresh, also when the request fails with 409. */
+export type CancelBookingArgs = { id: number; tutorId: number }

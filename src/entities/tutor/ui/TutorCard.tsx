@@ -5,9 +5,9 @@ import { ROUTES } from '@/shared/config'
 import { Badge } from '@/shared/ui/badge'
 import { Button } from '@/shared/ui/button'
 import { Card, CardContent, CardFooter, CardHeader } from '@/shared/ui/card'
+import { UserAvatar } from '@/shared/ui/user-avatar'
 
 import type { Tutor } from '../model/types'
-import { TutorAvatar } from './TutorAvatar'
 import { TutorPrice } from './TutorPrice'
 
 type TutorCardProps = {
@@ -26,7 +26,7 @@ export function TutorCard({ tutor, subjectName, headingLevel = 2 }: TutorCardPro
     <Card className="h-full gap-0 py-0 sm:gap-0 sm:py-0">
       <CardHeader className="px-5 pt-5 sm:px-5">
         <div className="flex items-center gap-3">
-          <TutorAvatar fullName={tutor.fullName} />
+          <UserAvatar fullName={tutor.fullName} />
           <div className="min-w-0">
             <Heading className="truncate text-lg font-semibold">{tutor.fullName}</Heading>
             <Badge variant="secondary" className="mt-0.5">

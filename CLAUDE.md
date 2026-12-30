@@ -89,5 +89,8 @@ What you may do:
 
 - Talk to the developer in Uzbek (Latin script, ʻ in oʻ and gʻ): plans,
   questions, progress notes, final summaries and review reports.
+- Keep technical terms and code names in English inside Uzbek text
+  (endpoint, mutation, invalidatesTags, tag, reducer, guard, 409),
+  do not translate them.
 - Code, identifiers and commit messages stay in English.
 - Code comments: English.

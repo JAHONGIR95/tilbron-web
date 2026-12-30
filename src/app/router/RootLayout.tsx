@@ -1,12 +1,15 @@
 import { useTranslation } from 'react-i18next'
 import { Outlet, ScrollRestoration } from 'react-router'
 
+import { getDevRole } from '@/shared/mocks/dev-role'
 import { PageContainer } from '@/shared/ui/page-container'
 
 import { Footer, Header } from '../layout'
 
 export function RootLayout() {
   const { t } = useTranslation()
+  // TODO(F4): replace with the session. Production always shows the guest header.
+  const role = import.meta.env.DEV ? getDevRole() : 'guest'
 
   return (
     <div className="flex min-h-dvh flex-col bg-background">
@@ -16,7 +19,7 @@ export function RootLayout() {
       >
         {t('common.skipToContent')}
       </a>
-      <Header />
+      <Header variant={role} />
       <main id="main" tabIndex={-1} className="flex flex-1 flex-col outline-none">
         <Outlet />
       </main>

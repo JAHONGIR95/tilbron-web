@@ -1,10 +1,22 @@
 // Dev-only switch that puts one mocked endpoint into another state, so every
 // UI state can be seen in the browser. See README → "Mock API (MSW)".
 
-export const SCENARIO_KEYS = ['subjects', 'tutors', 'tutor', 'slots'] as const
+import { isDevRole, setDevRole } from './dev-role'
+
+export const SCENARIO_KEYS = [
+  'subjects',
+  'tutors',
+  'tutor',
+  'slots',
+  'bookings',
+  'createBooking',
+  'cancelBooking',
+  'student',
+  'updateStudent',
+] as const
 export type ScenarioKey = (typeof SCENARIO_KEYS)[number]
 
-export const SCENARIO_MODES = ['default', 'empty', 'error', 'slow', 'notFound'] as const
+export const SCENARIO_MODES = ['default', 'empty', 'error', 'slow', 'notFound', 'conflict'] as const
 export type ScenarioMode = (typeof SCENARIO_MODES)[number]
 
 type Scenarios = Partial<Record<ScenarioKey, ScenarioMode>>
@@ -68,7 +80,7 @@ export function listScenarios(): Scenarios {
 }
 
 /**
- * Applies ?mock=tutors:error,slots:empty (or ?mock=reset) from a URL.
+ * Applies ?mock=role:student,tutors:error,slots:empty (or ?mock=reset) from a URL.
  * Returns true when something was applied.
  */
 export function applyScenariosFromUrl(search: string): boolean {
@@ -76,11 +88,13 @@ export function applyScenariosFromUrl(search: string): boolean {
   if (value === null) return false
   if (value === 'reset') {
     resetScenarios()
+    setDevRole('guest')
     return true
   }
   for (const pair of value.split(',')) {
     const [key = '', mode = ''] = pair.split(':').map((part) => part.trim())
-    if (isKey(key) && isMode(mode)) setScenario(key, mode)
+    if (key === 'role' && isDevRole(mode)) setDevRole(mode)
+    else if (isKey(key) && isMode(mode)) setScenario(key, mode)
     else console.warn(`[mocks] ignored "${pair}"`)
   }
   return true
