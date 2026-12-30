@@ -177,5 +177,8 @@ export const tutors: TutorFixture[] = [
   },
 ]
 
+/** Who is signed in when the dev role is "tutor". */
+export const DEMO_TUTOR_ID = 1
+
 /** Approved tutors that have no free slots. */
 export const TUTOR_IDS_WITHOUT_SLOTS = new Set([15])

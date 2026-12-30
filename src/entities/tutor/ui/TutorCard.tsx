@@ -16,9 +16,11 @@ type TutorCardProps = {
   subjectName?: string
   /** h3 under a section heading (Home), h2 under the page h1 (Catalog). */
   headingLevel?: 2 | 3
+  /** Off where the public profile does not exist yet (tutor waiting for approval). */
+  showProfileLink?: boolean
 }
 
-export function TutorCard({ tutor, subjectName, headingLevel = 2 }: TutorCardProps) {
+export function TutorCard({ tutor, subjectName, headingLevel = 2, showProfileLink = true }: TutorCardProps) {
   const { t } = useTranslation()
   const Heading = `h${headingLevel}` as const
 
@@ -40,14 +42,16 @@ export function TutorCard({ tutor, subjectName, headingLevel = 2 }: TutorCardPro
       </CardContent>
       <CardFooter className="mt-auto flex-col items-stretch gap-3 px-5 pb-5 sm:px-5">
         <TutorPrice tiyin={tutor.pricePerHourTiyin} />
-        <Button asChild variant="outline" className="w-full">
-          <Link
-            to={generatePath(ROUTES.tutorProfile, { tutorId: String(tutor.id) })}
-            aria-label={t('tutor.viewProfileOf', { name: tutor.fullName })}
-          >
-            {t('tutor.viewProfile')}
-          </Link>
-        </Button>
+        {showProfileLink && (
+          <Button asChild variant="outline" className="w-full">
+            <Link
+              to={generatePath(ROUTES.tutorProfile, { tutorId: String(tutor.id) })}
+              aria-label={t('tutor.viewProfileOf', { name: tutor.fullName })}
+            >
+              {t('tutor.viewProfile')}
+            </Link>
+          </Button>
+        )}
       </CardFooter>
     </Card>
   )

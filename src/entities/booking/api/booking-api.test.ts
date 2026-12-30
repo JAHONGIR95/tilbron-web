@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { API_URL, baseApi } from '@/shared/api'
 import { createTestStore } from '@/shared/lib/test/render'
+import { setDevRole } from '@/shared/mocks/dev-role'
 import { server } from '@/shared/mocks/server'
 
 import { bookingApi } from './booking-api'
@@ -118,6 +119,74 @@ describe('bookingApi tags', () => {
     await vi.waitFor(() => {
       expect(read.slots().data).toContainEqual({ startsAt })
       expect(read.list().data!.items.find((b) => b.id === id)?.status).toBe('cancelled')
+    })
+  })
+
+  describe('as the tutor', () => {
+    const DEMO_TUTOR_ID = 1
+
+    async function setupTutor() {
+      setDevRole('tutor')
+      const store = createTestStore()
+      const { getMyBookings } = bookingApi.endpoints
+      const args = (status: 'pending' | 'confirmed') => ({ status, page: 1, limit: 20 })
+      await Promise.all([
+        store.dispatch(getMyBookings.initiate(args('pending'))),
+        store.dispatch(getMyBookings.initiate(args('confirmed'))),
+        store.dispatch(slotsApi.endpoints.testSlots.initiate(DEMO_TUTOR_ID)),
+      ])
+      const items = (status: 'pending' | 'confirmed') => getMyBookings.select(args(status))(store.getState()).data!.items
+      const slots = () => slotsApi.endpoints.testSlots.select(DEMO_TUTOR_ID)(store.getState()).data
+      return { store, items, slots }
+    }
+
+    it('filters by status and returns requests from several students', async () => {
+      const { items } = await setupTutor()
+
+      expect(items('pending').every((b) => b.status === 'pending' && b.tutorId === DEMO_TUTOR_ID)).toBe(true)
+      expect(new Set(items('pending').map((b) => b.student.fullName))).toEqual(
+        new Set(['Dilnoza Rahimova', 'Bekzod Olimov', 'Madina Qodirova']),
+      )
+      expect(items('confirmed')).toHaveLength(2)
+    })
+
+    it('confirmBooking moves the booking from one tab to the other', async () => {
+      const { store, items } = await setupTutor()
+      const { id } = items('pending')[0]
+
+      const booking = await store.dispatch(bookingApi.endpoints.confirmBooking.initiate(id)).unwrap()
+
+      expect(booking).toMatchObject({ id, status: 'confirmed' })
+      await vi.waitFor(() => {
+        expect(items('pending').map((b) => b.id)).not.toContain(id)
+        expect(items('confirmed').map((b) => b.id)).toContain(id)
+      })
+    })
+
+    it('refetches both tabs after a 409 as well', async () => {
+      const { store, items } = await setupTutor()
+      const { id } = items('pending')[0]
+      // The student cancels while the page is open.
+      await fetch(`${API_URL}/bookings/${id}/cancel`, { method: 'POST' })
+      expect(items('pending').map((b) => b.id)).toContain(id)
+
+      const { error } = await store.dispatch(bookingApi.endpoints.confirmBooking.initiate(id))
+
+      expect(error).toMatchObject({ status: 409 })
+      await vi.waitFor(() => expect(items('pending').map((b) => b.id)).not.toContain(id))
+    })
+
+    it('a cancel by the tutor frees the slot', async () => {
+      const { store, items, slots } = await setupTutor()
+      const { id, tutorId, startsAt } = items('confirmed')[0]
+      expect(slots()).not.toContainEqual({ startsAt })
+
+      await store.dispatch(bookingApi.endpoints.cancelBooking.initiate({ id, tutorId })).unwrap()
+
+      await vi.waitFor(() => {
+        expect(slots()).toContainEqual({ startsAt })
+        expect(items('confirmed').map((b) => b.id)).not.toContain(id)
+      })
     })
   })
 

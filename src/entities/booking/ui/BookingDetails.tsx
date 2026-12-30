@@ -3,13 +3,19 @@ import { useTranslation } from 'react-i18next'
 
 import { cn, formatDateTime, formatMoney } from '@/shared/lib'
 
-type BookingDetailsProps = {
+type StudentViewProps = {
   tutorName: string
   subjectName: string
-  /** ISO string, UTC. */
-  startsAt: string
   /** Left out where the price does not matter (cancel dialog). */
   pricePerHourTiyin?: number
+}
+
+/** The tutor knows the subject and the price; what matters is who comes. */
+type TutorViewProps = { studentName: string }
+
+type BookingDetailsProps = (StudentViewProps | TutorViewProps) & {
+  /** ISO string, UTC. */
+  startsAt: string
   className?: string
 }
 
@@ -22,25 +28,29 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
   )
 }
 
-/** Muted summary of one lesson: tutor, subject, time and price. */
-export function BookingDetails({
-  tutorName,
-  subjectName,
-  startsAt,
-  pricePerHourTiyin,
-  className,
-}: BookingDetailsProps) {
+/** Muted summary of one lesson. For a student: tutor, subject, time and price; for a tutor: student and time. */
+export function BookingDetails({ startsAt, className, ...details }: BookingDetailsProps) {
   const { t } = useTranslation()
+  const time = formatDateTime(startsAt)
 
   return (
     <dl className={cn('flex flex-col gap-2 rounded-md bg-muted px-4 py-3 text-sm', className)}>
-      <Row label={t('booking.fields.tutor')}>{tutorName}</Row>
-      <Row label={t('booking.fields.subject')}>{subjectName}</Row>
-      <Row label={t('booking.fields.time')}>{formatDateTime(startsAt)}</Row>
-      {pricePerHourTiyin !== undefined && (
-        <Row label={t('booking.fields.price')}>
-          {formatMoney(pricePerHourTiyin)} {t('common.perHour')}
-        </Row>
+      {'studentName' in details ? (
+        <>
+          <Row label={t('booking.fields.student')}>{details.studentName}</Row>
+          <Row label={t('booking.fields.lessonTime')}>{time}</Row>
+        </>
+      ) : (
+        <>
+          <Row label={t('booking.fields.tutor')}>{details.tutorName}</Row>
+          <Row label={t('booking.fields.subject')}>{details.subjectName}</Row>
+          <Row label={t('booking.fields.time')}>{time}</Row>
+          {details.pricePerHourTiyin !== undefined && (
+            <Row label={t('booking.fields.price')}>
+              {formatMoney(details.pricePerHourTiyin)} {t('common.perHour')}
+            </Row>
+          )}
+        </>
       )}
     </dl>
   )

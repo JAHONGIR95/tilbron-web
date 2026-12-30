@@ -6,6 +6,7 @@ import { Link } from 'react-router'
 
 import { useGetSubjectsQuery } from '@/entities/subject'
 import { ROUTES } from '@/shared/config'
+import { describedBy, focusFirstError } from '@/shared/lib'
 import { Button } from '@/shared/ui/button'
 import { Card } from '@/shared/ui/card'
 import { Field, FieldDescription, FieldLabel } from '@/shared/ui/field'
@@ -22,7 +23,6 @@ import {
   type RegisterRole,
 } from '../lib/schemas'
 import { toRegisterRequest, type RegisterRequest } from '../lib/to-request'
-import { describedBy, focusFirstError } from '../lib/form-a11y'
 import { AuthFieldError, ServerErrorAlert, SubmitButton } from './field-parts'
 import { PasswordInput, PhoneInput } from './inputs'
 import { TutorApplicationSuccess } from './TutorApplicationSuccess'

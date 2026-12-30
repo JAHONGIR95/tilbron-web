@@ -54,6 +54,17 @@ export function formatDateTime(isoUtc: string): string {
   })
 }
 
+/** Without the weekday, for secondary dates: "2026-12-25T09:20:00.000Z" → "25-dekabr, 14:20". */
+export function formatShortDateTime(isoUtc: string): string {
+  const { month, day, hour, minute } = getTashkentParts(parseIso(isoUtc, 'formatShortDateTime'))
+  const months = i18n.t('format.months', { returnObjects: true })
+
+  return i18n.t('format.dateTime', {
+    date: i18n.t('format.shortDate', { day, month: months[month] }),
+    time: `${hour}:${minute}`,
+  })
+}
+
 /** Day only, in Tashkent: "2030-01-20T05:00:00.000Z" → "Yakshanba, 20-yanvar". */
 export function formatDate(isoUtc: string): string {
   const { month, day, weekday } = getTashkentParts(parseIso(isoUtc, 'formatDate'))

@@ -1,7 +1,9 @@
 import { baseApi } from '@/shared/api'
 import type { Paginated } from '@/shared/lib'
 
-import type { GetTutorsParams, Tutor, TutorSlot } from '../model/types'
+import type { GetTutorsParams, Tutor, TutorSlot, UpdateMyTutorProfileArgs } from '../model/types'
+
+const ME_TAG = { type: 'Profile', id: 'TUTOR' } as const
 
 /** Drops undefined values so they never reach the query string. */
 function toQueryParams(params: GetTutorsParams): Record<string, number> {
@@ -27,7 +29,33 @@ export const tutorApi = baseApi.injectEndpoints({
       query: (id) => `/tutors/${id}/slots`,
       providesTags: (_result, _error, id) => [{ type: 'Slot', id }],
     }),
+    getMyTutorProfile: build.query<Tutor, void>({
+      query: () => '/tutors/me',
+      providesTags: [ME_TAG],
+    }),
+    /**
+     * The catalog and the public profile show the same price and bio, so they are
+     * read again too. On errors as well: a lost response may still have been saved.
+     */
+    updateMyTutorProfile: build.mutation<Tutor, UpdateMyTutorProfileArgs>({
+      query: ({ pricePerHourTiyin, bio }) => ({
+        url: '/tutors/me',
+        method: 'PATCH',
+        body: { pricePerHourTiyin, bio },
+      }),
+      invalidatesTags: (_result, _error, { id }) => [
+        ME_TAG,
+        { type: 'Tutor', id },
+        { type: 'Tutor', id: 'LIST' },
+      ],
+    }),
   }),
 })
 
-export const { useGetTutorsQuery, useGetTutorQuery, useGetTutorSlotsQuery } = tutorApi
+export const {
+  useGetTutorsQuery,
+  useGetTutorQuery,
+  useGetTutorSlotsQuery,
+  useGetMyTutorProfileQuery,
+  useUpdateMyTutorProfileMutation,
+} = tutorApi

@@ -20,6 +20,14 @@ export function somToTiyin(som: number): number {
   return som * TIYIN_PER_SOM
 }
 
+/** tiyin → whole soʻm (a rest below 1 soʻm is dropped), to prefill an input in soʻm. Display uses formatMoney. */
+export function tiyinToSom(tiyin: number): number {
+  if (!Number.isSafeInteger(tiyin)) {
+    throw new TypeError(`tiyinToSom expects an integer amount in tiyin, got ${tiyin}`)
+  }
+  return Math.trunc(tiyin / TIYIN_PER_SOM)
+}
+
 /**
  * Formats an amount in tiyin (integer, as the API sends it) for display.
  * 15000000 → "150 000 soʻm", with U+00A0 between thousands and before the

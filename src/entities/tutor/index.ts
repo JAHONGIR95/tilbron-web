@@ -1,9 +1,12 @@
-export type { GetTutorsParams, Tutor, TutorSlot } from './model/types'
+export type { GetTutorsParams, Tutor, TutorSlot, UpdateMyTutorProfileArgs } from './model/types'
+export { BIO_MAX, BIO_MIN } from './model/limits'
 export {
   tutorApi,
+  useGetMyTutorProfileQuery,
   useGetTutorQuery,
   useGetTutorSlotsQuery,
   useGetTutorsQuery,
+  useUpdateMyTutorProfileMutation,
 } from './api/tutor-api'
 export { TutorCard } from './ui/TutorCard'
 export { TutorCardSkeleton } from './ui/TutorCardSkeleton'

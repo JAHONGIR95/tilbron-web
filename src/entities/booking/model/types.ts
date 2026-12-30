@@ -26,7 +26,15 @@ export type BookingListItem = Booking & {
   student: { id: number; fullName: string }
 }
 
-export type GetMyBookingsParams = { page: number; limit: number }
+/** Page size of the tutor's requests. The header count uses it too, so both share one cached request. */
+export const REQUESTS_PAGE_SIZE = 20
+
+export type GetMyBookingsParams = {
+  page: number
+  limit: number
+  /** Only bookings in this status; all of them when left out. */
+  status?: BookingStatus
+}
 
 /** No studentId: the backend takes it from the token. */
 export type CreateBookingRequest = { tutorId: number; startsAt: string }

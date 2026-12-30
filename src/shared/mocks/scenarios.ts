@@ -10,13 +10,16 @@ export const SCENARIO_KEYS = [
   'slots',
   'bookings',
   'createBooking',
+  'confirmBooking',
   'cancelBooking',
   'student',
   'updateStudent',
+  'tutorMe',
+  'updateTutorMe',
 ] as const
 export type ScenarioKey = (typeof SCENARIO_KEYS)[number]
 
-export const SCENARIO_MODES = ['default', 'empty', 'error', 'slow', 'notFound', 'conflict'] as const
+export const SCENARIO_MODES = ['default', 'empty', 'error', 'slow', 'notFound', 'conflict', 'unapproved'] as const
 export type ScenarioMode = (typeof SCENARIO_MODES)[number]
 
 type Scenarios = Partial<Record<ScenarioKey, ScenarioMode>>

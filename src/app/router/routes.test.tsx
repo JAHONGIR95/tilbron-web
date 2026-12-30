@@ -1,11 +1,14 @@
-import { screen, within } from '@testing-library/react'
+import { act, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { http, HttpResponse } from 'msw'
 import { describe, expect, it } from 'vitest'
 
+import { API_URL } from '@/shared/api'
 import { formatDateTime } from '@/shared/lib'
 import { renderWithProviders } from '@/shared/lib/test/render'
-import { listFreeSlots } from '@/shared/mocks/db'
+import { getMyTutor, listFreeSlots, listMyBookings, setBookingStatus } from '@/shared/mocks/db'
 import { setDevRole } from '@/shared/mocks/dev-role'
+import { server } from '@/shared/mocks/server'
 
 import { routes } from './routes'
 
@@ -58,6 +61,49 @@ describe('routes', () => {
 
     expect(await screen.findByRole('link', { name: 'Band qilishlarim' })).toHaveAttribute('href', '/bookings')
     expect(screen.queryByRole('link', { name: 'Kirish' })).not.toBeInTheDocument()
+  })
+
+  it('renders the tutor header when the dev role is tutor', async () => {
+    setDevRole('tutor')
+    renderWithProviders(routes, { route: '/tutor/profile' })
+
+    expect(await screen.findByRole('link', { name: /^Soʻrovlar/ })).toHaveAttribute('href', '/tutor/requests')
+    expect(screen.queryByRole('link', { name: 'Kirish' })).not.toBeInTheDocument()
+  })
+
+  it('opening the tutor pages asks again, although the header has the data cached', async () => {
+    setDevRole('tutor')
+    const { router } = renderWithProviders(routes, { route: '/tutors' })
+    expect(await screen.findByRole('link', { name: /3 ta yangi/ })).toBeInTheDocument()
+
+    // Meanwhile a student cancels a request and the approval is taken back.
+    setBookingStatus(listMyBookings('tutor').find((b) => b.status === 'pending')!.id, 'cancelled')
+    server.use(
+      http.get(`${API_URL}/tutors/me`, () => HttpResponse.json({ ...getMyTutor(), isApproved: false })),
+    )
+
+    await act(() => router.navigate('/tutor/requests'))
+    expect(await screen.findByRole('link', { name: /2 ta yangi/ })).toBeInTheDocument()
+    await act(() => router.navigate('/tutor/profile'))
+    expect(await screen.findByText('Profilingiz hali tasdiqlanmagan')).toBeInTheDocument()
+  })
+
+  it('a new tutor price shows up on the already visited public profile', async () => {
+    setDevRole('tutor')
+    const user = userEvent.setup()
+    const { router } = renderWithProviders(routes, { route: '/tutors/1' })
+    expect(await screen.findByText(/^150\s000\ssoʻm$/)).toBeInTheDocument()
+
+    await act(() => router.navigate('/tutor/profile'))
+    const price = await screen.findByLabelText('Soatlik narx')
+    await user.clear(price)
+    await user.type(price, '175000')
+    await user.click(screen.getByRole('button', { name: 'Saqlash' }))
+    // No Toaster in this tree: wait for the saved price in the mock instead.
+    await waitFor(() => expect(getMyTutor().pricePerHourTiyin).toBe(17_500_000))
+
+    await act(() => router.navigate('/tutors/1'))
+    expect(await screen.findByText(/^175\s000\ssoʻm$/)).toBeInTheDocument()
   })
 
   it('renders the guest header on every page', async () => {

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
-import { reformatDigits } from './digits-input'
+import { reformatDigits } from '@/shared/lib'
+
 import { formatPhoneDigits, toApiPhone, toPhoneDigits } from './phone'
-import { formatPriceDigits, toPriceDigits } from './price'
 
 describe('phone input', () => {
   it('keeps only digits, at most 9', () => {
@@ -27,23 +27,6 @@ describe('phone input', () => {
 
   it('builds the API value', () => {
     expect(toApiPhone('901234567')).toBe('+998901234567')
-  })
-})
-
-describe('price input', () => {
-  it('keeps digits without leading zeros', () => {
-    expect(toPriceDigits('0150 000 soʻm')).toBe('150000')
-    expect(toPriceDigits('0')).toBe('0')
-  })
-
-  it('caps the length one digit above the max, so a too-high price can still be typed', () => {
-    expect(toPriceDigits('123456789')).toBe('12345678')
-  })
-
-  it('groups thousands', () => {
-    expect(formatPriceDigits('150000')).toBe('150 000')
-    expect(formatPriceDigits('2000000')).toBe('2 000 000')
-    expect(formatPriceDigits('999')).toBe('999')
   })
 })
 
@@ -74,18 +57,5 @@ describe('reformatDigits', () => {
     })
     expect(result.digits).toBe('90234567')
     expect(result.display.slice(0, result.caret)).toBe('90')
-  })
-
-  it('works the same in the price field', () => {
-    const result = reformatDigits('150000', 3, toPriceDigits, formatPriceDigits, {
-      previousDigits: '150000',
-      inputType: 'deleteContentBackward',
-    })
-    expect(result).toEqual({ digits: '15000', display: '15 000', caret: 2 })
-  })
-
-  it('puts the caret at the end when typing at the end', () => {
-    const result = reformatDigits('15000', 5, toPriceDigits, formatPriceDigits)
-    expect(result).toEqual({ digits: '15000', display: '15 000', caret: 6 })
   })
 })

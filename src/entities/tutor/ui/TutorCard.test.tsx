@@ -41,6 +41,12 @@ describe('TutorCard', () => {
     expect(screen.getByRole('link', { name: /Profilni koʻrish/ })).toHaveAttribute('href', '/tutors/1')
   })
 
+  it('has no link when the public profile does not exist yet', () => {
+    renderWithProviders(<TutorCard tutor={tutor} subjectName="Ingliz tili" showProfileLink={false} />)
+
+    expect(screen.queryByRole('link')).not.toBeInTheDocument()
+  })
+
   it('uses h3 when asked (Home)', () => {
     renderWithProviders(<TutorCard tutor={tutor} subjectName="Ingliz tili" headingLevel={3} />)
 

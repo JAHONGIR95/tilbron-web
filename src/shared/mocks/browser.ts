@@ -18,7 +18,7 @@ declare global {
     tilbronMocks?: {
       set: typeof setScenario
       reset: () => void
-      /** Header variant until the session exists: 'guest' | 'student'. Reload to apply. */
+      /** Who is signed in until the session exists: 'guest' | 'student' | 'tutor'. Reload to apply. */
       role: typeof setDevRole
       list: typeof listScenarios
       keys: typeof SCENARIO_KEYS

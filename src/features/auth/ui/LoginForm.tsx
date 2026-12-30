@@ -5,13 +5,13 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
 import { ROUTES } from '@/shared/config'
+import { describedBy, focusFirstError } from '@/shared/lib'
 import { Button } from '@/shared/ui/button'
 import { Card } from '@/shared/ui/card'
 import { Field, FieldLabel } from '@/shared/ui/field'
 
 import { loginSchema, type LoginFormValues } from '../lib/schemas'
 import { toLoginRequest, type LoginRequest } from '../lib/to-request'
-import { describedBy, focusFirstError } from '../lib/form-a11y'
 import { AuthFieldError, ServerErrorAlert, SubmitButton } from './field-parts'
 import { PasswordInput, PhoneInput } from './inputs'
 

@@ -31,6 +31,14 @@ export const bookingApi = baseApi.injectEndpoints({
       query: (body) => ({ url: '/bookings', method: 'POST', body }),
       invalidatesTags: (_result, _error, { tutorId }) => listAndSlots(tutorId),
     }),
+    /** The slot stays taken, so only the bookings are read again (every tab: they all provide LIST). */
+    confirmBooking: build.mutation<Booking, number>({
+      query: (id) => ({ url: `/bookings/${id}/confirm`, method: 'POST' }),
+      invalidatesTags: (_result, _error, id) => [
+        { type: 'Booking', id: 'LIST' },
+        { type: 'Booking', id },
+      ],
+    }),
     cancelBooking: build.mutation<Booking, CancelBookingArgs>({
       query: ({ id }) => ({ url: `/bookings/${id}/cancel`, method: 'POST' }),
       invalidatesTags: (_result, _error, { tutorId }) => listAndSlots(tutorId),
@@ -38,4 +46,9 @@ export const bookingApi = baseApi.injectEndpoints({
   }),
 })
 
-export const { useGetMyBookingsQuery, useCreateBookingMutation, useCancelBookingMutation } = bookingApi
+export const {
+  useGetMyBookingsQuery,
+  useCreateBookingMutation,
+  useConfirmBookingMutation,
+  useCancelBookingMutation,
+} = bookingApi

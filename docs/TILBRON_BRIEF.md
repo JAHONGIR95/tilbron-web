@@ -126,7 +126,9 @@ Status faqat rang bilan emas, **matn bilan ham** ko'rsatiladi (rang ko'rmaydigan
 // frontend 401 uchun oʻz matnini koʻrsatadi)
 { "phone": "+998901234567", "password": "…" }
 
-// Mening band qilishlarim (GET /bookings/me?page&limit) → sahifalangan roʻyxat.
+// Mening band qilishlarim (GET /bookings/me?page&limit&status) → sahifalangan roʻyxat.
+// Oʻquvchiga oʻzi qilgan, ustozga oʻziga kelgan band qilishlar qaytadi.
+// status ixtiyoriy filtr: pending | confirmed | completed | cancelled; "total" ham shu filtr boʻyicha.
 // Har bir element — Band qilish + "tutor" va "student". Tartib: eng yangi startsAt birinchi.
 {
   "items": [
@@ -154,12 +156,22 @@ Status faqat rang bilan emas, **matn bilan ham** ko'rsatiladi (rang ko'rmaydigan
 // Bekor qilish (POST /bookings/:id/cancel), body yoʻq → 200, Band qilish ("status": "cancelled").
 // Faqat pending va confirmed holatidan. Holat bunga endi yoʻl qoʻymasa: 409.
 
+// Tasdiqlash (POST /bookings/:id/confirm), faqat ustoz, body yoʻq → 200, Band qilish ("status": "confirmed").
+// Faqat pending holatidan. Holat bunga endi yoʻl qoʻymasa (masalan, oʻquvchi bekor qilgan): 409.
+
 // Oʻquvchi profili (GET /students/me)
 { "id": 3, "fullName": "Dilnoza Rahimova", "phone": "+998901234567" }
 
 // Profilni saqlash (PATCH /students/me) → 200, GET /students/me bilan bir xil shakl.
 // fullName: 2–100 belgi. Telefon oʻzgartirilmaydi.
 { "fullName": "Dilnoza Rahimova" }
+
+// Ustozning oʻz profili (GET /tutors/me), faqat ustoz → Ustoz (yuqoridagi shakl).
+// "isApproved": false boʻlsa ham qaytadi; bunday ustoz GET /tutors va GET /tutors/:id da koʻrinmaydi.
+
+// Ustoz profilini saqlash (PATCH /tutors/me) → 200, Ustoz.
+// pricePerHourTiyin: 1000000–200000000 (10 000–2 000 000 soʻm). bio: 50–500 belgi. Notoʻgʻri qiymat: 400.
+{ "pricePerHourTiyin": 15000000, "bio": "IELTS 8.0, 5 yillik tajriba. Darslar suhbat va yozma mashqlar bilan oʻtadi." }
 
 // Xato
 { "message": "Bu vaqt band", "error": "Conflict", "statusCode": 409 }
@@ -177,8 +189,8 @@ Status faqat rang bilan emas, **matn bilan ham** ko'rsatiladi (rang ko'rmaydigan
 | Mening band qilishlarim | `GET /bookings/me`, `POST /bookings/:id/cancel` |
 | Band qilish | `POST /bookings` |
 | O'quvchi profili | `GET /students/me`, `PATCH /students/me` |
-| Kelgan so'rovlar | `GET /bookings/me`, `POST /bookings/:id/confirm`, `POST /bookings/:id/cancel` |
-| Ustoz profili (tahrir) | `PATCH /tutors/me` |
+| Kelgan so'rovlar | `GET /bookings/me?status=pending\|confirmed`, `POST /bookings/:id/confirm`, `POST /bookings/:id/cancel` |
+| Ustoz profili (tahrir) | `GET /tutors/me`, `PATCH /tutors/me` |
 | Ustozlarni tasdiqlash | `GET /tutors?status=pending`, `POST /tutors/:id/approve` |
 | Darslarni yakunlash | `GET /bookings?status=confirmed`, `POST /bookings/:id/complete` |
 | Barcha sahifalar | `GET /auth/me` |

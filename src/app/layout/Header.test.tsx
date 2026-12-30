@@ -1,10 +1,12 @@
 import { act, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 
 import { API_URL } from '@/shared/api'
 import { renderWithProviders } from '@/shared/lib/test/render'
+import { listMyBookings, setBookingStatus } from '@/shared/mocks/db'
+import { setDevRole } from '@/shared/mocks/dev-role'
 import { server } from '@/shared/mocks/server'
 
 import { Header } from './Header'
@@ -69,5 +71,44 @@ describe('Header, student', () => {
 
     expect(await screen.findByRole('link', { name: 'Profil' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Chiqish' })).toBeInTheDocument()
+  })
+})
+
+describe('Header, tutor', () => {
+  beforeEach(() => setDevRole('tutor'))
+
+  it('shows the tutor sections, the number of pending requests and the name', async () => {
+    renderWithProviders(<Header variant="tutor" />, { route: '/tutor/requests?tab=confirmed' })
+
+    const requests = await screen.findByRole('link', { name: /^Soʻrovlar\s*3 ta yangi$/ })
+    expect(requests).toHaveAttribute('href', '/tutor/requests')
+    expect(requests).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'Profil' })).toHaveAttribute('href', '/tutor/profile')
+    expect(await screen.findByText('Aziz Karimov')).toBeInTheDocument()
+    expect(screen.getByText('Ustoz')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Chiqish' })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Ustozlar' })).not.toBeInTheDocument()
+  })
+
+  it('shows no count without pending requests', async () => {
+    for (const { id, status } of listMyBookings('tutor')) if (status === 'pending') setBookingStatus(id, 'cancelled')
+    renderWithProviders(<Header variant="tutor" />, { route: '/tutor/profile' })
+
+    expect(await screen.findByText('Aziz Karimov')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Soʻrovlar' })).toBeInTheDocument()
+  })
+
+  it('opens the mobile menu; a link navigates and closes it', async () => {
+    const user = userEvent.setup()
+    const { router } = renderWithProviders(<Header variant="tutor" />, { route: '/tutor/requests' })
+
+    await user.click(screen.getByRole('button', { name: 'Menyuni ochish' }))
+    const menu = screen.getByRole('dialog', { name: 'Menyu' })
+    expect(within(menu).getByRole('button', { name: 'Chiqish' })).toBeInTheDocument()
+    expect(await within(menu).findByRole('link', { name: /3 ta yangi/ })).toBeInTheDocument()
+    await user.click(within(menu).getByRole('link', { name: 'Profil' }))
+
+    expect(router.state.location.pathname).toBe('/tutor/profile')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 })

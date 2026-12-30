@@ -4,18 +4,19 @@ import { useTranslation } from 'react-i18next'
 import { Info, RefreshCw } from 'lucide-react'
 
 import { useGetSubjectsQuery } from '@/entities/subject'
+import { BIO_MAX, BIO_MIN } from '@/entities/tutor'
+import { describedBy } from '@/shared/lib'
 import { Alert, AlertDescription } from '@/shared/ui/alert'
 import { Button } from '@/shared/ui/button'
 import { Field, FieldDescription, FieldLabel } from '@/shared/ui/field'
+import { PriceInput } from '@/shared/ui/price-input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select'
 import { Separator } from '@/shared/ui/separator'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { Textarea } from '@/shared/ui/textarea'
 
-import { BIO_MAX, BIO_MIN, type RegisterFormOutput, type RegisterFormValues } from '../lib/schemas'
-import { describedBy } from '../lib/form-a11y'
+import type { RegisterFormOutput, RegisterFormValues } from '../lib/schemas'
 import { AuthFieldError } from './field-parts'
-import { PriceInput } from './inputs'
 
 type TutorFieldsProps = {
   control: Control<RegisterFormValues, unknown, RegisterFormOutput>

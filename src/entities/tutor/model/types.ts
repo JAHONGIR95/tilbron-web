@@ -11,6 +11,9 @@ export type Tutor = {
   createdAt: string
 }
 
+/** The body is { pricePerHourTiyin, bio }; id only says which public tutor to refresh, also after an error. */
+export type UpdateMyTutorProfileArgs = Pick<Tutor, 'id' | 'pricePerHourTiyin' | 'bio'>
+
 /** A free one-hour slot (GET /tutors/:id/slots). */
 export type TutorSlot = {
   /** ISO string, UTC. */

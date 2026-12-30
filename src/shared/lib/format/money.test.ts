@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { formatMoney, somToTiyin } from './money'
+import { formatMoney, somToTiyin, tiyinToSom } from './money'
 
 describe('somToTiyin', () => {
   it('converts 150 000 soʻm to 15 000 000 tiyin', () => {
@@ -65,5 +65,16 @@ describe('formatMoney', () => {
 
   it.each([1.5, Number.NaN, Number.POSITIVE_INFINITY])('throws on non-integer %s', (value) => {
     expect(() => formatMoney(value)).toThrow(TypeError)
+  })
+})
+
+describe('tiyinToSom', () => {
+  it('is the reverse of somToTiyin and drops a rest below 1 soʻm', () => {
+    expect(tiyinToSom(15_000_000)).toBe(150_000)
+    expect(tiyinToSom(15_000_050)).toBe(150_000)
+  })
+
+  it('throws on a non-integer', () => {
+    expect(() => tiyinToSom(1.5)).toThrow(TypeError)
   })
 })

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import {
   BookingDetails,
+  bookingErrorKey,
   type BookingListItem,
   canCancelBooking,
   useCancelBookingMutation,
@@ -23,26 +24,42 @@ import { Button } from '@/shared/ui/button'
 import { PendingLabel } from '@/shared/ui/pending-label'
 import { dismissError, notifyError, notifySuccess } from '@/shared/ui/toast'
 
-type CancelBookingProps = {
+type ViewerProps =
+  | { viewer?: 'student'; subjectName: string }
+  /** The tutor sees the student instead of themselves, and a quieter button next to "Tasdiqlash". */
+  | { viewer: 'tutor'; subjectName?: undefined }
+
+type CancelBookingProps = ViewerProps & {
   booking: BookingListItem
-  subjectName: string
-  /** The row is about to move to another section: the page takes the focus. */
+  /** Cancelled, now or by somebody else before (409): the row is about to move, the page takes the focus. */
   onCancelled?: () => void
   size?: 'sm' | 'lg'
   className?: string
 }
 
 /** "Bekor qilish" with a confirm dialog. Renders nothing when the status does not allow it. */
-export function CancelBooking({ booking, subjectName, onCancelled, size = 'sm', className }: CancelBookingProps) {
+export function CancelBooking({
+  booking,
+  viewer = 'student',
+  subjectName = '',
+  onCancelled,
+  size = 'sm',
+  className,
+}: CancelBookingProps) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
-  const [cancelBooking, { isLoading, isSuccess }] = useCancelBookingMutation()
+  const [cancelBooking, { isLoading, isSuccess, error: cancelError }] = useCancelBookingMutation()
 
   if (!canCancelBooking(booking.status)) return null
 
-  const { id, tutorId, tutor, startsAt } = booking
+  const { id, tutorId, tutor, student, startsAt } = booking
+  const isTutor = viewer === 'tutor'
+  /** The other side of the lesson. */
+  const name = isTutor ? student.fullName : tutor.fullName
+  // For the tutor a pending booking is a request and a confirmed one is a lesson.
+  const tutorCopy = booking.status === 'confirmed' ? 'lesson' : 'request'
   const time = formatDateTime(startsAt)
-  const errorKey = `cancel-booking-${id}`
+  const errorKey = bookingErrorKey(id)
 
   const submit = async () => {
     dismissError(errorKey)
@@ -51,8 +68,8 @@ export function CancelBooking({ booking, subjectName, onCancelled, size = 'sm', 
     setOpen(false)
 
     if (!error) {
-      notifySuccess(t('booking.cancel.success'), {
-        description: t('booking.cancel.successDescription', { name: tutor.fullName, time }),
+      notifySuccess(t(isTutor ? `booking.cancel.${tutorCopy}.success` : 'booking.cancel.success'), {
+        description: t('booking.cancel.successDescription', { name, time }),
       })
     } else if (isConflictError(error)) {
       notifyError(t('booking.cancel.error'), { key: errorKey, description: t('booking.cancel.conflict') })
@@ -70,12 +87,12 @@ export function CancelBooking({ booking, subjectName, onCancelled, size = 'sm', 
       <AlertDialogTrigger asChild>
         <Button
           type="button"
-          variant="outline"
+          variant={isTutor ? 'ghost' : 'outline'}
           size={size}
           className={className}
           // Cancelled already; the refreshed list removes this button in a moment.
           disabled={isSuccess}
-          aria-label={t('booking.cancel.submitFor', { name: tutor.fullName, time })}
+          aria-label={t('booking.cancel.submitFor', { name, time })}
         >
           {t('booking.cancel.submit')}
         </Button>
@@ -83,16 +100,22 @@ export function CancelBooking({ booking, subjectName, onCancelled, size = 'sm', 
       <AlertDialogContent
         closeDisabled={isLoading}
         onCloseAutoFocus={(event) => {
-          if (!isSuccess || !onCancelled) return
+          if (!(isSuccess || isConflictError(cancelError)) || !onCancelled) return
           event.preventDefault()
           onCancelled()
         }}
       >
         <AlertDialogHeader>
-          <AlertDialogTitle>{t('booking.cancel.title')}</AlertDialogTitle>
+          <AlertDialogTitle>
+            {t(isTutor ? `booking.cancel.${tutorCopy}.title` : 'booking.cancel.title')}
+          </AlertDialogTitle>
           <AlertDialogDescription>{t('booking.cancel.description')}</AlertDialogDescription>
         </AlertDialogHeader>
-        <BookingDetails tutorName={tutor.fullName} subjectName={subjectName} startsAt={startsAt} />
+        {isTutor ? (
+          <BookingDetails studentName={name} startsAt={startsAt} />
+        ) : (
+          <BookingDetails tutorName={name} subjectName={subjectName} startsAt={startsAt} />
+        )}
         <AlertDialogFooter>
           <AlertDialogCancel disabled={isLoading}>{t('common.back')}</AlertDialogCancel>
           <AlertDialogAction

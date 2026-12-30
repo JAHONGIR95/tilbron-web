@@ -1,5 +1,6 @@
 export {
   BOOKING_STATUSES,
+  REQUESTS_PAGE_SIZE,
   type Booking,
   type BookingListItem,
   type BookingStatus,
@@ -8,9 +9,11 @@ export {
   type GetMyBookingsParams,
 } from './model/types'
 export { canCancelBooking } from './model/can-cancel'
+export { bookingErrorKey } from './model/error-key'
 export {
   bookingApi,
   useCancelBookingMutation,
+  useConfirmBookingMutation,
   useCreateBookingMutation,
   useGetMyBookingsQuery,
 } from './api/booking-api'

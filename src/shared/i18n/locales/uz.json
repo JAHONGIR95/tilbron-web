@@ -7,7 +7,11 @@
     "perHour": "/ soat",
     "retry": "Qayta urinish",
     "skipToContent": "Asosiy kontentga oʻtish",
-    "wait": "Kuting…"
+    "wait": "Kuting…",
+    "priceInput": {
+      "unit": "soʻm / soat",
+      "placeholder": "150 000"
+    }
   },
   "auth": {
     "login": {
@@ -59,8 +63,6 @@
       "subjectsError": "Fanlarni yuklab boʻlmadi",
       "subjectsEmpty": "Hozircha fanlar qoʻshilmagan.",
       "price": "Soatlik narx",
-      "priceUnit": "soʻm / soat",
-      "pricePlaceholder": "150 000",
       "priceHelp": "Oʻquvchilar katalogda shu narxni koʻradi.",
       "bio": "Oʻzingiz haqingizda",
       "bioPlaceholder": "Tajribangiz, sertifikatlaringiz va darslaringiz qanday oʻtishi haqida yozing.",
@@ -88,6 +90,8 @@
     "home": "Bosh sahifa",
     "tutors": "Ustozlar",
     "myBookings": "Band qilishlarim",
+    "requests": "Soʻrovlar",
+    "newRequests": "{{total}} ta yangi",
     "profile": "Profil",
     "login": "Kirish",
     "register": "Roʻyxatdan oʻtish",
@@ -113,7 +117,29 @@
   "tutor": {
     "viewProfile": "Profilni koʻrish",
     "viewProfileOf": "Profilni koʻrish: {{name}}",
-    "unknownSubject": "Fan koʻrsatilmagan"
+    "unknownSubject": "Fan koʻrsatilmagan",
+    "role": "Ustoz",
+    "fields": {
+      "price": "Soatlik narx",
+      "priceUnit": "soʻm",
+      "pricePlaceholder": "Masalan, 150 000",
+      "priceHelp": "Oʻquvchilar katalogda shu narxni koʻradi.",
+      "bio": "Bio",
+      "bioPlaceholder": "Tajribangiz, sertifikatlaringiz, dars uslubingiz",
+      "bioHelp": "Kamida {{min}} ta belgi.",
+      "bioCounter": "{{length}} / {{max}}"
+    },
+    "errors": {
+      "priceRequired": "Soatlik narxni kiriting",
+      "priceTooLow": "Narx {{min}}dan kam boʻlmasin",
+      "priceTooHigh": "Narx {{max}}dan oshmasin",
+      "bioTooShort": "Kamida {{min}} ta belgi yozing",
+      "bioTooLong": "{{max}} ta belgidan oshmasin"
+    },
+    "save": "Saqlash",
+    "saved": "Profil saqlandi",
+    "savedDescription": "Oʻzgarishlar saqlandi.",
+    "saveError": "Saqlab boʻlmadi"
   },
   "home": {
     "hero": {
@@ -232,7 +258,11 @@
       "dateTime": "Sana va vaqt",
       "price": "Narx",
       "status": "Holat",
-      "action": "Amal"
+      "action": "Amal",
+      "student": "Oʻquvchi",
+      "lessonTime": "Dars vaqti",
+      "sentAt": "Yuborilgan",
+      "actions": "Amallar"
     },
     "create": {
       "submit": "Band qilish",
@@ -243,6 +273,14 @@
       "otherTime": "Boshqa vaqt tanlash",
       "error": "Soʻrovni yuborib boʻlmadi"
     },
+    "confirm": {
+      "submit": "Tasdiqlash",
+      "submitFor": "Tasdiqlash: {{name}}, {{time}}",
+      "success": "Dars tasdiqlandi",
+      "successDescription": "{{name}} · {{time}}",
+      "error": "Tasdiqlab boʻlmadi",
+      "conflict": "Holat oʻzgargan, roʻyxat yangilandi"
+    },
     "cancel": {
       "submit": "Bekor qilish",
       "submitFor": "Bekor qilish: {{name}}, {{time}}",
@@ -251,7 +289,15 @@
       "success": "Band qilish bekor qilindi",
       "successDescription": "{{name}} · {{time}}",
       "error": "Bekor qilib boʻlmadi",
-      "conflict": "Band qilish holati oʻzgargan. Roʻyxat yangilandi."
+      "conflict": "Band qilish holati oʻzgargan. Roʻyxat yangilandi.",
+      "request": {
+        "title": "Soʻrovni bekor qilasizmi?",
+        "success": "Soʻrov bekor qilindi"
+      },
+      "lesson": {
+        "title": "Darsni bekor qilasizmi?",
+        "success": "Dars bekor qilindi"
+      }
     }
   },
   "student": {
@@ -300,10 +346,36 @@
       "error": "Profilni yuklab boʻlmadi"
     },
     "tutorRequests": {
-      "title": "Kelgan soʻrovlar"
+      "title": "Kelgan soʻrovlar",
+      "lead": "Oʻquvchilar yuborgan soʻrovlarni tasdiqlang yoki bekor qiling.",
+      "tabsLabel": "Soʻrovlar",
+      "count": "{{total}} ta",
+      "sentAt": "Yuborilgan: {{time}}",
+      "loading": "Soʻrovlar yuklanmoqda",
+      "error": "Soʻrovlarni yuklab boʻlmadi",
+      "pending": {
+        "listLabel": "Kutilayotgan soʻrovlar",
+        "emptyTitle": "Yangi soʻrovlar yoʻq",
+        "emptyDescription": "Oʻquvchilar vaqtingizni band qilganda soʻrovlar shu yerda paydo boʻladi.",
+        "showOther": "Tasdiqlangan darslarni koʻrish"
+      },
+      "confirmed": {
+        "listLabel": "Tasdiqlangan darslar",
+        "emptyTitle": "Tasdiqlangan darslar yoʻq",
+        "emptyDescription": "Soʻrovni tasdiqlaganingizdan keyin dars shu yerda koʻrinadi.",
+        "showOther": "Kutilayotgan soʻrovlarni koʻrish"
+      }
     },
     "tutorProfileEdit": {
-      "title": "Profilni tahrirlash"
+      "title": "Profilni tahrirlash",
+      "lead": "Oʻquvchilar katalogda koʻradigan maʼlumotlar.",
+      "loading": "Profil yuklanmoqda",
+      "error": "Profilni yuklab boʻlmadi",
+      "notApprovedTitle": "Profilingiz hali tasdiqlanmagan",
+      "notApprovedDescription": "Admin arizangizni koʻrib chiqmoqda. Tasdiqlangach, profilingiz ustozlar katalogida koʻrinadi.",
+      "preview": "Koʻrinish",
+      "previewApproved": "Katalogdagi kartochkangiz shunday koʻrinadi.",
+      "previewNotApproved": "Profil tasdiqlangach, katalogda shunday koʻrinadi."
     },
     "adminTutors": {
       "title": "Ustozlarni tasdiqlash"
@@ -321,6 +393,7 @@
   "format": {
     "currency": "soʻm",
     "date": "{{weekday}}, {{day}}-{{month}}",
+    "shortDate": "{{day}}-{{month}}",
     "dateTime": "{{date}}, {{time}}",
     "weekdays": ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"],
     "months": ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"]

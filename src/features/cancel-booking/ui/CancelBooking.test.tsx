@@ -135,3 +135,31 @@ describe('CancelBooking', () => {
     expect(calls).toBe(2)
   })
 })
+
+describe('CancelBooking, tutor', () => {
+  it.each([
+    ['pending', 'Soʻrovni bekor qilasizmi?', 'Soʻrov bekor qilindi'],
+    ['confirmed', 'Darsni bekor qilasizmi?', 'Dars bekor qilindi'],
+  ] as const)('%s: names the student and uses the tutor wording', async (status, title, success) => {
+    server.use(http.post(cancelUrl, () => HttpResponse.json(booking('cancelled'))))
+    const user = userEvent.setup()
+    renderWithProviders(
+      <>
+        <CancelBooking viewer="tutor" booking={booking(status)} />
+        <Toaster />
+      </>,
+    )
+
+    await user.click(
+      screen.getByRole('button', { name: 'Bekor qilish: Dilnoza Rahimova, Yakshanba, 20-yanvar, 10:00' }),
+    )
+    const dialog = screen.getByRole('alertdialog', { name: title })
+    expect(within(dialog).getByText('Oʻquvchi')).toBeInTheDocument()
+    expect(within(dialog).getByText('Dilnoza Rahimova')).toBeInTheDocument()
+    expect(within(dialog).queryByText('Rustam Hamidov')).not.toBeInTheDocument()
+    await user.click(within(dialog).getByRole('button', { name: 'Bekor qilish' }))
+
+    expect(await screen.findByText(success)).toBeInTheDocument()
+    expect(screen.getByText('Dilnoza Rahimova · Yakshanba, 20-yanvar, 10:00')).toBeInTheDocument()
+  })
+})

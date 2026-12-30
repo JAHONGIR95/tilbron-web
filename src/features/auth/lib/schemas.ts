@@ -1,17 +1,15 @@
 import { z } from 'zod'
 
-import { formatMoney, somToTiyin } from '@/shared/lib'
+import { BIO_MAX, BIO_MIN } from '@/entities/tutor'
+import { formatMoney, PRICE_MAX_SOM, PRICE_MIN_SOM, somToTiyin } from '@/shared/lib'
 
 import { PHONE_DIGITS } from './phone'
-import { PRICE_MAX_SOM, PRICE_MIN_SOM } from './price'
 
 // Limits shared with tilbron-api.
 export const PASSWORD_MIN = 8
 export const PASSWORD_MAX = 128
 export const FULL_NAME_MIN = 3
 export const FULL_NAME_MAX = 100
-export const BIO_MIN = 50
-export const BIO_MAX = 500
 
 /**
  * Error messages are i18n keys, so the schemas stay plain module constants.

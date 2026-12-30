@@ -3,17 +3,22 @@ import { delay, http, HttpResponse, type RequestHandler } from 'msw'
 import { API_URL } from '@/shared/api'
 
 import {
+  type BookingSide,
   findBooking,
+  getMyTutor,
   getStudent,
   insertBooking,
   listFreeSlots,
   listMyBookings,
+  listTutors,
   renameStudent,
   setBookingStatus,
   takeSlotByOther,
+  updateMyTutor,
 } from './db'
+import { getDevRole } from './dev-role'
 import { subjects } from './fixtures/subjects'
-import { tutors } from './fixtures/tutors'
+import { DEMO_TUTOR_ID } from './fixtures/tutors'
 import { getScenario, type ScenarioKey } from './scenarios'
 
 // API mocks. They follow docs/TILBRON_BRIEF.md §5–6 exactly: field names,
@@ -38,6 +43,7 @@ function errorBody(statusCode: number, error: string, message: string) {
 export const serverError = () => errorBody(500, 'Internal Server Error', 'Serverda kutilmagan xatolik')
 const notFound = (message: string) => errorBody(404, 'Not Found', message)
 const badRequest = (message: string) => errorBody(400, 'Bad Request', message)
+const forbidden = (message: string) => errorBody(403, 'Forbidden', message)
 const conflict = (message: string) => errorBody(409, 'Conflict', message)
 
 async function readBody(request: Request): Promise<Record<string, unknown>> {
@@ -56,7 +62,19 @@ function readId(raw: string | readonly string[] | undefined): number | undefined
   return typeof raw === 'string' && /^\d+$/.test(raw) ? Number(raw) : undefined
 }
 
-const approvedTutors = () => tutors.filter((tutor) => tutor.isApproved)
+const BOOKING_STATUSES = ['pending', 'confirmed', 'completed', 'cancelled']
+
+/** Until the session exists, everybody who is not a tutor is answered as the demo student. */
+const bookingSide = (): BookingSide => (getDevRole() === 'tutor' ? 'tutor' : 'student')
+
+/** The "tutorMe:unapproved" scenario turns the approval of the demo tutor off everywhere. */
+const withScenario = (tutor: ReturnType<typeof getMyTutor>) =>
+  tutor.id === DEMO_TUTOR_ID && getScenario('tutorMe') === 'unapproved' ? { ...tutor, isApproved: false } : tutor
+
+const approvedTutors = () =>
+  listTutors()
+    .map(withScenario)
+    .filter((tutor) => tutor.isApproved)
 
 export const handlers: RequestHandler[] = [
   http.get(api('/subjects'), async () => {
@@ -94,6 +112,27 @@ export const handlers: RequestHandler[] = [
     return HttpResponse.json({ items, total: filtered.length, page, limit })
   }),
 
+  // Before /tutors/:id, which would match "me" too.
+  http.get(api('/tutors/me'), async () => {
+    await networkDelay('tutorMe')
+    if (getScenario('tutorMe') === 'error') return serverError()
+    if (getDevRole() !== 'tutor') return forbidden('Faqat ustoz uchun')
+    return HttpResponse.json(withScenario(getMyTutor()))
+  }),
+
+  http.patch(api('/tutors/me'), async ({ request }) => {
+    await networkDelay('updateTutorMe')
+    if (getScenario('updateTutorMe') === 'error') return serverError()
+    if (getDevRole() !== 'tutor') return forbidden('Faqat ustoz uchun')
+
+    const { pricePerHourTiyin, bio } = await readBody(request)
+    const price = Number.isSafeInteger(pricePerHourTiyin) ? (pricePerHourTiyin as number) : 0
+    if (price < 1_000_000 || price > 200_000_000) return badRequest('Narx 10 000–2 000 000 soʻm boʻlishi kerak')
+    const text = typeof bio === 'string' ? bio.trim() : ''
+    if (text.length < 50 || text.length > 500) return badRequest('Bio 50–500 ta belgidan iborat boʻlishi kerak')
+    return HttpResponse.json(withScenario(updateMyTutor({ pricePerHourTiyin: price, bio: text })))
+  }),
+
   http.get(api('/tutors/:id'), async ({ params }) => {
     await networkDelay('tutor')
     const mode = getScenario('tutor')
@@ -128,7 +167,11 @@ export const handlers: RequestHandler[] = [
     }
     if (limit > 100) return badRequest('limit 100 dan oshmasligi kerak')
 
-    const all = mode === 'empty' ? [] : listMyBookings()
+    const status = params.get('status')
+    if (status !== null && !BOOKING_STATUSES.includes(status)) return badRequest('status notoʻgʻri')
+
+    const all =
+      mode === 'empty' ? [] : listMyBookings(bookingSide()).filter((b) => status === null || b.status === status)
     return HttpResponse.json({ items: all.slice((page - 1) * limit, page * limit), total: all.length, page, limit })
   }),
 
@@ -151,12 +194,26 @@ export const handlers: RequestHandler[] = [
     return HttpResponse.json(insertBooking(tutor.id, iso), { status: 201 })
   }),
 
+  http.post(api('/bookings/:id/confirm'), async ({ params }) => {
+    await networkDelay('confirmBooking')
+    const mode = getScenario('confirmBooking')
+    if (mode === 'error') return serverError()
+    if (getDevRole() !== 'tutor') return forbidden('Faqat ustoz uchun')
+
+    const booking = findBooking(readId(params.id), 'tutor')
+    if (!booking || mode === 'notFound') return notFound('Band qilish topilmadi')
+    // The student was faster: the booking is cancelled, so the refetched list loses it.
+    if (mode === 'conflict') setBookingStatus(booking.id, 'cancelled')
+    if (mode === 'conflict' || booking.status !== 'pending') return conflict('Band qilish holati oʻzgargan')
+    return HttpResponse.json(setBookingStatus(booking.id, 'confirmed'))
+  }),
+
   http.post(api('/bookings/:id/cancel'), async ({ params }) => {
     await networkDelay('cancelBooking')
     const mode = getScenario('cancelBooking')
     if (mode === 'error') return serverError()
 
-    const booking = findBooking(readId(params.id))
+    const booking = findBooking(readId(params.id), bookingSide())
     if (!booking || mode === 'notFound') return notFound('Band qilish topilmadi')
     const active = booking.status === 'pending' || booking.status === 'confirmed'
     if (mode === 'conflict' || !active) return conflict('Band qilish holati oʻzgargan')

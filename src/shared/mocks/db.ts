@@ -1,21 +1,28 @@
 import { type BookingFixture, createBookings } from './fixtures/bookings'
 import { generateSlots } from './fixtures/slots'
-import { demoStudent, type StudentFixture } from './fixtures/students'
-import { TUTOR_IDS_WITHOUT_SLOTS, tutors } from './fixtures/tutors'
+import { demoStudent, otherStudents, type StudentFixture } from './fixtures/students'
+import { DEMO_TUTOR_ID, TUTOR_IDS_WITHOUT_SLOTS, type TutorFixture, tutors } from './fixtures/tutors'
 
-// Mutable state behind the mocked endpoints, so a booking really takes a slot
-// and a cancel really frees it. It lives in memory: a page reload (and resetDb()
-// after every test) brings the fixtures back.
+// Mutable state behind the mocked endpoints: a booking really takes a slot, a
+// cancel really frees it, and a tutor's new price shows up in the catalog. It
+// lives in memory: a page reload (and resetDb() after every test) brings the
+// fixtures back.
 
 type Db = {
   student: StudentFixture
+  tutors: TutorFixture[]
   bookings: BookingFixture[]
   /** Slots taken by other students, "tutorId startsAt"; not in the demo student's list. */
   takenByOthers: Set<string>
 }
 
 function createDb(): Db {
-  return { student: { ...demoStudent }, bookings: createBookings(demoStudent.id), takenByOthers: new Set() }
+  return {
+    student: { ...demoStudent },
+    tutors: tutors.map((tutor) => ({ ...tutor })),
+    bookings: createBookings(demoStudent.id),
+    takenByOthers: new Set(),
+  }
 }
 
 let db = createDb()
@@ -31,22 +38,41 @@ export function renameStudent(fullName: string): StudentFixture {
   return db.student
 }
 
-export const findBooking = (id: number | undefined) => db.bookings.find((booking) => booking.id === id)
+export const listTutors = () => db.tutors
+
+/** The signed-in tutor (dev role "tutor"). */
+export const getMyTutor = () => db.tutors.find((tutor) => tutor.id === DEMO_TUTOR_ID)!
+
+export function updateMyTutor(changes: Pick<TutorFixture, 'pricePerHourTiyin' | 'bio'>): TutorFixture {
+  db.tutors = db.tutors.map((tutor) => (tutor.id === DEMO_TUTOR_ID ? { ...tutor, ...changes } : tutor))
+  return getMyTutor()
+}
+
+/** Whose bookings: the demo student's or the demo tutor's. */
+export type BookingSide = 'student' | 'tutor'
+
+const listOwnBookings = (side: BookingSide) =>
+  db.bookings.filter((b) => (side === 'tutor' ? b.tutorId === DEMO_TUTOR_ID : b.studentId === db.student.id))
+
+/** Only a booking of that side: nobody can confirm or cancel somebody else's. */
+export const findBooking = (id: number | undefined, side: BookingSide) =>
+  listOwnBookings(side).find((booking) => booking.id === id)
 
 /** GET /bookings/me items: newest startsAt first, with tutor and student joined. */
-export function listMyBookings() {
-  const { id, fullName } = db.student
-  return db.bookings
+export function listMyBookings(side: BookingSide = 'student') {
+  const students = [db.student, ...otherStudents]
+  return listOwnBookings(side)
     .toSorted((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt))
     .flatMap((booking) => {
-      const tutor = tutors.find((t) => t.id === booking.tutorId)
-      if (!tutor) return []
+      const tutor = db.tutors.find((t) => t.id === booking.tutorId)
+      const student = students.find((s) => s.id === booking.studentId)
+      if (!tutor || !student) return []
       const { subjectId, pricePerHourTiyin } = tutor
       return [
         {
           ...booking,
           tutor: { id: tutor.id, fullName: tutor.fullName, subjectId, pricePerHourTiyin },
-          student: { id, fullName },
+          student: { id: student.id, fullName: student.fullName },
         },
       ]
     })
