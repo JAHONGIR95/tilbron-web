@@ -20,6 +20,13 @@ function pastLesson(now: Date, days: number, tashkentHour: number): string {
   return date.toISOString()
 }
 
+/** Started at the last whole hour, so it has not ended yet: the admin cannot complete it. */
+function currentLesson(now: Date): string {
+  const date = new Date(now)
+  date.setUTCMinutes(0, 0, 0)
+  return date.toISOString()
+}
+
 /** The n-th generated slot of a tutor, so an upcoming booking really takes a slot. */
 function slotOf(tutorId: number, index: number, now: Date): string {
   const slots = generateSlots(tutorId, now)
@@ -29,7 +36,8 @@ function slotOf(tutorId: number, index: number, now: Date): string {
 /**
  * Always relative to today: bookings of the demo student in all 4 statuses, and
  * the demo tutor's requests from other students. The demo student's pending
- * booking at tutor 1 is one of those requests too.
+ * booking at tutor 1 is one of those requests too. The lessons of other students at
+ * other tutors are seen only by the admin.
  */
 export function createBookings(studentId: number, now: Date = new Date()): BookingFixture[] {
   const rows: Array<Pick<BookingFixture, 'tutorId' | 'startsAt' | 'status'> & { studentId?: number }> = [
@@ -47,6 +55,12 @@ export function createBookings(studentId: number, now: Date = new Date()): Booki
     { studentId: 5, tutorId: DEMO_TUTOR_ID, startsAt: slotOf(DEMO_TUTOR_ID, 8, now), status: 'pending' },
     { studentId: 6, tutorId: DEMO_TUTOR_ID, startsAt: slotOf(DEMO_TUTOR_ID, 1, now), status: 'confirmed' },
     { studentId: 7, tutorId: DEMO_TUTOR_ID, startsAt: slotOf(DEMO_TUTOR_ID, 6, now), status: 'confirmed' },
+    // Took place, waiting for the admin to complete them.
+    { studentId: 4, tutorId: 3, startsAt: pastLesson(now, 4, 10), status: 'confirmed' },
+    { studentId: 5, tutorId: 2, startsAt: pastLesson(now, 3, 15), status: 'confirmed' },
+    { studentId: 6, tutorId: 8, startsAt: pastLesson(now, 2, 9), status: 'confirmed' },
+    { studentId: 7, tutorId: 12, startsAt: pastLesson(now, 1, 17), status: 'confirmed' },
+    { studentId: 5, tutorId: 9, startsAt: currentLesson(now), status: 'confirmed' },
   ]
 
   return rows.map((row, index) => ({

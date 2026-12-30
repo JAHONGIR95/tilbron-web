@@ -1,8 +1,17 @@
-export type { GetTutorsParams, Tutor, TutorSlot, UpdateMyTutorProfileArgs } from './model/types'
+export {
+  type GetPendingTutorsParams,
+  type GetTutorsParams,
+  PENDING_TUTORS_PAGE_SIZE,
+  type Tutor,
+  type TutorSlot,
+  type UpdateMyTutorProfileArgs,
+} from './model/types'
 export { BIO_MAX, BIO_MIN } from './model/limits'
 export {
   tutorApi,
+  useApproveTutorMutation,
   useGetMyTutorProfileQuery,
+  useGetPendingTutorsQuery,
   useGetTutorQuery,
   useGetTutorSlotsQuery,
   useGetTutorsQuery,

@@ -88,6 +88,23 @@ describe('routes', () => {
     expect(await screen.findByText('Profilingiz hali tasdiqlanmagan')).toBeInTheDocument()
   })
 
+  it('an approved tutor appears in the already visited catalog, and the header count follows', async () => {
+    setDevRole('admin')
+    const user = userEvent.setup()
+    const { router } = renderWithProviders(routes, { route: '/tutors?subjectId=2' })
+    expect(await screen.findByText('3 ta ustoz topildi')).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: /7 ta ariza/ })).toBeInTheDocument()
+
+    await act(() => router.navigate('/admin/tutors'))
+    await user.click(await screen.findByRole('button', { name: 'Tasdiqlash: Sherzod Aliyev' }))
+    await user.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Tasdiqlash' }))
+    expect(await screen.findByRole('link', { name: /6 ta ariza/ })).toBeInTheDocument()
+
+    await act(() => router.navigate('/tutors?subjectId=2'))
+    expect(await screen.findByText('4 ta ustoz topildi')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Sherzod Aliyev' })).toBeInTheDocument()
+  })
+
   it('a new tutor price shows up on the already visited public profile', async () => {
     setDevRole('tutor')
     const user = userEvent.setup()

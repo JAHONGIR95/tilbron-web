@@ -1,9 +1,9 @@
 // Dev-only stand-in for the session: which header RootLayout shows
-// and as whom the mocked /bookings/me and /tutors/me answer.
+// and as whom the mocked /bookings/me, /tutors/me and admin endpoints answer.
 // TODO(F4): replace with the session, then delete this file.
 // It must not import MSW: RootLayout imports it statically.
 
-export const DEV_ROLES = ['guest', 'student', 'tutor'] as const
+export const DEV_ROLES = ['guest', 'student', 'tutor', 'admin'] as const
 export type DevRole = (typeof DEV_ROLES)[number]
 
 const STORAGE_KEY = 'tilbron:dev-role'

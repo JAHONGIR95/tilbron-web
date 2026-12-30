@@ -1,7 +1,13 @@
 import { baseApi } from '@/shared/api'
 import type { Paginated } from '@/shared/lib'
 
-import type { GetTutorsParams, Tutor, TutorSlot, UpdateMyTutorProfileArgs } from '../model/types'
+import type {
+  GetPendingTutorsParams,
+  GetTutorsParams,
+  Tutor,
+  TutorSlot,
+  UpdateMyTutorProfileArgs,
+} from '../model/types'
 
 const ME_TAG = { type: 'Profile', id: 'TUTOR' } as const
 
@@ -49,6 +55,26 @@ export const tutorApi = baseApi.injectEndpoints({
         { type: 'Tutor', id: 'LIST' },
       ],
     }),
+    /** Admin only: tutors waiting for the approval, oldest first. */
+    getPendingTutors: build.query<Paginated<Tutor>, GetPendingTutorsParams>({
+      query: (params) => ({ url: '/admin/tutors', params: { status: 'pending', ...params } }),
+      providesTags: (result) => [
+        { type: 'Tutor', id: 'PENDING' },
+        ...(result?.items ?? []).map(({ id }) => ({ type: 'Tutor' as const, id })),
+      ],
+    }),
+    /**
+     * Admin only. The tutor leaves the pending list and appears in the catalog. On
+     * errors too: after a 409 the pending list we showed was stale.
+     */
+    approveTutor: build.mutation<Tutor, number>({
+      query: (id) => ({ url: `/tutors/${id}/approve`, method: 'POST' }),
+      invalidatesTags: (_result, _error, id) => [
+        { type: 'Tutor', id: 'PENDING' },
+        { type: 'Tutor', id: 'LIST' },
+        { type: 'Tutor', id },
+      ],
+    }),
   }),
 })
 
@@ -58,4 +84,6 @@ export const {
   useGetTutorSlotsQuery,
   useGetMyTutorProfileQuery,
   useUpdateMyTutorProfileMutation,
+  useGetPendingTutorsQuery,
+  useApproveTutorMutation,
 } = tutorApi

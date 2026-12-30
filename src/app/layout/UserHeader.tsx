@@ -3,8 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { Link, NavLink, useLocation } from 'react-router'
 import { LogOut, type LucideIcon, Menu } from 'lucide-react'
 
-import { ROUTES } from '@/shared/config'
+import { type RoutePath, ROUTES } from '@/shared/config'
 import { cn, useMediaQuery } from '@/shared/lib'
+import { Badge } from '@/shared/ui/badge'
 import { Button } from '@/shared/ui/button'
 import { PageContainer } from '@/shared/ui/page-container'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/shared/ui/sheet'
@@ -29,10 +30,18 @@ type AccountProps = {
   roleLabel: string
 }
 
-type UserHeaderProps = AccountProps & { navItems: HeaderNavItem[] }
+type UserHeaderProps = {
+  navItems: HeaderNavItem[]
+  /** Left out for a role without a profile (admin). */
+  account?: AccountProps
+  /** Where the brand leads; the home page by default. */
+  brandTo?: RoutePath
+  /** Short label next to the brand, e.g. "Admin". */
+  brandBadge?: string
+}
 
 const brandClass =
-  'rounded-sm font-bold tracking-tight outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+  'flex shrink-0 items-center gap-2 rounded-sm font-bold tracking-tight outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
 
 /** Avatar, name and role. Nothing on error: the menu must work without the profile. */
 function CurrentUser({ fullName, isError, roleLabel, large = false }: AccountProps & { large?: boolean }) {
@@ -65,7 +74,7 @@ function CurrentUser({ fullName, isError, roleLabel, large = false }: AccountPro
 }
 
 /** Header of a signed-in user: desktop bar and a side menu on mobile. The role decides the sections. */
-export function UserHeader({ navItems, ...account }: UserHeaderProps) {
+export function UserHeader({ navItems, account, brandTo = ROUTES.home, brandBadge }: UserHeaderProps) {
   const { t } = useTranslation()
   const location = useLocation()
   const isDesktop = useMediaQuery('(min-width: 48rem)')
@@ -79,11 +88,22 @@ export function UserHeader({ navItems, ...account }: UserHeaderProps) {
   // TODO(F4): log out through the session. Until then the button does nothing.
   const logout = () => {}
 
+  const brand = (
+    <>
+      {t('common.brand')}
+      {brandBadge && (
+        <Badge variant="secondary" className="tracking-normal">
+          {brandBadge}
+        </Badge>
+      )}
+    </>
+  )
+
   return (
     <header className="relative z-40 border-b border-border bg-card">
       <PageContainer className="flex h-14 items-center gap-6 md:h-16 lg:gap-10">
-        <Link to={ROUTES.home} className={cn(brandClass, 'text-xl')}>
-          {t('common.brand')}
+        <Link to={brandTo} className={cn(brandClass, 'text-xl')}>
+          {brand}
         </Link>
 
         <nav aria-label={t('header.navLabel')} className="hidden shrink-0 gap-1 md:flex">
@@ -98,7 +118,7 @@ export function UserHeader({ navItems, ...account }: UserHeaderProps) {
         <div className="grow" />
 
         <div className="hidden min-w-0 items-center gap-3 md:flex lg:gap-6">
-          <CurrentUser {...account} />
+          {account && <CurrentUser {...account} />}
           <Button type="button" variant="ghost" onClick={logout}>
             <LogOut aria-hidden />
             {t('header.logout')}
@@ -120,14 +140,16 @@ export function UserHeader({ navItems, ...account }: UserHeaderProps) {
           <SheetContent aria-describedby={undefined} className="gap-2 px-3 pt-2 pb-6">
             <SheetTitle className="sr-only">{t('header.menu')}</SheetTitle>
             <div className="flex h-12 items-center justify-between pl-1">
-              <Link to={ROUTES.home} className={cn(brandClass, 'text-lg')}>
-                {t('common.brand')}
+              <Link to={brandTo} className={cn(brandClass, 'text-lg')}>
+                {brand}
               </Link>
               <SheetClose />
             </div>
-            <div className="border-b border-border px-1 pt-3 pb-4">
-              <CurrentUser {...account} large />
-            </div>
+            {account && (
+              <div className="border-b border-border px-1 pt-3 pb-4">
+                <CurrentUser {...account} large />
+              </div>
+            )}
             <nav aria-label={t('header.navLabel')} className="flex flex-col gap-1 pt-2">
               {navItems.map(({ to, label, Icon, badge }) => (
                 <NavLink

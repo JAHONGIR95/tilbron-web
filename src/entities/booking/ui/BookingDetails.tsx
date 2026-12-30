@@ -13,7 +13,10 @@ type StudentViewProps = {
 /** The tutor knows the subject and the price; what matters is who comes. */
 type TutorViewProps = { studentName: string }
 
-type BookingDetailsProps = (StudentViewProps | TutorViewProps) & {
+/** The admin belongs to neither side, so both are named. */
+type AdminViewProps = { studentName: string; tutorName: string; subjectName: string }
+
+type BookingDetailsProps = (StudentViewProps | TutorViewProps | AdminViewProps) & {
   /** ISO string, UTC. */
   startsAt: string
   className?: string
@@ -28,7 +31,10 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
   )
 }
 
-/** Muted summary of one lesson. For a student: tutor, subject, time and price; for a tutor: student and time. */
+/**
+ * Muted summary of one lesson. For a student: tutor, subject, time and price; for a
+ * tutor: student and time; for the admin: student, tutor, subject and time.
+ */
 export function BookingDetails({ startsAt, className, ...details }: BookingDetailsProps) {
   const { t } = useTranslation()
   const time = formatDateTime(startsAt)
@@ -38,6 +44,12 @@ export function BookingDetails({ startsAt, className, ...details }: BookingDetai
       {'studentName' in details ? (
         <>
           <Row label={t('booking.fields.student')}>{details.studentName}</Row>
+          {'tutorName' in details && (
+            <>
+              <Row label={t('booking.fields.tutor')}>{details.tutorName}</Row>
+              <Row label={t('booking.fields.subject')}>{details.subjectName}</Row>
+            </>
+          )}
           <Row label={t('booking.fields.lessonTime')}>{time}</Row>
         </>
       ) : (

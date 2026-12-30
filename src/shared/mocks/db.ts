@@ -4,8 +4,8 @@ import { demoStudent, otherStudents, type StudentFixture } from './fixtures/stud
 import { DEMO_TUTOR_ID, TUTOR_IDS_WITHOUT_SLOTS, type TutorFixture, tutors } from './fixtures/tutors'
 
 // Mutable state behind the mocked endpoints: a booking really takes a slot, a
-// cancel really frees it, and a tutor's new price shows up in the catalog. It
-// lives in memory: a page reload (and resetDb() after every test) brings the
+// cancel really frees it, and an approved tutor or a new price shows up in the
+// catalog. It lives in memory: a page reload (and resetDb() after every test) brings the
 // fixtures back.
 
 type Db = {
@@ -48,6 +48,11 @@ export function updateMyTutor(changes: Pick<TutorFixture, 'pricePerHourTiyin' | 
   return getMyTutor()
 }
 
+export function setTutorApproved(id: number): TutorFixture {
+  db.tutors = db.tutors.map((tutor) => (tutor.id === id ? { ...tutor, isApproved: true } : tutor))
+  return db.tutors.find((tutor) => tutor.id === id)!
+}
+
 /** Whose bookings: the demo student's or the demo tutor's. */
 export type BookingSide = 'student' | 'tutor'
 
@@ -58,25 +63,34 @@ const listOwnBookings = (side: BookingSide) =>
 export const findBooking = (id: number | undefined, side: BookingSide) =>
   listOwnBookings(side).find((booking) => booking.id === id)
 
-/** GET /bookings/me items: newest startsAt first, with tutor and student joined. */
-export function listMyBookings(side: BookingSide = 'student') {
+/** Any booking: only the admin may ask for it. */
+export const findAnyBooking = (id: number | undefined) => db.bookings.find((booking) => booking.id === id)
+
+/** Adds "tutor" and "student" to every booking. */
+function joinSides(bookings: BookingFixture[]) {
   const students = [db.student, ...otherStudents]
-  return listOwnBookings(side)
-    .toSorted((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt))
-    .flatMap((booking) => {
-      const tutor = db.tutors.find((t) => t.id === booking.tutorId)
-      const student = students.find((s) => s.id === booking.studentId)
-      if (!tutor || !student) return []
-      const { subjectId, pricePerHourTiyin } = tutor
-      return [
-        {
-          ...booking,
-          tutor: { id: tutor.id, fullName: tutor.fullName, subjectId, pricePerHourTiyin },
-          student: { id: student.id, fullName: student.fullName },
-        },
-      ]
-    })
+  return bookings.flatMap((booking) => {
+    const tutor = db.tutors.find((t) => t.id === booking.tutorId)
+    const student = students.find((s) => s.id === booking.studentId)
+    if (!tutor || !student) return []
+    const { subjectId, pricePerHourTiyin } = tutor
+    return [
+      {
+        ...booking,
+        tutor: { id: tutor.id, fullName: tutor.fullName, subjectId, pricePerHourTiyin },
+        student: { id: student.id, fullName: student.fullName },
+      },
+    ]
+  })
 }
+
+/** GET /bookings/me items: newest startsAt first, with tutor and student joined. */
+export const listMyBookings = (side: BookingSide = 'student') =>
+  joinSides(listOwnBookings(side).toSorted((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt)))
+
+/** GET /bookings items (admin): everybody's, oldest startsAt first. */
+export const listAllBookings = () =>
+  joinSides(db.bookings.toSorted((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt)))
 
 /** Generated slots minus the ones taken by an active (pending or confirmed) booking. */
 export function listFreeSlots(tutorId: number): Array<{ startsAt: string }> {

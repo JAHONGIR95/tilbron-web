@@ -159,6 +159,14 @@ Status faqat rang bilan emas, **matn bilan ham** ko'rsatiladi (rang ko'rmaydigan
 // Tasdiqlash (POST /bookings/:id/confirm), faqat ustoz, body yoʻq → 200, Band qilish ("status": "confirmed").
 // Faqat pending holatidan. Holat bunga endi yoʻl qoʻymasa (masalan, oʻquvchi bekor qilgan): 409.
 
+// Barcha band qilishlar (GET /bookings?page&limit&status), faqat admin → sahifalangan roʻyxat.
+// Elementlar GET /bookings/me dagi bilan bir xil ("tutor" va "student" bilan), status ham shunday ixtiyoriy filtr.
+// Tartib: eng eski startsAt birinchi, shunda yakunlanishi kerak boʻlgan oʻtgan darslar yuqorida turadi.
+
+// Yakunlash (POST /bookings/:id/complete), faqat admin, body yoʻq → 200, Band qilish ("status": "completed").
+// Faqat confirmed holatidan. Holat bunga endi yoʻl qoʻymasa: 409.
+// Dars hali tugamagan boʻlsa (startsAt + 1 soat kelajakda): 400. Avval holat (409), keyin vaqt (400) tekshiriladi.
+
 // Oʻquvchi profili (GET /students/me)
 { "id": 3, "fullName": "Dilnoza Rahimova", "phone": "+998901234567" }
 
@@ -172,6 +180,13 @@ Status faqat rang bilan emas, **matn bilan ham** ko'rsatiladi (rang ko'rmaydigan
 // Ustoz profilini saqlash (PATCH /tutors/me) → 200, Ustoz.
 // pricePerHourTiyin: 1000000–200000000 (10 000–2 000 000 soʻm). bio: 50–500 belgi. Notoʻgʻri qiymat: 400.
 { "pricePerHourTiyin": 15000000, "bio": "IELTS 8.0, 5 yillik tajriba. Darslar suhbat va yozma mashqlar bilan oʻtadi." }
+
+// Tasdiq kutayotgan ustozlar (GET /admin/tutors?status=pending&page&limit), faqat admin → sahifalangan Ustoz roʻyxati.
+// Tartib: eng eski createdAt birinchi. Ochiq GET /tutors tasdiqlanmagan ustozni hech qachon qaytarmaydi.
+// Nega alohida: admin routeʼni role guard himoya qiladi, ochiq endpoint ichidagi if emas.
+
+// Ustozni tasdiqlash (POST /tutors/:id/approve), faqat admin, body yoʻq → 200, Ustoz ("isApproved": true).
+// Allaqachon tasdiqlangan boʻlsa: 409.
 
 // Xato
 { "message": "Bu vaqt band", "error": "Conflict", "statusCode": 409 }
@@ -191,7 +206,7 @@ Status faqat rang bilan emas, **matn bilan ham** ko'rsatiladi (rang ko'rmaydigan
 | O'quvchi profili | `GET /students/me`, `PATCH /students/me` |
 | Kelgan so'rovlar | `GET /bookings/me?status=pending\|confirmed`, `POST /bookings/:id/confirm`, `POST /bookings/:id/cancel` |
 | Ustoz profili (tahrir) | `GET /tutors/me`, `PATCH /tutors/me` |
-| Ustozlarni tasdiqlash | `GET /tutors?status=pending`, `POST /tutors/:id/approve` |
+| Ustozlarni tasdiqlash | `GET /admin/tutors?status=pending`, `POST /tutors/:id/approve` |
 | Darslarni yakunlash | `GET /bookings?status=confirmed`, `POST /bookings/:id/complete` |
 | Barcha sahifalar | `GET /auth/me` |
 

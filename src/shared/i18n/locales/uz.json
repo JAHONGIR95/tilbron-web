@@ -92,6 +92,11 @@
     "myBookings": "Band qilishlarim",
     "requests": "Soʻrovlar",
     "newRequests": "{{total}} ta yangi",
+    "applications": "Ustozlar arizalari",
+    "applicationsCount": "{{total}} ta ariza",
+    "lessons": "Darslar",
+    "lessonsCount": "{{total}} ta dars",
+    "adminBadge": "Admin",
     "profile": "Profil",
     "login": "Kirish",
     "register": "Roʻyxatdan oʻtish",
@@ -139,7 +144,22 @@
     "save": "Saqlash",
     "saved": "Profil saqlandi",
     "savedDescription": "Oʻzgarishlar saqlandi.",
-    "saveError": "Saqlab boʻlmadi"
+    "saveError": "Saqlab boʻlmadi",
+    "approve": {
+      "submit": "Tasdiqlash",
+      "submitFor": "Tasdiqlash: {{name}}",
+      "title": "Ustozni tasdiqlaysizmi?",
+      "description": "Tasdiqlangach, ustoz katalogda koʻrinadi va oʻquvchilar undan dars band qila oladi.",
+      "name": "Ustoz",
+      "subject": "Fan",
+      "price": "Narx",
+      "bio": "Bio",
+      "success": "Ustoz tasdiqlandi",
+      "successDescription": "{{name}} endi katalogda koʻrinadi.",
+      "error": "Tasdiqlab boʻlmadi",
+      "conflict": "Holat oʻzgargan, roʻyxat yangilandi",
+      "conflictDescription": "Bu ustoz allaqachon tasdiqlangan."
+    }
   },
   "home": {
     "hero": {
@@ -257,6 +277,7 @@
       "time": "Vaqt",
       "dateTime": "Sana va vaqt",
       "price": "Narx",
+      "pricePerHour": "Narx / soat",
       "status": "Holat",
       "action": "Amal",
       "student": "Oʻquvchi",
@@ -298,6 +319,20 @@
         "title": "Darsni bekor qilasizmi?",
         "success": "Dars bekor qilindi"
       }
+    },
+    "complete": {
+      "submit": "Yakunlash",
+      "submitFor": "Yakunlash: {{name}}, {{time}}",
+      "title": "Darsni yakunlaysizmi?",
+      "description": "Dars “Oʻtkazildi” holatiga oʻtadi. Bu amalni ortga qaytarib boʻlmaydi.",
+      "success": "Dars yakunlandi",
+      "successDescription": "{{name}} bilan dars “Oʻtkazildi” holatiga oʻtdi.",
+      "error": "Yakunlab boʻlmadi",
+      "conflict": "Holat oʻzgargan, roʻyxat yangilandi",
+      "conflictDescription": "Bu dars allaqachon yakunlangan yoki bekor qilingan.",
+      "notEnded": "Dars hali tugamagan",
+      "notEndedDescription": "Darsni tugaganidan keyin yakunlash mumkin.",
+      "notConfirmed": "Dars tasdiqlangan holatda emas"
     }
   },
   "student": {
@@ -378,16 +413,44 @@
       "previewNotApproved": "Profil tasdiqlangach, katalogda shunday koʻrinadi."
     },
     "adminTutors": {
-      "title": "Ustozlarni tasdiqlash"
+      "title": "Ustozlarni tasdiqlash",
+      "lead": "Roʻyxatdan oʻtib, tasdiq kutayotgan ustozlar. Tasdiqlangan ustoz katalogda koʻrinadi va dars soʻrovlarini qabul qila boshlaydi.",
+      "listLabel": "Tasdiq kutayotgan ustozlar",
+      "total": "Jami {{total}} ta ariza",
+      "loading": "Arizalar yuklanmoqda",
+      "error": "Arizalarni yuklab boʻlmadi",
+      "emptyTitle": "Tasdiq kutayotgan ustozlar yoʻq",
+      "emptyDescription": "Barcha arizalar koʻrib chiqilgan. Yangi ustoz roʻyxatdan oʻtsa, arizasi shu yerda paydo boʻladi.",
+      "refresh": "Roʻyxatni yangilash",
+      "fields": {
+        "tutor": "Ustoz",
+        "subject": "Fan",
+        "price": "Narx",
+        "pricePerHour": "Narx / soat",
+        "registeredAt": "Roʻyxatdan oʻtgan",
+        "action": "Amal"
+      }
     },
     "adminBookings": {
-      "title": "Darslarni yakunlash"
+      "title": "Darslarni yakunlash",
+      "lead": "Ustoz tasdiqlagan darslar. Dars boʻlib oʻtgach, uni yakunlang — status “Oʻtkazildi”ga oʻzgaradi.",
+      "listLabel": "Tasdiqlangan darslar",
+      "total": "Jami {{total}} ta dars",
+      "loading": "Darslar yuklanmoqda",
+      "error": "Darslarni yuklab boʻlmadi",
+      "emptyTitle": "Yakunlanadigan darslar yoʻq",
+      "emptyDescription": "Ustoz tasdiqlagan darslar shu yerda koʻrinadi. Hozircha hammasi yakunlangan.",
+      "refresh": "Roʻyxatni yangilash"
     },
     "adminStats": {
       "title": "Statistika paneli"
     },
     "forbidden": {
-      "title": "Bu sahifaga ruxsatingiz yoʻq"
+      "code": "Xato 403",
+      "title": "Bu sahifaga ruxsatingiz yoʻq",
+      "description": "Bu boʻlim boshqa turdagi hisoblar uchun. Ruxsat kerak boʻlsa, TilBron jamoasiga murojaat qiling.",
+      "home": "Bosh sahifaga qaytish",
+      "otherAccount": "Boshqa akkaunt bilan kirish"
     }
   },
   "format": {

@@ -20,6 +20,12 @@ export type TutorSlot = {
   startsAt: string
 }
 
+/** Page size of the admin's applications. The header count uses it too, so both share one cached request. */
+export const PENDING_TUTORS_PAGE_SIZE = 20
+
+/** GET /admin/tutors; status=pending is added by the endpoint. */
+export type GetPendingTutorsParams = { page: number; limit: number }
+
 export type GetTutorsParams = {
   page?: number
   limit?: number

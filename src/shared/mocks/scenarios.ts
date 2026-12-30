@@ -16,6 +16,10 @@ export const SCENARIO_KEYS = [
   'updateStudent',
   'tutorMe',
   'updateTutorMe',
+  'pendingTutors',
+  'approveTutor',
+  'adminBookings',
+  'completeBooking',
 ] as const
 export type ScenarioKey = (typeof SCENARIO_KEYS)[number]
 

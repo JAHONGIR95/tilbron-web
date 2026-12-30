@@ -17,9 +17,7 @@ export function StudentHeader() {
         { to: ROUTES.myBookings, label: t('header.myBookings'), Icon: Calendar },
         { to: ROUTES.studentProfile, label: t('header.profile'), Icon: User },
       ]}
-      fullName={student?.fullName}
-      isError={isError}
-      roleLabel={t('student.role')}
+      account={{ fullName: student?.fullName, isError, roleLabel: t('student.role') }}
     />
   )
 }

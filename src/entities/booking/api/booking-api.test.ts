@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { API_URL, baseApi } from '@/shared/api'
 import { createTestStore } from '@/shared/lib/test/render'
+import { listAllBookings, setBookingStatus } from '@/shared/mocks/db'
 import { setDevRole } from '@/shared/mocks/dev-role'
 import { server } from '@/shared/mocks/server'
 
@@ -187,6 +188,82 @@ describe('bookingApi tags', () => {
         expect(slots()).toContainEqual({ startsAt })
         expect(items('confirmed').map((b) => b.id)).not.toContain(id)
       })
+    })
+  })
+
+  describe('as the admin', () => {
+    const HOUR_MS = 3_600_000
+    const args = { status: 'confirmed', page: 1, limit: 20 } as const
+    const { completeBooking, getBookings, getMyBookings } = bookingApi.endpoints
+
+    async function setupAdmin() {
+      setDevRole('admin')
+      const store = createTestStore()
+      await Promise.all([
+        store.dispatch(getBookings.initiate(args)),
+        store.dispatch(getMyBookings.initiate({ page: 1, limit: 20 })),
+      ])
+      const items = () => getBookings.select(args)(store.getState()).data!.items
+      const ended = () => items().filter((b) => Date.parse(b.startsAt) + HOUR_MS <= Date.now())
+      const notEnded = () => items().filter((b) => Date.parse(b.startsAt) + HOUR_MS > Date.now())
+      return { store, items, ended, notEnded }
+    }
+
+    it("lists everybody's confirmed lessons, oldest first, both past and future", async () => {
+      const { items, ended, notEnded } = await setupAdmin()
+
+      expect(items().every((b) => b.status === 'confirmed')).toBe(true)
+      expect(new Set(items().map((b) => b.studentId)).size).toBeGreaterThan(1)
+      expect(ended().length).toBeGreaterThan(0)
+      expect(notEnded().length).toBeGreaterThan(0)
+      const times = items().map((b) => Date.parse(b.startsAt))
+      expect(times).toEqual(times.toSorted((a, b) => a - b))
+      expect(items()[0].tutor.fullName).toEqual(expect.any(String))
+      expect(items()[0].student.fullName).toEqual(expect.any(String))
+    })
+
+    it('completeBooking removes the lesson from the confirmed list and refetches /bookings/me', async () => {
+      const { store, items, ended } = await setupAdmin()
+      const { id } = ended()[0]
+      server.events.on('request:start', track)
+
+      const booking = await store.dispatch(completeBooking.initiate(id)).unwrap()
+
+      expect(booking).toMatchObject({ id, status: 'completed' })
+      await vi.waitFor(() => expect(items().map((b) => b.id)).not.toContain(id))
+      expect(requests).toContain('GET /bookings/me')
+    })
+
+    it('refetches after a 409 as well', async () => {
+      const { store, items, ended } = await setupAdmin()
+      const { id } = ended()[0]
+      setBookingStatus(id, 'cancelled')
+      expect(items().map((b) => b.id)).toContain(id)
+
+      const { error } = await store.dispatch(completeBooking.initiate(id))
+
+      expect(error).toMatchObject({ status: 409 })
+      await vi.waitFor(() => expect(items().map((b) => b.id)).not.toContain(id))
+    })
+
+    it('400 while the lesson has not ended', async () => {
+      const { store, notEnded } = await setupAdmin()
+      // The last one is days ahead; the first may end while the test runs.
+      const { id } = notEnded().at(-1)!
+
+      const { error } = await store.dispatch(completeBooking.initiate(id))
+
+      expect(error).toMatchObject({ status: 400, data: { error: 'Bad Request', statusCode: 400 } })
+      expect(listAllBookings().find((b) => b.id === id)?.status).toBe('confirmed')
+    })
+
+    it.each(['guest', 'student', 'tutor'] as const)('%s: 403 on both endpoints', async (role) => {
+      const { id } = listAllBookings().find((b) => b.status === 'confirmed')!
+      setDevRole(role)
+      const store = createTestStore()
+
+      expect((await store.dispatch(getBookings.initiate(args))).error).toMatchObject({ status: 403 })
+      expect((await store.dispatch(completeBooking.initiate(id))).error).toMatchObject({ status: 403 })
     })
   })
 

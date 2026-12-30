@@ -112,3 +112,43 @@ describe('Header, tutor', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 })
+
+describe('Header, admin', () => {
+  beforeEach(() => setDevRole('admin'))
+
+  it('shows the admin sections with their counts', async () => {
+    renderWithProviders(<Header variant="admin" />, { route: '/admin/tutors' })
+
+    const tutors = await screen.findByRole('link', { name: /^Ustozlar arizalari\s*7 ta ariza$/ })
+    expect(tutors).toHaveAttribute('href', '/admin/tutors')
+    expect(tutors).toHaveAttribute('aria-current', 'page')
+    expect(await screen.findByRole('link', { name: /^Darslar\s*8 ta dars$/ })).toHaveAttribute('href', '/admin/bookings')
+    expect(screen.getByRole('link', { name: /TilBron\s*Admin/ })).toHaveAttribute('href', '/admin/tutors')
+    expect(screen.getByRole('button', { name: 'Chiqish' })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Kirish' })).not.toBeInTheDocument()
+  })
+
+  it('still works when the counts fail to load', async () => {
+    server.use(
+      http.get(`${API_URL}/admin/tutors`, () => HttpResponse.error()),
+      http.get(`${API_URL}/bookings`, () => HttpResponse.error()),
+    )
+    renderWithProviders(<Header variant="admin" />, { route: '/admin/tutors' })
+
+    expect(screen.getByRole('link', { name: 'Ustozlar arizalari' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Darslar' })).toBeInTheDocument()
+  })
+
+  it('opens the mobile menu; a link navigates and closes it', async () => {
+    const user = userEvent.setup()
+    const { router } = renderWithProviders(<Header variant="admin" />, { route: '/admin/tutors' })
+
+    await user.click(screen.getByRole('button', { name: 'Menyuni ochish' }))
+    const menu = screen.getByRole('dialog', { name: 'Menyu' })
+    expect(within(menu).getByRole('button', { name: 'Chiqish' })).toBeInTheDocument()
+    await user.click(within(menu).getByRole('link', { name: /^Darslar/ }))
+
+    expect(router.state.location.pathname).toBe('/admin/bookings')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+})

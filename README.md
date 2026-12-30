@@ -21,11 +21,17 @@ survives reloads.
 | `updateStudent` | `PATCH /students/me` | `error`, `slow` |
 | `tutorMe` | `GET /tutors/me` | `unapproved`, `error`, `slow` |
 | `updateTutorMe` | `PATCH /tutors/me` | `error`, `slow` |
+| `pendingTutors` | `GET /admin/tutors` | `empty`, `error`, `slow` |
+| `approveTutor` | `POST /tutors/:id/approve` | `conflict`, `notFound`, `error`, `slow` |
+| `adminBookings` | `GET /bookings` | `empty`, `error`, `slow` |
+| `completeBooking` | `POST /bookings/:id/complete` | `conflict`, `notFound`, `error`, `slow` |
 
 `error` answers 500, `notFound` 404, `conflict` 409 (error body as in the brief), `slow` adds 3 s,
 `default` turns the switch off. `unapproved` makes the demo tutor wait for the admin: the profile
-page shows the warning and the tutor disappears from the catalog. `confirmBooking:conflict` also
-cancels that request, as if the student had been faster.
+page shows the warning, the tutor disappears from the catalog and waits in the admin's list; approving
+them there turns the switch off. `confirmBooking:conflict` also cancels that request, as if the student
+had been faster. `approveTutor:conflict` and `completeBooking:conflict` also approve that tutor or
+complete that lesson, as if another admin had been faster.
 
 From the address bar (applied on page load):
 
@@ -35,6 +41,8 @@ http://localhost:5173/tutors/1?mock=tutor:slow,slots:empty
 http://localhost:5173/bookings?mock=role:student,cancelBooking:conflict
 http://localhost:5173/tutor/requests?mock=role:tutor,confirmBooking:conflict
 http://localhost:5173/tutor/profile?mock=role:tutor,tutorMe:unapproved
+http://localhost:5173/admin/tutors?mock=role:admin,approveTutor:conflict
+http://localhost:5173/admin/bookings?mock=role:admin,completeBooking:conflict
 http://localhost:5173/?mock=reset
 ```
 
@@ -47,20 +55,25 @@ tilbronMocks.reset()
 ```
 
 The header is the guest one by default. Until the real session exists, choose who
-is signed in with `?mock=role:student`, `?mock=role:tutor` or
+is signed in with `?mock=role:student`, `?mock=role:tutor`, `?mock=role:admin` or
 `tilbronMocks.role('tutor')` and a reload; `role:guest` or `reset` switches it back.
 
-| Role | Header | `/bookings/me` | `/tutors/me` |
-| --- | --- | --- | --- |
-| `guest` | guest | bookings of the demo student | 403 |
-| `student` | student | bookings of the demo student (Dilnoza Rahimova) | 403 |
-| `tutor` | tutor | requests to the demo tutor (Aziz Karimov, tutor 1) | Aziz Karimov |
+| Role | Header | `/bookings/me` | `/tutors/me` | Admin endpoints |
+| --- | --- | --- | --- | --- |
+| `guest` | guest | bookings of the demo student | 403 | 403 |
+| `student` | student | bookings of the demo student (Dilnoza Rahimova) | 403 | 403 |
+| `tutor` | tutor | requests to the demo tutor (Aziz Karimov, tutor 1) | Aziz Karimov | 403 |
+| `admin` | admin | bookings of the demo student | 403 | all tutors and bookings |
 
-Bookings, the student's name and the tutor's price and bio live in memory: a new
-booking takes the slot, a confirm or cancel changes the status, a new price shows
+The admin endpoints are `GET /admin/tutors`, `POST /tutors/:id/approve`, `GET /bookings`
+and `POST /bookings/:id/complete`.
+
+Bookings, tutors and the student's name live in memory: a new booking takes the slot,
+a confirm, cancel or complete changes the status, a new price or an approved tutor shows
 up in the catalog, and a page reload brings the fixtures back.
 
-Built-in cases without a switch: tutor 15 has no free slots, `/tutors/999`
+Built-in cases without a switch: confirmed lessons in the past, one going on right now
+and some in the future (completing those answers 400), tutor 15 has no free slots, `/tutors/999`
 is a 404, and subjects Biologiya, Ona tili va adabiyot and Tarix have no tutors.
 Tests ignore the switch and override handlers with `server.use(...)`.
 

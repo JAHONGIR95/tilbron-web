@@ -7,7 +7,7 @@ export const demoStudent: StudentFixture = {
   phone: '+998901234567',
 }
 
-/** Other students with a booking at the demo tutor. The API shows only their id and name. */
+/** Other students with a booking. The API shows only their id and name. */
 export const otherStudents: Array<Pick<StudentFixture, 'id' | 'fullName'>> = [
   { id: 4, fullName: 'Bekzod Olimov' },
   { id: 5, fullName: 'Madina Qodirova' },

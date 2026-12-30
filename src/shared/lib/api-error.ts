@@ -13,6 +13,11 @@ export function isNotFoundError(error: QueryError): boolean {
   return getErrorStatus(error) === 404
 }
 
+/** 400: the server refused the data, so the same request would fail again. */
+export function isBadRequestError(error: QueryError): boolean {
+  return getErrorStatus(error) === 400
+}
+
 /** 409: the slot is taken or the status has changed meanwhile. */
 export function isConflictError(error: QueryError): boolean {
   return getErrorStatus(error) === 409

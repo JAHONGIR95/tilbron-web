@@ -6,6 +6,7 @@ import type {
   BookingListItem,
   CancelBookingArgs,
   CreateBookingRequest,
+  GetBookingsParams,
   GetMyBookingsParams,
 } from '../model/types'
 
@@ -18,14 +19,21 @@ const listAndSlots = (tutorId: number) => [
   { type: 'Slot' as const, id: tutorId },
 ]
 
+const listAndItems = (result: Paginated<BookingListItem> | undefined) => [
+  { type: 'Booking' as const, id: 'LIST' },
+  ...(result?.items ?? []).map(({ id }) => ({ type: 'Booking' as const, id })),
+]
+
 export const bookingApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
     getMyBookings: build.query<Paginated<BookingListItem>, GetMyBookingsParams>({
       query: (params) => ({ url: '/bookings/me', params }),
-      providesTags: (result) => [
-        { type: 'Booking', id: 'LIST' },
-        ...(result?.items ?? []).map(({ id }) => ({ type: 'Booking' as const, id })),
-      ],
+      providesTags: listAndItems,
+    }),
+    /** Admin only: everybody's bookings, oldest startsAt first. */
+    getBookings: build.query<Paginated<BookingListItem>, GetBookingsParams>({
+      query: (params) => ({ url: '/bookings', params }),
+      providesTags: listAndItems,
     }),
     createBooking: build.mutation<Booking, CreateBookingRequest>({
       query: (body) => ({ url: '/bookings', method: 'POST', body }),
@@ -43,12 +51,22 @@ export const bookingApi = baseApi.injectEndpoints({
       query: ({ id }) => ({ url: `/bookings/${id}/cancel`, method: 'POST' }),
       invalidatesTags: (_result, _error, { tutorId }) => listAndSlots(tutorId),
     }),
+    /** Admin only. The lesson is over, so no slot changes. */
+    completeBooking: build.mutation<Booking, number>({
+      query: (id) => ({ url: `/bookings/${id}/complete`, method: 'POST' }),
+      invalidatesTags: (_result, _error, id) => [
+        { type: 'Booking', id: 'LIST' },
+        { type: 'Booking', id },
+      ],
+    }),
   }),
 })
 
 export const {
   useGetMyBookingsQuery,
+  useGetBookingsQuery,
   useCreateBookingMutation,
   useConfirmBookingMutation,
   useCancelBookingMutation,
+  useCompleteBookingMutation,
 } = bookingApi

@@ -25,9 +25,7 @@ export function TutorHeader() {
         },
         { to: ROUTES.tutorProfileEdit, label: t('header.profile'), Icon: User },
       ]}
-      fullName={tutor?.fullName}
-      isError={isError}
-      roleLabel={t('tutor.role')}
+      account={{ fullName: tutor?.fullName, isError, roleLabel: t('tutor.role') }}
     />
   )
 }

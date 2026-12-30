@@ -4,22 +4,25 @@ import { API_URL } from '@/shared/api'
 
 import {
   type BookingSide,
+  findAnyBooking,
   findBooking,
   getMyTutor,
   getStudent,
   insertBooking,
+  listAllBookings,
   listFreeSlots,
   listMyBookings,
   listTutors,
   renameStudent,
   setBookingStatus,
+  setTutorApproved,
   takeSlotByOther,
   updateMyTutor,
 } from './db'
 import { getDevRole } from './dev-role'
 import { subjects } from './fixtures/subjects'
 import { DEMO_TUTOR_ID } from './fixtures/tutors'
-import { getScenario, type ScenarioKey } from './scenarios'
+import { getScenario, type ScenarioKey, setScenario } from './scenarios'
 
 // API mocks. They follow docs/TILBRON_BRIEF.md §5–6 exactly: field names,
 // status codes and the error body { message, error, statusCode }.
@@ -61,6 +64,24 @@ function readInt(params: URLSearchParams, name: string): number | undefined {
 function readId(raw: string | readonly string[] | undefined): number | undefined {
   return typeof raw === 'string' && /^\d+$/.test(raw) ? Number(raw) : undefined
 }
+
+/** ?page and ?limit, or the 400 answer when they are wrong. */
+function readPage(params: URLSearchParams) {
+  const page = readInt(params, 'page') ?? 1
+  const limit = readInt(params, 'limit') ?? 20
+  for (const [name, value] of Object.entries({ page, limit })) {
+    if (Number.isNaN(value)) return { error: badRequest(`${name} musbat butun son boʻlishi kerak`) }
+  }
+  if (limit > 100) return { error: badRequest('limit 100 dan oshmasligi kerak') }
+  return { page, limit }
+}
+
+function paginated<T>(all: T[], { page, limit }: { page: number; limit: number }) {
+  return HttpResponse.json({ items: all.slice((page - 1) * limit, page * limit), total: all.length, page, limit })
+}
+
+const isAdmin = () => getDevRole() === 'admin'
+const LESSON_MS = 3_600_000
 
 const BOOKING_STATUSES = ['pending', 'confirmed', 'completed', 'cancelled']
 
@@ -154,25 +175,75 @@ export const handlers: RequestHandler[] = [
     return HttpResponse.json(mode === 'empty' ? [] : listFreeSlots(tutor.id))
   }),
 
+  http.get(api('/admin/tutors'), async ({ request }) => {
+    await networkDelay('pendingTutors')
+    const mode = getScenario('pendingTutors')
+    if (mode === 'error') return serverError()
+    if (!isAdmin()) return forbidden('Faqat admin uchun')
+
+    const params = new URL(request.url).searchParams
+    const page = readPage(params)
+    if (page.error) return page.error
+    if (params.get('status') !== 'pending') return badRequest('status notoʻgʻri')
+
+    const pending = listTutors()
+      .map(withScenario)
+      .filter((tutor) => !tutor.isApproved)
+      .toSorted((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt))
+    return paginated(mode === 'empty' ? [] : pending, page)
+  }),
+
+  http.post(api('/tutors/:id/approve'), async ({ params }) => {
+    await networkDelay('approveTutor')
+    const mode = getScenario('approveTutor')
+    if (mode === 'error') return serverError()
+    if (!isAdmin()) return forbidden('Faqat admin uchun')
+
+    const id = readId(params.id)
+    const tutor = listTutors()
+      .map(withScenario)
+      .find((t) => t.id === id)
+    if (!tutor || mode === 'notFound') return notFound('Ustoz topilmadi')
+    if (tutor.isApproved) return conflict('Ustoz allaqachon tasdiqlangan')
+
+    // The demo tutor waits only because of the scenario: approving ends it.
+    if (tutor.id === DEMO_TUTOR_ID) setScenario('tutorMe', 'default')
+    const approved = setTutorApproved(tutor.id)
+    // Another admin was faster: the tutor is approved, so the refetched list loses them.
+    return mode === 'conflict' ? conflict('Ustoz allaqachon tasdiqlangan') : HttpResponse.json(approved)
+  }),
+
   http.get(api('/bookings/me'), async ({ request }) => {
     await networkDelay('bookings')
     const mode = getScenario('bookings')
     if (mode === 'error') return serverError()
 
     const params = new URL(request.url).searchParams
-    const page = readInt(params, 'page') ?? 1
-    const limit = readInt(params, 'limit') ?? 20
-    for (const [name, value] of Object.entries({ page, limit })) {
-      if (Number.isNaN(value)) return badRequest(`${name} musbat butun son boʻlishi kerak`)
-    }
-    if (limit > 100) return badRequest('limit 100 dan oshmasligi kerak')
+    const page = readPage(params)
+    if (page.error) return page.error
 
     const status = params.get('status')
     if (status !== null && !BOOKING_STATUSES.includes(status)) return badRequest('status notoʻgʻri')
 
     const all =
       mode === 'empty' ? [] : listMyBookings(bookingSide()).filter((b) => status === null || b.status === status)
-    return HttpResponse.json({ items: all.slice((page - 1) * limit, page * limit), total: all.length, page, limit })
+    return paginated(all, page)
+  }),
+
+  http.get(api('/bookings'), async ({ request }) => {
+    await networkDelay('adminBookings')
+    const mode = getScenario('adminBookings')
+    if (mode === 'error') return serverError()
+    if (!isAdmin()) return forbidden('Faqat admin uchun')
+
+    const params = new URL(request.url).searchParams
+    const page = readPage(params)
+    if (page.error) return page.error
+    const status = params.get('status')
+    if (status !== null && !BOOKING_STATUSES.includes(status)) return badRequest('status notoʻgʻri')
+
+    const all = mode === 'empty' ? [] : listAllBookings().filter((b) => status === null || b.status === status)
+    return paginated(all, page)
   }),
 
   http.post(api('/bookings'), async ({ request }) => {
@@ -218,6 +289,21 @@ export const handlers: RequestHandler[] = [
     const active = booking.status === 'pending' || booking.status === 'confirmed'
     if (mode === 'conflict' || !active) return conflict('Band qilish holati oʻzgargan')
     return HttpResponse.json(setBookingStatus(booking.id, 'cancelled'))
+  }),
+
+  http.post(api('/bookings/:id/complete'), async ({ params }) => {
+    await networkDelay('completeBooking')
+    const mode = getScenario('completeBooking')
+    if (mode === 'error') return serverError()
+    if (!isAdmin()) return forbidden('Faqat admin uchun')
+
+    const booking = findAnyBooking(readId(params.id))
+    if (!booking || mode === 'notFound') return notFound('Band qilish topilmadi')
+    // Another admin was faster: the lesson is completed, so the refetched list loses it.
+    if (mode === 'conflict') setBookingStatus(booking.id, 'completed')
+    if (mode === 'conflict' || booking.status !== 'confirmed') return conflict('Band qilish holati oʻzgargan')
+    if (Date.parse(booking.startsAt) + LESSON_MS > Date.now()) return badRequest('Dars hali tugamagan')
+    return HttpResponse.json(setBookingStatus(booking.id, 'completed'))
   }),
 
   http.get(api('/students/me'), async () => {
